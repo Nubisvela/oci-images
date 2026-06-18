@@ -1,7 +1,12 @@
 # syntax=docker/dockerfile:1
-# Build environment for github.com/discord/lilliput
 
 FROM golang:1.26-bookworm
+
+LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL version="1.5.0"
+LABEL description="Build image with github.com/discord/lilliput dependencies for modern Intel CPU."
+
+COPY --chmod=0755 ./build-deps-linux.sh .
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
@@ -18,23 +23,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     meson \
     ninja-build \
     python3-setuptools \
-    libjpeg62-turbo-dev \
     zlib1g-dev \
-    libpng-dev \
     libwebp-dev \
     libgif-dev \
-    libopencv-dev \
-    libbz2-dev \
     liblcms2-dev \
-    libavcodec-dev \
-    libavformat-dev \
-    libavutil-dev \
-    libswscale-dev \
-    libavfilter-dev \
-    libavdevice-dev \
-    libaom-dev \
     libdav1d-dev \
-    libavif-dev \
     && update-ca-certificates \
     && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && ./build-deps-linux.sh --arch=amd64
