@@ -3,7 +3,7 @@
 FROM golang:1.26-bookworm
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL version="1.5.0"
+LABEL version="lilliput 1.5.0"
 LABEL description="Build image with github.com/discord/lilliput dependencies for generic modern CPU"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
