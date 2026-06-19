@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     ca-certificates \
     tzdata \
+    build-essential \
     libvips-dev \
     pkg-config \
     && update-ca-certificates \

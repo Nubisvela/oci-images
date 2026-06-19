@@ -10,6 +10,7 @@ RUN apk add --no-cache \
     git \
     ca-certificates \
     tzdata \
+    build-base \
     vips-dev \
-    pkgconf \
+    pkgconfig \
     && update-ca-certificates
