@@ -1,6 +1,4 @@
-# syntax=docker/dockerfile:1
-
-FROM golang:1.26-alpine3.24
+FROM golang:1.26-alpine
 
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL version="govips 2.18.0"

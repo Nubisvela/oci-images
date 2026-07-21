@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-
 FROM golang:1.26-bookworm
 
 LABEL org.opencontainers.image.authors="Nubisvela"

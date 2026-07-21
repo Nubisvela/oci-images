@@ -15,8 +15,8 @@
 docker build -t nubisvela/golang:1.26-bookworm-govips -f golang1.26-bookworm-govips.dockerfile .
 ```
 
-- `golang1.26-alpine3.24-govips.dockerfile`
+- `golang1.26-alpine-govips.dockerfile`
 
 ```shell
-docker build -t nubisvela/golang:1.26-alpine3.24-govips -f golang1.26-alpine3.24-govips.dockerfile .
+docker build -t nubisvela/golang:1.26-alpine-govips -f golang1.26-alpine-govips.dockerfile .
 ```
