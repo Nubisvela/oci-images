@@ -1,0 +1,13 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+build:
+    cd alpine3.24 && docker build -t nubisvela/cicd-worker:alpine3.24 .
+    docker tag nubisvela/cicd-worker:alpine3.24 nubisvela/cicd-worker:alpine
+    cd bookworm-slim && docker build -t nubisvela/cicd-worker:bookworm-slim .
+    docker tag nubisvela/cicd-worker:bookworm-slim nubisvela/cicd-worker:slim
+
+push:
+    docker push -a nubisvela/cicd-worker

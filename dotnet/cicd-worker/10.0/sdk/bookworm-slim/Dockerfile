@@ -1,4 +1,4 @@
-FROM nubisvela/cicd-runner:slim
+FROM nubisvela/cicd-worker:bookworm-slim
 
 ARG DOTNET_VERSION
 
