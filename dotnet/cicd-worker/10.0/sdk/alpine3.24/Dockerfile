@@ -1,4 +1,4 @@
-FROM nubisvela/node:alpine3.24-cicd
+FROM nubisvela/cicd:alpine3.24
 
 ARG DOTNET_VERSION
 

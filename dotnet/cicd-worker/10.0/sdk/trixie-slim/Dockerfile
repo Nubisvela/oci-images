@@ -1,4 +1,4 @@
-FROM nubisvela/node:trixie-slim-cicd
+FROM nubisvela/cicd:trixie-slim
 
 ARG DOTNET_VERSION
 
