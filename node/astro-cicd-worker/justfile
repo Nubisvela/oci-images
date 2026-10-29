@@ -1,0 +1,18 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+build:
+    cd alpine3.24 && docker build -t nubisvela/astro:26-alpine3.24-cicd .
+    docker tag nubisvela/astro:26-alpine3.24-cicd nubisvela/astro:26-alpine-cicd
+    docker tag nubisvela/astro:26-alpine3.24-cicd nubisvela/astro:alpine3.24-cicd
+    docker tag nubisvela/astro:26-alpine3.24-cicd nubisvela/astro:alpine-cicd
+
+    cd trixie-slim && docker build -t nubisvela/astro:26-trixie-slim-cicd .
+    docker tag nubisvela/astro:26-trixie-slim-cicd nubisvela/astro:26-slim-cicd
+    docker tag nubisvela/astro:26-trixie-slim-cicd nubisvela/astro:trixie-slim-cicd
+    docker tag nubisvela/astro:26-trixie-slim-cicd nubisvela/astro:slim-cicd
+
+push:
+    docker push -a nubisvela/astro

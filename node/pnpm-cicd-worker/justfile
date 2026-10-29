@@ -1,0 +1,18 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+build:
+    cd alpine3.24 && docker build -t nubisvela/pnpm:26-alpine3.24-cicd .
+    docker tag nubisvela/pnpm:26-alpine3.24-cicd nubisvela/pnpm:26-alpine-cicd
+    docker tag nubisvela/pnpm:26-alpine3.24-cicd nubisvela/pnpm:alpine3.24-cicd
+    docker tag nubisvela/pnpm:26-alpine3.24-cicd nubisvela/pnpm:alpine-cicd
+
+    cd trixie-slim && docker build -t nubisvela/pnpm:26-trixie-slim-cicd .
+    docker tag nubisvela/pnpm:26-trixie-slim-cicd nubisvela/pnpm:26-slim-cicd
+    docker tag nubisvela/pnpm:26-trixie-slim-cicd nubisvela/pnpm:trixie-slim-cicd
+    docker tag nubisvela/pnpm:26-trixie-slim-cicd nubisvela/pnpm:slim-cicd
+
+push:
+    docker push -a nubisvela/pnpm

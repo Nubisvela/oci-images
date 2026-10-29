@@ -27,29 +27,29 @@ build:
         -t nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
         ./10.0/sdk/alpine3.24
     docker tag nubisvela/dotnet-sdk:10.0-alpine3.24-cicd nubisvela/dotnet-sdk:10.0-alpine-cicd
-    # bookworm slim
+    # trixie slim
     ./dotnet-install.sh \
         --channel "10.0" \
-        --install-dir "10.0/sdk/bookworm-slim/.tmp/10.0-linux-x64" \
+        --install-dir "10.0/sdk/trixie-slim/.tmp/10.0-linux-x64" \
         --architecture "x64" \
         --os "linux" \
         --no-path
     docker build \
         --build-arg DOTNET_VERSION=$(./dotnet-install.sh \
             --channel "10.0" \
-            --install-dir "10.0/sdk/bookworm-slim/.tmp/10.0-linux-musl-x64" \
+            --install-dir "10.0/sdk/trixie-slim/.tmp/10.0-linux-musl-x64" \
             --architecture "x64" \
             --os "linux-musl" \
             --no-path \
             --dry-run \
             | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
             | head -1) \
-        -t nubisvela/dotnet-sdk:10.0-bookworm-slim-cicd \
-        ./10.0/sdk/bookworm-slim
-    docker tag nubisvela/dotnet-sdk:10.0-bookworm-slim-cicd nubisvela/dotnet-sdk:10.0-slim-cicd
+        -t nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
+        ./10.0/sdk/trixie-slim
+    docker tag nubisvela/dotnet-sdk:10.0-trixie-slim-cicd nubisvela/dotnet-sdk:10.0-slim-cicd
 
 push:
     docker push -a nubisvela/dotnet-sdk
 
 clean:
-    rm -rf dotnet-install.sh 10.0/sdk/{alpine3.24,bookworm-slim}/.tmp
+    rm -rf dotnet-install.sh 10.0/sdk/{alpine3.24,trixie-slim}/.tmp

@@ -1,8 +1,8 @@
-FROM golang:1.27-bookworm
+FROM golang:1.27-trixie
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL version="govips 2.18.0"
-LABEL description="Golang 1.27 Debian Bookworm image with github.com/davidbyttow/govips dependencies"
+LABEL version="govips 2.20.0"
+LABEL description="Golang 1.27 Debian Trixie image with github.com/davidbyttow/govips dependencies"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \

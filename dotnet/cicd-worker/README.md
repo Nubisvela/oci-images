@@ -1,6 +1,8 @@
-# Github/Gitea Runner .NET SDK 镜像
+# .NET SDK CI/CD Worker 镜像
 
-本目录下的镜像用于运行 Github/Gitea 中依赖 .NET SDK 的工作流任务。
+本目录下的镜像用于运行依赖 .NET SDK 的工作流任务，适用于 Github/Gitea/Forgejo。
+
+基线为 .NET 10 版本。
 
 准备工作：
 

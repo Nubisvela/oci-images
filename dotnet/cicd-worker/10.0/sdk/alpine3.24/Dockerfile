@@ -1,4 +1,4 @@
-FROM nubisvela/cicd-worker:alpine3.24
+FROM nubisvela/node:alpine3.24-cicd
 
 ARG DOTNET_VERSION
 
@@ -8,6 +8,7 @@ ENV PATH="$PATH:/root/.dotnet"
 
 COPY --chmod=755 ./.tmp/10.0-linux-musl-x64/ /root/.dotnet/
 
-RUN apk add --no-cache icu-libs icu-dev icu-data-full
+RUN apk update && \
+    apk add --no-cache icu-libs icu-dev icu-data-full
 
 WORKDIR /workspace

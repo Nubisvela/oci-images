@@ -4,19 +4,5 @@
 
 镜像列表：
 
-- `nubisvela/golang:1.27-bookworm-govips`
+- `nubisvela/golang:1.27-trixie-govips`
 - `nubisvela/golang:1.27-alpine-govips`
-
-镜像构建命令：
-
-- `golang1.27-bookworm-govips.dockerfile`
-
-```shell
-docker build -t nubisvela/golang:1.27-bookworm-govips -f golang1.27-bookworm-govips.dockerfile .
-```
-
-- `golang1.27-alpine-govips.dockerfile`
-
-```shell
-docker build -t nubisvela/golang:1.27-alpine-govips -f golang1.27-alpine-govips.dockerfile .
-```
