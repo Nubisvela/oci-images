@@ -12,3 +12,35 @@ build:
 
 push:
     docker push -a nubisvela/cicd
+
+publish:
+    just build
+    just push
+
+build-cn:
+    #!/usr/bin/env bash
+    PWD=$(pwd)
+    if [ -d ".tmp" ]; then
+        rm -rf .tmp
+    fi
+    mkdir .tmp
+    cp -r alpine3.24 trixie-slim .tmp/
+    gsed -i \
+        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
+        .tmp/alpine3.24/Dockerfile
+    gsed -i \
+        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
+        .tmp/trixie-slim/Dockerfile
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine3.24 $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine3.24 swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:trixie-slim $PWD/.tmp/trixie-slim/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:trixie-slim swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:slim
+
+push-cn:
+    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd
+
+publish-cn:
+    just build-cn
+    just push-cn

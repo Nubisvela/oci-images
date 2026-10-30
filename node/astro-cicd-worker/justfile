@@ -16,3 +16,39 @@ build:
 
 push:
     docker push -a nubisvela/astro
+
+publish:
+    just build
+    just push
+
+build-cn:
+    #!/usr/bin/env bash
+    PWD=$(pwd)
+    if [ -d ".tmp" ]; then
+        rm -rf .tmp
+    fi
+    mkdir .tmp
+    cp -r alpine3.24 trixie-slim .tmp/
+    gsed -i \
+        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
+        .tmp/alpine3.24/Dockerfile
+    gsed -i \
+        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
+        .tmp/trixie-slim/Dockerfile
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:alpine3.24-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:alpine-cicd
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd $PWD/.tmp/trixie-slim/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-slim-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:trixie-slim-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:slim-cicd
+
+push-cn:
+    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/astro
+
+publish-cn:
+    just build-cn
+    just push-cn

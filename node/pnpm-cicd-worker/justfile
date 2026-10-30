@@ -16,3 +16,45 @@ build:
 
 push:
     docker push -a nubisvela/pnpm
+
+publish:
+    just build
+    just push
+
+build-cn:
+    #!/usr/bin/env bash
+    PWD=$(pwd)
+    if [ -d ".tmp" ]; then
+        rm -rf .tmp
+    fi
+    mkdir .tmp
+    cp -r alpine3.24 trixie-slim .tmp/
+    gsed -i \
+        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
+        .tmp/alpine3.24/Dockerfile
+    gsed -i \
+        's#pnpm --version#pnpm config set registry https://registry.npmmirror.com \&\& \\\n    pnpm --version#g' \
+        .tmp/alpine3.24/Dockerfile
+    gsed -i \
+        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
+        .tmp/trixie-slim/Dockerfile
+    gsed -i \
+        's#pnpm --version#pnpm config set registry https://registry.npmmirror.com \&\& \\\n    pnpm --version#g' \
+        .tmp/trixie-slim/Dockerfile
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:alpine3.24-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:alpine-cicd
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd $PWD/.tmp/trixie-slim/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-slim-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:trixie-slim-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:slim-cicd
+
+push-cn:
+    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm
+
+publish-cn:
+    just build-cn
+    just push-cn

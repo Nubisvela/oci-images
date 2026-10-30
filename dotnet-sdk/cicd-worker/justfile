@@ -1,0 +1,130 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+download:
+    #!/usr/bin/env bash
+    wget -q --show-progress -O dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+    chmod +x dotnet-install.sh
+    # alpine
+    ./dotnet-install.sh \
+        --channel "10.0" \
+        --install-dir ".tmp/10.0-linux-musl-x64" \
+        --architecture "x64" \
+        --os "linux-musl" \
+        --no-path
+    # debian
+    ./dotnet-install.sh \
+        --channel "10.0" \
+        --install-dir ".tmp/10.0-linux-x64" \
+        --architecture "x64" \
+        --os "linux" \
+        --no-path
+
+build:
+    #!/usr/bin/env bash
+    DOTNET_VERSION=$(./dotnet-install.sh \
+        --channel "10.0" \
+        --install-dir ".tmp/10.0-linux-x64" \
+        --architecture "x64" \
+        --os "linux" \
+        --no-path \
+        --dry-run \
+        | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+        | head -1)
+    # alpine
+    docker build \
+        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
+        -t nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
+        -f 10.0/alpine3.24/Dockerfile \
+        .tmp/10.0-linux-musl-x64
+    docker tag nubisvela/dotnet-sdk:10.0-alpine3.24-cicd nubisvela/dotnet-sdk:10.0-alpine-cicd
+    # debian
+    docker build \
+        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
+        -t nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
+        -f 10.0/trixie-slim/Dockerfile \
+        .tmp/10.0-linux-x64
+    docker tag nubisvela/dotnet-sdk:10.0-trixie-slim-cicd nubisvela/dotnet-sdk:10.0-slim-cicd
+
+push:
+    docker push -a nubisvela/dotnet-sdk
+
+publish:
+    just download
+    just build
+    just push
+
+build-cn:
+    #!/usr/bin/env bash
+    DOCKER_TMP="10.0/.tmp"
+    DOTNET_TMP=".tmp"
+    if [ -d "$DOCKER_TMP" ]; then
+        rm -rf $DOCKER_TMP
+    fi
+    mkdir $DOCKER_TMP
+    cp -r 10.0/alpine3.24 10.0/trixie-slim $DOCKER_TMP/
+
+    DOTNET_VERSION=$(./dotnet-install.sh \
+        --channel "10.0" \
+        --install-dir ".tmp/10.0-linux-x64" \
+        --architecture "x64" \
+        --os "linux" \
+        --no-path \
+        --dry-run \
+        | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+        | head -1)
+    # alpine
+    gsed -i \
+        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
+        "$DOCKER_TMP/alpine3.24/Dockerfile"
+    gsed -i \
+        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
+        "$DOCKER_TMP/alpine3.24/Dockerfile"
+    gsed -i \
+        's#icu-data-full#icu-data-full \&\& \\\n    dotnet nuget add source https://repo.huaweicloud.com/repository/nuget/v3/index.json -n huaweicloud#g' \
+        "$DOCKER_TMP/alpine3.24/Dockerfile"
+    gsed -i \
+        's#-n huaweicloud#-n huaweicloud \&\& \\\n    dotnet nuget disable source nuget.org#g' \
+        "$DOCKER_TMP/alpine3.24/Dockerfile"
+    docker build \
+        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
+        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
+        -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
+        "$DOTNET_TMP/10.0-linux-musl-x64"
+    docker tag \
+        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
+        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine-cicd
+    # debian
+    gsed -i \
+        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
+        "$DOCKER_TMP/trixie-slim/Dockerfile"
+    gsed -i \
+        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
+        "$DOCKER_TMP/trixie-slim/Dockerfile"
+    gsed -i \
+        's#apt-get clean#dotnet nuget add source https://repo.huaweicloud.com/repository/nuget/v3/index.json -n huaweicloud \&\& \\\n    apt-get clean#g' \
+        "$DOCKER_TMP/trixie-slim/Dockerfile"
+    gsed -i \
+        's#apt-get clean#dotnet nuget disable source nuget.org \&\& \\\n    apt-get clean#g' \
+        "$DOCKER_TMP/trixie-slim/Dockerfile"
+    docker build \
+        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
+        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
+        -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
+        "$DOTNET_TMP/10.0-linux-x64"
+    docker tag \
+        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
+        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-slim-cicd
+
+push-cn:
+    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk
+
+publish-cn:
+    just download
+    just build-cn
+    just push-cn
+
+clean:
+    rm -rf dotnet-install.sh .tmp/ 10.0/.tmp/
