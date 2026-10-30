@@ -1,0 +1,18 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+build:
+    cd alpine3.24 && docker build -t nubisvela/go:1.27-alpine3.24-govips .
+    docker tag nubisvela/go:1.27-alpine3.24-govips nubisvela/go:1.27-alpine-govips
+    docker tag nubisvela/go:1.27-alpine3.24-govips nubisvela/go:alpine3.24-govips
+    docker tag nubisvela/go:1.27-alpine3.24-govips nubisvela/go:alpine-govips
+
+    cd trixie && docker build -t nubisvela/go:1.27-trixie-govips .
+    docker tag nubisvela/go:1.27-trixie-govips nubisvela/go:1.27-govips
+    docker tag nubisvela/go:1.27-trixie-govips nubisvela/go:trixie-govips
+    docker tag nubisvela/go:1.27-trixie-govips nubisvela/go:govips
+
+push:
+    docker push -a nubisvela/go

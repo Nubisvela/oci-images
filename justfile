@@ -16,3 +16,6 @@ build-all-cicd-workers:
 
     just -f ./dotnet/cicd-worker/justfile build
     just -f ./dotnet/cicd-worker/justfile push
+
+    just -f ./go/cicd-worker/justfile build
+    just -f ./go/cicd-worker/justfile push

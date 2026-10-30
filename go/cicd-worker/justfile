@@ -1,0 +1,18 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+build:
+    cd alpine3.24 && docker build -t nubisvela/go:1.27-alpine3.24-cicd .
+    docker tag nubisvela/go:1.27-alpine3.24-cicd nubisvela/go:1.27-alpine-cicd
+    docker tag nubisvela/go:1.27-alpine3.24-cicd nubisvela/go:alpine3.24-cicd
+    docker tag nubisvela/go:1.27-alpine3.24-cicd nubisvela/go:alpine-cicd
+
+    cd trixie && docker build -t nubisvela/go:1.27-trixie-cicd .
+    docker tag nubisvela/go:1.27-trixie-cicd nubisvela/go:1.27-cicd
+    docker tag nubisvela/go:1.27-trixie-cicd nubisvela/go:trixie-cicd
+    docker tag nubisvela/go:1.27-trixie-cicd nubisvela/go:cicd
+
+push:
+    docker push -a nubisvela/go

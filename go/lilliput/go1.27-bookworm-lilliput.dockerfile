@@ -1,4 +1,4 @@
-FROM golang:1.26-bookworm
+FROM golang:1.27-bookworm
 
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL version="lilliput 1.5.0"
