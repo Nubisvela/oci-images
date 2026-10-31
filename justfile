@@ -14,5 +14,5 @@ publish-cn-all-cicd-workers:
     just -f ./node/cicd-worker/justfile publish-cn
     just -f ./node/pnpm-cicd-worker/justfile publish-cn
     just -f ./node/astro-cicd-worker/justfile publish-cn
-    just -f ./dotnet/cicd-worker/justfile publish-cn
+    just -f ./dotnet-sdk/cicd-worker/justfile publish-cn
     just -f ./go/cicd-worker/justfile publish-cn
