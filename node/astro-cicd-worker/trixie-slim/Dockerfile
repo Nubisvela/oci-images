@@ -6,6 +6,7 @@ RUN pnpm install -g cf && \
     apt-get update && \
     apt-get install -y --no-install-recommends fd-find zstd brotli gzip && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    ln -s $(which fdfind) /usr/local/bin/fd
 
 WORKDIR /workspace
