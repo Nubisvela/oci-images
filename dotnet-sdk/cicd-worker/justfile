@@ -119,12 +119,6 @@ build-cn:
     gsed -i \
         's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
         "$DOCKER_TMP/alpine3.24/Dockerfile"
-    gsed -i \
-        's#icu-data-full#icu-data-full \&\& \\\n    dotnet nuget add source https://repo.huaweicloud.com/repository/nuget/v3/index.json -n huaweicloud#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    gsed -i \
-        's#-n huaweicloud#-n huaweicloud \&\& \\\n    dotnet nuget disable source nuget.org#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
@@ -139,12 +133,6 @@ build-cn:
         "$DOCKER_TMP/trixie-slim/Dockerfile"
     gsed -i \
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    gsed -i \
-        's#apt-get clean#dotnet nuget add source https://repo.huaweicloud.com/repository/nuget/v3/index.json -n huaweicloud \&\& \\\n    apt-get clean#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    gsed -i \
-        's#apt-get clean#dotnet nuget disable source nuget.org \&\& \\\n    apt-get clean#g' \
         "$DOCKER_TMP/trixie-slim/Dockerfile"
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
