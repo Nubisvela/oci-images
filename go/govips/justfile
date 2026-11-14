@@ -14,6 +14,16 @@ build:
     docker tag nubisvela/go:1.27-trixie-govips nubisvela/go:trixie-govips
     docker tag nubisvela/go:1.27-trixie-govips nubisvela/go:govips
 
+    cd alpine3.24-cicd && docker build -t nubisvela/go:1.27-alpine3.24-govips-cicd .
+    docker tag nubisvela/go:1.27-alpine3.24-govips-cicd nubisvela/go:1.27-alpine-govips-cicd
+    docker tag nubisvela/go:1.27-alpine3.24-govips-cicd nubisvela/go:alpine3.24-govips-cicd
+    docker tag nubisvela/go:1.27-alpine3.24-govips-cicd nubisvela/go:alpine-govips-cicd
+
+    cd trixie-cicd && docker build -t nubisvela/go:1.27-trixie-govips-cicd .
+    docker tag nubisvela/go:1.27-trixie-govips-cicd nubisvela/go:1.27-govips-cicd
+    docker tag nubisvela/go:1.27-trixie-govips-cicd nubisvela/go:trixie-govips-cicd
+    docker tag nubisvela/go:1.27-trixie-govips-cicd nubisvela/go:govips-cicd
+
 push:
     docker push -a nubisvela/go
 
@@ -28,6 +38,7 @@ build-cn:
         rm -rf .tmp
     fi
     mkdir .tmp
+
     cp -r alpine3.24 trixie .tmp/
     gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/alpine3.24/Dockerfile
     gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/trixie/Dockerfile
@@ -47,6 +58,26 @@ build-cn:
     docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips
     docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:trixie-govips
     docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips
+
+    cp -r alpine3.24-cicd trixie-cicd .tmp/
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/alpine3.24-cicd/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/trixie-cicd/Dockerfile
+    gsed -i \
+        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
+        .tmp/alpine3.24-cicd/Dockerfile
+    gsed -i \
+        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
+        .tmp/trixie-cicd/Dockerfile
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-govips-cicd $PWD/.tmp/alpine3.24-cicd/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine3.24-govips-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips-cicd
+
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips-cicd $PWD/.tmp/trixie-cicd/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:trixie-govips-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips-cicd
 
 push-cn:
     docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/go
