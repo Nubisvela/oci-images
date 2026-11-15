@@ -2,7 +2,7 @@ FROM golang:1.27-trixie
 
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL version="govips 2.20.0"
-LABEL description="Golang 1.27 Debian Trixie image with github.com/davidbyttow/govips building dependencies"
+LABEL description="Golang 1.27 Debian Trixie image with davidbyttow/govips building dependencies"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
