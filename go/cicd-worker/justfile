@@ -4,15 +4,13 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/go:1.27-alpine3.24-cicd .
-    docker tag nubisvela/go:1.27-alpine3.24-cicd nubisvela/go:1.27-alpine-cicd
-    docker tag nubisvela/go:1.27-alpine3.24-cicd nubisvela/go:alpine3.24-cicd
-    docker tag nubisvela/go:1.27-alpine3.24-cicd nubisvela/go:alpine-cicd
+    cd alpine3.24 && docker build -t nubisvela/go:1.27-alpine-cicd .
+    docker tag nubisvela/go:1.27-alpine-cicd nubisvela/go:latest-alpine-cicd
+    docker tag nubisvela/go:1.27-alpine-cicd nubisvela/go:alpine-cicd
 
-    cd trixie && docker build -t nubisvela/go:1.27-trixie-cicd .
-    docker tag nubisvela/go:1.27-trixie-cicd nubisvela/go:1.27-cicd
-    docker tag nubisvela/go:1.27-trixie-cicd nubisvela/go:trixie-cicd
-    docker tag nubisvela/go:1.27-trixie-cicd nubisvela/go:cicd
+    cd trixie && docker build -t nubisvela/go:1.27-cicd .
+    docker tag nubisvela/go:1.27-cicd nubisvela/go:latest-cicd
+    docker tag nubisvela/go:1.27-cicd nubisvela/go:cicd
 
 push:
     docker push -a nubisvela/go
@@ -38,15 +36,13 @@ build-cn:
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         .tmp/trixie/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-cicd $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine3.24-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-cicd
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-cicd $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-cicd
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-cicd $PWD/.tmp/trixie/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:trixie-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-trixie-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:cicd
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-cicd $PWD/.tmp/trixie/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:cicd
 
 push-cn:
     docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/go

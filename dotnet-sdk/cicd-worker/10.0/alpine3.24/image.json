@@ -1,0 +1,5 @@
+{
+  "image": "dotnet-sdk",
+  "namespace": "nubisvela",
+  "tags": ["10.0-alpine-cicd"]
+}

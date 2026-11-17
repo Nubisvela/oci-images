@@ -4,11 +4,10 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/cicd:alpine3.24 .
-    docker tag nubisvela/cicd:alpine3.24 nubisvela/cicd:alpine
+    cd alpine3.24 && docker build -t nubisvela/cicd:alpine .
+    docker tag nubisvela/cicd:alpine nubisvela/cicd:latest-alpine
 
-    cd trixie-slim && docker build -t nubisvela/cicd:trixie-slim .
-    docker tag nubisvela/cicd:trixie-slim nubisvela/cicd:slim
+    cd trixie-slim && docker build -t nubisvela/cicd:latest .
 
 push:
     docker push -a nubisvela/cicd
@@ -32,11 +31,10 @@ build-cn:
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         .tmp/trixie-slim/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine3.24 $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine3.24 swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:latest-alpine
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:trixie-slim $PWD/.tmp/trixie-slim/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:trixie-slim swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:slim
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:latest $PWD/.tmp/trixie-slim/
 
 push-cn:
     docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd

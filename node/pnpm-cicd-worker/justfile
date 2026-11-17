@@ -4,15 +4,13 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/pnpm:26-alpine3.24-cicd .
-    docker tag nubisvela/pnpm:26-alpine3.24-cicd nubisvela/pnpm:26-alpine-cicd
-    docker tag nubisvela/pnpm:26-alpine3.24-cicd nubisvela/pnpm:alpine3.24-cicd
-    docker tag nubisvela/pnpm:26-alpine3.24-cicd nubisvela/pnpm:alpine-cicd
+    cd alpine3.24 && docker build -t nubisvela/pnpm:26-alpine-cicd .
+    docker tag nubisvela/pnpm:26-alpine-cicd nubisvela/pnpm:lts-alpine-cicd
+    docker tag nubisvela/pnpm:26-alpine-cicd nubisvela/pnpm:alpine-cicd
 
-    cd trixie-slim && docker build -t nubisvela/pnpm:26-trixie-slim-cicd .
-    docker tag nubisvela/pnpm:26-trixie-slim-cicd nubisvela/pnpm:26-slim-cicd
-    docker tag nubisvela/pnpm:26-trixie-slim-cicd nubisvela/pnpm:trixie-slim-cicd
-    docker tag nubisvela/pnpm:26-trixie-slim-cicd nubisvela/pnpm:slim-cicd
+    cd trixie-slim && docker build -t nubisvela/pnpm:26-cicd .
+    docker tag nubisvela/pnpm:26-cicd nubisvela/pnpm:lts-cicd
+    docker tag nubisvela/pnpm:26-cicd nubisvela/pnpm:cicd
 
 push:
     docker push -a nubisvela/pnpm
@@ -42,15 +40,13 @@ build-cn:
         's#pnpm --version#pnpm config set registry https://registry.npmmirror.com \&\& \\\n    pnpm --version#g' \
         .tmp/trixie-slim/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:alpine3.24-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:alpine-cicd
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine-cicd $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:lts-alpine-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-alpine-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:alpine-cicd
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd $PWD/.tmp/trixie-slim/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-slim-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:trixie-slim-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:slim-cicd
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-cicd $PWD/.tmp/trixie-slim/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:lts-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:26-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:cicd
 
 push-cn:
     docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm

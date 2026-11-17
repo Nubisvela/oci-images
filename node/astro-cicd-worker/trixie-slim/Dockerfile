@@ -1,4 +1,4 @@
-FROM nubisvela/pnpm:trixie-slim-cicd
+FROM nubisvela/pnpm:cicd
 
 ENV TELEMETRY_ENV_VAR=false
 

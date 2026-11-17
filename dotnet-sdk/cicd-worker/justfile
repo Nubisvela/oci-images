@@ -49,17 +49,15 @@ build:
     ## alpine
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
+        -t nubisvela/dotnet-sdk:10.0-alpine-cicd \
         -f 10.0/alpine3.24/Dockerfile \
         .tmp/10.0-linux-musl-x64
-    docker tag nubisvela/dotnet-sdk:10.0-alpine3.24-cicd nubisvela/dotnet-sdk:10.0-alpine-cicd
     ## debian
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
+        -t nubisvela/dotnet-sdk:10.0-cicd \
         -f 10.0/trixie-slim/Dockerfile \
         .tmp/10.0-linux-x64
-    docker tag nubisvela/dotnet-sdk:10.0-trixie-slim-cicd nubisvela/dotnet-sdk:10.0-slim-cicd
     # 11.0
     DOTNET_VERSION=$(./dotnet-install.sh \
         --channel "11.0" \
@@ -73,17 +71,15 @@ build:
     ## alpine
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:11.0-alpine3.24-cicd \
+        -t nubisvela/dotnet-sdk:11.0-alpine-cicd \
         -f 11.0/alpine3.24/Dockerfile \
         .tmp/11.0-linux-musl-x64
-    docker tag nubisvela/dotnet-sdk:11.0-alpine3.24-cicd nubisvela/dotnet-sdk:11.0-alpine-cicd
     ## debian
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:11.0-trixie-slim-cicd \
+        -t nubisvela/dotnet-sdk:11.0-cicd \
         -f 11.0/trixie-slim/Dockerfile \
         .tmp/11.0-linux-x64
-    docker tag nubisvela/dotnet-sdk:11.0-trixie-slim-cicd nubisvela/dotnet-sdk:11.0-slim-cicd
 
 push:
     docker push -a nubisvela/dotnet-sdk
@@ -121,12 +117,9 @@ build-cn:
         "$DOCKER_TMP/alpine3.24/Dockerfile"
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
+        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine-cicd \
         -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
         "$DOTNET_TMP/10.0-linux-musl-x64"
-    docker tag \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine3.24-cicd \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine-cicd
     ## debian
     gsed -i \
         's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
@@ -136,12 +129,9 @@ build-cn:
         "$DOCKER_TMP/trixie-slim/Dockerfile"
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
+        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-cicd \
         -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
         "$DOTNET_TMP/10.0-linux-x64"
-    docker tag \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-trixie-slim-cicd \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-slim-cicd
     # 11.0
     DOCKER_TMP="11.0/.tmp"
     if [ -d "$DOCKER_TMP" ]; then
@@ -173,12 +163,9 @@ build-cn:
         "$DOCKER_TMP/alpine3.24/Dockerfile"
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-alpine3.24-cicd \
+        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-alpine-cicd \
         -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
         "$DOTNET_TMP/11.0-linux-musl-x64"
-    docker tag \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-alpine3.24-cicd \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-alpine-cicd
     ## debian
     gsed -i \
         's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
@@ -194,12 +181,9 @@ build-cn:
         "$DOCKER_TMP/trixie-slim/Dockerfile"
     docker build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-trixie-slim-cicd \
+        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-cicd \
         -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
         "$DOTNET_TMP/11.0-linux-x64"
-    docker tag \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-trixie-slim-cicd \
-        swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-slim-cicd
 
 push-cn:
     docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk

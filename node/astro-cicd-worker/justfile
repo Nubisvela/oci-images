@@ -4,15 +4,13 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/astro:26-alpine3.24-cicd .
-    docker tag nubisvela/astro:26-alpine3.24-cicd nubisvela/astro:26-alpine-cicd
-    docker tag nubisvela/astro:26-alpine3.24-cicd nubisvela/astro:alpine3.24-cicd
-    docker tag nubisvela/astro:26-alpine3.24-cicd nubisvela/astro:alpine-cicd
+    cd alpine3.24 && docker build -t nubisvela/astro:26-alpine-cicd .
+    docker tag nubisvela/astro:26-alpine-cicd nubisvela/astro:lts-alpine-cicd
+    docker tag nubisvela/astro:26-alpine-cicd nubisvela/astro:alpine-cicd
 
-    cd trixie-slim && docker build -t nubisvela/astro:26-trixie-slim-cicd .
-    docker tag nubisvela/astro:26-trixie-slim-cicd nubisvela/astro:26-slim-cicd
-    docker tag nubisvela/astro:26-trixie-slim-cicd nubisvela/astro:trixie-slim-cicd
-    docker tag nubisvela/astro:26-trixie-slim-cicd nubisvela/astro:slim-cicd
+    cd trixie-slim && docker build -t nubisvela/astro:26-cicd .
+    docker tag nubisvela/astro:26-cicd nubisvela/astro:latest-cicd
+    docker tag nubisvela/astro:26-cicd nubisvela/astro:cicd
 
 push:
     docker push -a nubisvela/astro
@@ -36,15 +34,13 @@ build-cn:
         's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
         .tmp/trixie-slim/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:alpine3.24-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine3.24-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:alpine-cicd
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine-cicd $PWD/.tmp/alpine3.24/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:lts-alpine-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-alpine-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:alpine-cicd
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd $PWD/.tmp/trixie-slim/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-slim-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:trixie-slim-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-trixie-slim-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:slim-cicd
+    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-cicd $PWD/.tmp/trixie-slim/
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:lts-cicd
+    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:26-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/astro:cicd
 
 push-cn:
     docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/astro

@@ -1,4 +1,4 @@
-FROM nubisvela/pnpm:alpine3.24-cicd
+FROM nubisvela/pnpm:alpine-cicd
 
 ENV TELEMETRY_ENV_VAR=false
 

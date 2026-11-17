@@ -1,4 +1,4 @@
-FROM nubisvela/node:alpine3.24-cicd
+FROM nubisvela/node:alpine-cicd
 
 ENV PATH="/root/.local/share/pnpm/bin:${PATH}"
 

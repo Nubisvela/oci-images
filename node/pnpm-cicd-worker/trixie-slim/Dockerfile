@@ -1,4 +1,4 @@
-FROM nubisvela/node:trixie-slim-cicd
+FROM nubisvela/node:cicd
 
 ENV PATH="/root/.local/share/pnpm/bin:${PATH}"
 

@@ -1,0 +1,5 @@
+{
+  "image": "cicd",
+  "namespace": "nubisvela",
+  "tags": ["latest-alpine", "alpine"]
+}
