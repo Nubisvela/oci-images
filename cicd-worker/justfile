@@ -4,13 +4,18 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/cicd:alpine .
-    docker tag nubisvela/cicd:alpine nubisvela/cicd:latest-alpine
+    cd alpine3.24 && podman build --oci-mediatypes -t nubisvela/cicd:alpine .
+    podman tag nubisvela/cicd:alpine nubisvela/cicd:latest-alpine
 
-    cd trixie-slim && docker build -t nubisvela/cicd:latest .
+    cd trixie-slim && podman build --oci-mediatypes -t nubisvela/cicd:latest .
 
 push:
-    docker push -a nubisvela/cicd
+    #!/usr/bin/env bash
+    TAGS=("latest-alpine" "alpine" "latest")
+    for TAG in "${TAGS[@]}"; do
+        IMG="nubisvela/cicd:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish:
     just build
@@ -31,13 +36,18 @@ build-cn:
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         .tmp/trixie-slim/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:latest-alpine
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine $PWD/.tmp/alpine3.24/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:latest-alpine
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:latest $PWD/.tmp/trixie-slim/
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:latest $PWD/.tmp/trixie-slim/
 
 push-cn:
-    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd
+    #!/usr/bin/env bash
+    TAGS=("latest-alpine" "alpine" "latest")
+    for TAG in "${TAGS[@]}"; do
+        IMG="swr.cn-south-1.myhuaweicloud.com/nubisvela/cicd:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish-cn:
     just build-cn

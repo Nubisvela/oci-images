@@ -1,5 +1,5 @@
 {
   "image": "astro",
   "namespace": "nubisvela",
-  "tags": ["1.27-cicd", "lts-cicd", "cicd"]
+  "tags": ["26-cicd", "lts-cicd", "cicd"]
 }

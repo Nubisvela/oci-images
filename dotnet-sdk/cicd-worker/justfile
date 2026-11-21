@@ -47,13 +47,13 @@ build:
         | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
         | head -1)
     ## alpine
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t nubisvela/dotnet-sdk:10.0-alpine-cicd \
         -f 10.0/alpine3.24/Dockerfile \
         .tmp/10.0-linux-musl-x64
     ## debian
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t nubisvela/dotnet-sdk:10.0-cicd \
         -f 10.0/trixie-slim/Dockerfile \
@@ -69,20 +69,25 @@ build:
         | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
         | head -1)
     ## alpine
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t nubisvela/dotnet-sdk:11.0-alpine-cicd \
         -f 11.0/alpine3.24/Dockerfile \
         .tmp/11.0-linux-musl-x64
     ## debian
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t nubisvela/dotnet-sdk:11.0-cicd \
         -f 11.0/trixie-slim/Dockerfile \
         .tmp/11.0-linux-x64
 
 push:
-    docker push -a nubisvela/dotnet-sdk
+    #!/usr/bin/env bash
+    TAGS=("10.0-alpine-cicd" "10.0-cicd" "11.0-alpine-cicd" "11.0-cicd")
+    for TAG in "${TAGS[@]}"; do
+        IMG="nubisvela/dotnet-sdk:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish:
     just download
@@ -115,7 +120,7 @@ build-cn:
     gsed -i \
         's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
         "$DOCKER_TMP/alpine3.24/Dockerfile"
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine-cicd \
         -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
@@ -127,7 +132,7 @@ build-cn:
     gsed -i \
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         "$DOCKER_TMP/trixie-slim/Dockerfile"
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-cicd \
         -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
@@ -161,7 +166,7 @@ build-cn:
     gsed -i \
         's#-n huaweicloud#-n huaweicloud \&\& \\\n    dotnet nuget disable source nuget.org#g' \
         "$DOCKER_TMP/alpine3.24/Dockerfile"
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-alpine-cicd \
         -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
@@ -179,14 +184,19 @@ build-cn:
     gsed -i \
         's#apt-get clean#dotnet nuget disable source nuget.org \&\& \\\n    apt-get clean#g' \
         "$DOCKER_TMP/trixie-slim/Dockerfile"
-    docker build \
+    podman build \
         --build-arg DOTNET_VERSION=$DOTNET_VERSION \
         -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-cicd \
         -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
         "$DOTNET_TMP/11.0-linux-x64"
 
 push-cn:
-    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk
+    #!/usr/bin/env bash
+    TAGS=("10.0-alpine-cicd" "10.0-cicd" "11.0-alpine-cicd" "11.0-cicd")
+    for TAG in "${TAGS[@]}"; do
+        IMG="swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish-cn:
     just download

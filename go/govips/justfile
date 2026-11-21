@@ -4,24 +4,42 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/go:1.27-alpine-govips .
-    docker tag nubisvela/go:1.27-alpine-govips nubisvela/go:alpine-govips
-    docker tag nubisvela/go:1.27-alpine-govips nubisvela/go:latest-alpine-govips
+    cd alpine3.24 && podman build -t nubisvela/go:1.27-alpine-govips .
+    podman tag nubisvela/go:1.27-alpine-govips nubisvela/go:alpine-govips
+    podman tag nubisvela/go:1.27-alpine-govips nubisvela/go:latest-alpine-govips
 
-    cd trixie && docker build -t nubisvela/go:1.27-govips .
-    docker tag nubisvela/go:1.27-govips nubisvela/go:govips
-    docker tag nubisvela/go:1.27-govips nubisvela/go:latest-govips
+    cd trixie && podman build -t nubisvela/go:1.27-govips .
+    podman tag nubisvela/go:1.27-govips nubisvela/go:govips
+    podman tag nubisvela/go:1.27-govips nubisvela/go:latest-govips
 
-    cd alpine3.24-cicd && docker build -t nubisvela/go:1.27-alpine-govips-cicd .
-    docker tag nubisvela/go:1.27-alpine-govips-cicd nubisvela/go:alpine-govips-cicd
-    docker tag nubisvela/go:1.27-alpine-govips-cicd nubisvela/go:latest-alpine-govips-cicd
+    cd alpine3.24-cicd && podman build -t nubisvela/go:1.27-alpine-govips-cicd .
+    podman tag nubisvela/go:1.27-alpine-govips-cicd nubisvela/go:alpine-govips-cicd
+    podman tag nubisvela/go:1.27-alpine-govips-cicd nubisvela/go:latest-alpine-govips-cicd
 
-    cd trixie-cicd && docker build -t nubisvela/go:1.27-govips-cicd .
-    docker tag nubisvela/go:1.27-govips-cicd nubisvela/go:govips-cicd
-    docker tag nubisvela/go:1.27-govips-cicd nubisvela/go:latest-govips-cicd
+    cd trixie-cicd && podman build -t nubisvela/go:1.27-govips-cicd .
+    podman tag nubisvela/go:1.27-govips-cicd nubisvela/go:govips-cicd
+    podman tag nubisvela/go:1.27-govips-cicd nubisvela/go:latest-govips-cicd
 
 push:
-    docker push -a nubisvela/go
+    #!/usr/bin/env bash
+    TAGS=(
+        "1.27-alpine-govips"
+        "latest-alpine-govips"
+        "alpine-govips"
+        "1.27-govips"
+        "latest-govips"
+        "govips"
+        "1.27-alpine-govips-cicd"
+        "latest-alpine-govips-cicd"
+        "alpine-govips-cicd"
+        "1.27-govips-cicd"
+        "latest-govips-cicd"
+        "govips-cicd"
+    )
+    for TAG in "${TAGS[@]}"; do
+        IMG="nubisvela/go:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish:
     just build
@@ -36,8 +54,8 @@ build-cn:
     mkdir .tmp
 
     cp -r alpine3.24 trixie .tmp/
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/alpine3.24/Dockerfile
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/trixie/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/alpine3.24/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/trixie/Dockerfile
     gsed -i \
         's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
         .tmp/alpine3.24/Dockerfile
@@ -45,17 +63,17 @@ build-cn:
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         .tmp/trixie/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-govips
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips $PWD/.tmp/alpine3.24/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-govips
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips $PWD/.tmp/trixie/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-govips
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips $PWD/.tmp/trixie/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-govips
 
     cp -r alpine3.24-cicd trixie-cicd .tmp/
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/alpine3.24-cicd/Dockerfile
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/trixie-cicd/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/alpine3.24-cicd/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/trixie-cicd/Dockerfile
     gsed -i \
         's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
         .tmp/alpine3.24-cicd/Dockerfile
@@ -63,16 +81,35 @@ build-cn:
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         .tmp/trixie-cicd/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd $PWD/.tmp/alpine3.24-cicd/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-govips-cicd
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd $PWD/.tmp/alpine3.24-cicd/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips-cicd
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-govips-cicd
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd $PWD/.tmp/trixie-cicd/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips-cicd
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-govips-cicd
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd $PWD/.tmp/trixie-cicd/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips-cicd
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-govips-cicd
 
 push-cn:
-    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/go
+    #!/usr/bin/env bash
+    TAGS=(
+        "1.27-alpine-govips"
+        "latest-alpine-govips"
+        "alpine-govips"
+        "1.27-govips"
+        "latest-govips"
+        "govips"
+        "1.27-alpine-govips-cicd"
+        "latest-alpine-govips-cicd"
+        "alpine-govips-cicd"
+        "1.27-govips-cicd"
+        "latest-govips-cicd"
+        "govips-cicd"
+    )
+    for TAG in "${TAGS[@]}"; do
+        IMG="swr.cn-south-1.myhuaweicloud.com/nubisvela/go:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
+    podman push --compression-format=zstd --compression-level=10 swr.cn-south-1.myhuaweicloud.com/nubisvela/go
 
 publish-cn:
     just build-cn

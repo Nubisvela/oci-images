@@ -4,15 +4,20 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && docker build -t nubisvela/go:1.27-alpine .
-    docker tag nubisvela/go:1.27-alpine nubisvela/go:alpine
-    docker tag nubisvela/go:1.27-alpine nubisvela/go:latest-alpine
+    cd alpine3.24 && podman build -t nubisvela/go:1.27-alpine .
+    podman tag nubisvela/go:1.27-alpine nubisvela/go:alpine
+    podman tag nubisvela/go:1.27-alpine nubisvela/go:latest-alpine
 
-    cd trixie && docker build -t nubisvela/go:1.27 .
-    docker tag nubisvela/go:1.27 nubisvela/go:latest
+    cd trixie && podman build -t nubisvela/go:1.27 .
+    podman tag nubisvela/go:1.27 nubisvela/go:latest
 
 push:
-    docker push -a nubisvela/go
+    #!/usr/bin/env bash
+    TAGS=("1.27-alpine" "alpine" "latest-alpine" "1.27" "latest")
+    for TAG in "${TAGS[@]}"; do
+        IMG="nubisvela/go:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish:
     just build
@@ -26,8 +31,8 @@ build-cn:
     fi
     mkdir .tmp
     cp -r alpine3.24 trixie .tmp/
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/alpine3.24/Dockerfile
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io\n\nRUN#g' .tmp/trixie/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/alpine3.24/Dockerfile
+    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/trixie/Dockerfile
     gsed -i \
         's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
         .tmp/alpine3.24/Dockerfile
@@ -35,15 +40,20 @@ build-cn:
         's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
         .tmp/trixie/Dockerfile
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine $PWD/.tmp/alpine3.24/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine $PWD/.tmp/alpine3.24/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine
 
-    docker build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27 $PWD/.tmp/trixie/
-    docker tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27 swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest
+    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27 $PWD/.tmp/trixie/
+    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27 swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest
 
 push-cn:
-    docker push -a swr.cn-south-1.myhuaweicloud.com/nubisvela/go
+    #!/usr/bin/env bash
+    TAGS=("1.27-alpine" "alpine" "latest-alpine" "1.27" "latest")
+    for TAG in "${TAGS[@]}"; do
+        IMG="swr.cn-south-1.myhuaweicloud.com/nubisvela/go:$TAG"
+        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    done
 
 publish-cn:
     just build-cn
