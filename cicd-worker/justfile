@@ -4,10 +4,10 @@ default:
     just --list
 
 build:
-    cd alpine3.24 && podman build --oci-mediatypes -t nubisvela/cicd:alpine .
+    cd alpine3.24 && podman build -t nubisvela/cicd:alpine .
     podman tag nubisvela/cicd:alpine nubisvela/cicd:latest-alpine
 
-    cd trixie-slim && podman build --oci-mediatypes -t nubisvela/cicd:latest .
+    cd trixie-slim && podman build -t nubisvela/cicd:latest .
 
 push:
     #!/usr/bin/env bash
