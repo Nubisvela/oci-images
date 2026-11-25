@@ -1,0 +1,7 @@
+base_image: docker.io/library/golang:1.27-alpine3.24
+name: go
+namespace: nubisvela
+tags:
+  - 1.27-cicd-alpine
+  - latest-cicd-alpine
+  - cicd-alpine

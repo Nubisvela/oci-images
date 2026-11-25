@@ -1,5 +1,0 @@
-{
-  "image": "pnpm",
-  "namespace": "nubisvela",
-  "tags": ["26-alpine-cicd", "lts-alpine-cicd", "alpine-cicd"]
-}

@@ -1,0 +1,7 @@
+base_image: alpine:3.24
+name: alpine
+namespace: nubisvela
+tags:
+  - 3.24-cicd
+  - latest-cicd
+  - cicd

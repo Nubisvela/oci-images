@@ -1,0 +1,17 @@
+ARG BUILDPLATFORM
+ARG BASE_IMAGE="docker.io/nubisvela/pnpm:12-cicd"
+
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+
+ARG TARGETARCH
+ARG INSTALL_DEPS_SH
+ARG USE_CN_MIRROR
+
+ENV TELEMETRY_ENV_VAR=false
+
+RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    TARGETARCH="$TARGETARCH" \
+    USE_CN_MIRROR="$USE_CN_MIRROR" \
+    sh /tmp/install.sh
+
+WORKDIR /workspace

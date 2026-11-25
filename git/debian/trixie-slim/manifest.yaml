@@ -1,0 +1,8 @@
+base_image: debian:13-slim
+name: debian
+namespace: nubisvela
+tags:
+  - 13-slim-cicd
+  - trixie-slim-cicd
+  - latest-cicd
+  - cicd

@@ -1,0 +1,81 @@
+#!/usr/bin/env just --justfile
+
+default:
+    just --list
+
+build version='3.24' namespace='' use_cn_mirror='':
+    #!/usr/bin/env bash
+    # Get dependency versions
+    GIT_VER=$(yq '.jq.version' ../../deps.yaml)
+    JQ_VER=$(yq '.jq.version' ../../deps.yaml)
+    YQ_VER=$(yq '.yq.version' ../../deps.yaml)
+    # Read manifest information
+    MANIFEST="./{{ version }}/manifest.yaml"
+    BASE_IMAGE=$(yq '.base_image' "$MANIFEST")
+    NAME=$(yq '.name' "$MANIFEST")
+    NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    TAG=$(yq '.tags[0]' "$MANIFEST")
+    CONTAINER_FILE=./Containerfile
+    INSTALL_DEPS_SH="./{{ version }}/install-deps.sh"
+    # Optional custom namespace
+    if [ ! -z "{{ namespace }}" ]; then
+        NAMESPACE="{{ namespace }}"
+    fi
+    IMAGE="$NAMESPACE/$NAME:$TAG"
+    # Remove existing podman manifest
+    if $(podman manifest exists "$IMAGE"); then
+        podman manifest rm "$IMAGE"
+    fi
+    # Build images
+    podman manifest create "$IMAGE"
+    podman build \
+        --build-arg BASE_IMAGE="$BASE_IMAGE" \
+        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
+        --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg GIT_VER="$GIT_VER" \
+        --build-arg JQ_VER="$JQ_VER" \
+        --build-arg YQ_VER="$YQ_VER" \
+        --platform linux/amd64,linux/arm64 \
+        --manifest "$IMAGE" .
+    # Read tags from manifest file
+    mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+    # Add tags
+    for TAG in "${TAGS[@]}"; do
+        podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
+    done
+
+push version='3.24' namespace='':
+    #!/usr/bin/env bash
+    # Read manifest information
+    MANIFEST="./{{ version }}/manifest.yaml"
+    NAME=$(yq '.name' "$MANIFEST")
+    NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    TAG=$(yq '.tags[0]' "$MANIFEST")
+    # Optional custom namespace
+    if [ ! -z "{{ namespace }}" ]; then
+        NAMESPACE="{{ namespace }}"
+    fi
+    IMAGE="$NAMESPACE/$NAME:$TAG"
+    # Push images.
+    podman manifest push --all \
+        --compression-format=zstd --compression-level=10 \
+        "$IMAGE"
+    # Read tags from manifest file
+    mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+    # Push all tags
+    for TAG in "${TAGS[@]}"; do
+        podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG"
+    done
+
+publish version='3.24' namespace='' use_cn_mirror='':
+    #!/usr/bin/env bash
+    just build "{{ version }}" "{{ namespace }}" "{{ use_cn_mirror }}" || exit 1
+    just push "{{ version }}" "{{ namespace }}"
+
+publish-matrix:
+    just publish 3.24
+
+publish-cn-matrix:
+    just publish 3.24 swr.cn-south-1.myhuaweicloud.com/nubisvela true

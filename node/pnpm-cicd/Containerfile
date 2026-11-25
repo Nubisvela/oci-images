@@ -1,0 +1,12 @@
+ARG BUILDPLATFORM
+ARG BASE_IMAGE="docker.io/nubisvela/node:26-cicd"
+
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+
+ENV PATH="/root/.local/share/pnpm/bin:${PATH}"
+
+RUN curl -fsSL https://get.pnpm.io | env ENV="/etc/profile" SHELL="$(which sh)" sh - && \
+    . /etc/profile && \
+    pnpm --version
+
+WORKDIR /workspace

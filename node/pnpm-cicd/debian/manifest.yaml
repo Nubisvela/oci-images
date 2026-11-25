@@ -1,0 +1,8 @@
+base_image: docker.io/nubisvela/node:26-cicd
+base_image_mirror: swr.cn-south-1.myhuaweicloud.com/nubisvela/node:26-cicd
+name: pnpm
+namespace: nubisvela
+tags:
+  - 12-cicd
+  - latest-cicd
+  - cicd

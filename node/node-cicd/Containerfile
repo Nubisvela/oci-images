@@ -1,0 +1,19 @@
+ARG BUILDPLATFORM
+ARG BASE_IMAGE="docker.io/library/node:26-trixie-slim"
+
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+
+ARG TARGETARCH
+ARG INSTALL_DEPS_SH
+ARG USE_CN_MIRROR
+ARG JQ_VER
+ARG YQ_VER
+
+RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    TARGETARCH="$TARGETARCH" \
+    USE_CN_MIRROR="$USE_CN_MIRROR" \
+    JQ_VER=$JQ_VER \
+    YQ_VER=$YQ_VER \
+    sh /tmp/install.sh
+
+WORKDIR /workspace
