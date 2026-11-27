@@ -29,7 +29,6 @@ build os='alpine' namespace='' use_cn_mirror='':
     podman manifest create "$IMAGE"
     podman build \
         --build-arg BASE_IMAGE="$BASE_IMAGE" \
-        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
