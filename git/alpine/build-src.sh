@@ -8,6 +8,8 @@ export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
 export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
 export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
+export CURL_CONFIG="/${TRIPLET}/usr/bin/curl-config"
+export CURL_LDFLAGS="$(pkg-config --libs libcurl)"
 
 apk update
 apk add --no-cache make gcc clang lld file curl ca-certificates
