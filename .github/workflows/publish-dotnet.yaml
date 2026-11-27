@@ -43,7 +43,7 @@ jobs:
           fi
           echo "TAG=${TAGS[0]}" >> $GITHUB_ENV
           TAGS_JSON=$(jq -c -n '$ARGS.positional' --args "${TAGS[@]}")
-          echo "TAGS=$TAGS_JSON" >> $GITHUB_ENV
+          echo "TAGS_JSON=$TAGS_JSON" >> $GITHUB_ENV
 
       - name: Parse manifest
         run: |
@@ -161,7 +161,7 @@ jobs:
           fi
           echo "TAG=${TAGS[0]}" >> $GITHUB_ENV
           TAGS_JSON=$(jq -c -n '$ARGS.positional' --args "${TAGS[@]}")
-          echo "TAGS=$TAGS_JSON" >> $GITHUB_ENV
+          echo "TAGS_JSON=$TAGS_JSON" >> $GITHUB_ENV
 
       - name: Parse manifest
         run: |
