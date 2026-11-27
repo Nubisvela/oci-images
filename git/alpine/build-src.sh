@@ -10,25 +10,17 @@ export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 
 apk update
-apk add --no-cache make clang lld file curl ca-certificates
+apk add --no-cache make gcc clang lld file curl ca-certificates
 xx-apk update
 xx-apk add --no-cache gcc linux-headers musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
 
 update-ca-certificates
 
 if [ "$TARGETARCH" = "amd64" ]; then
-    CURL_CONFIG_PATH="/usr/bin/curl-config"
+    export CURL_CONFIG="/usr/bin/curl-config"
 else
-    CURL_CONFIG_PATH="/${TRIPLET}/usr/bin/curl-config"
+    export CURL_CONFIG="/${TRIPLET}/usr/bin/curl-config"
 fi
-if [ ! -x "$CURL_CONFIG_PATH" ]; then
-    echo "ERROR: curl-config not found or not executable at: $CURL_CONFIG_PATH" >&2
-    echo "TARGET_TRIPLET is: $TRIPLET" >&2
-    echo "Available curl-config candidates:" >&2
-    find / -name "curl-config" 2>/dev/null >&2 || true
-    exit 1
-fi
-export CURL_CONFIG="$CURL_CONFIG_PATH"
 
 curl -fsSL -o /tmp/git.tar.gz \
     "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"

@@ -144,8 +144,8 @@ publish-cn-matrix:
             --dry-run \
             | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
             | head -1)
-        just publish alpine $CHANNEL $DOTNET_VERSION swr.cn-south-1.myhuaweicloud.com/nubisvela true
-        just publish debian $CHANNEL $DOTNET_VERSION swr.cn-south-1.myhuaweicloud.com/nubisvela true
+        just publish alpine $CHANNEL $DOTNET_VERSION swr.ap-southeast-1.myhuaweicloud.com/nubisvela true
+        just publish debian $CHANNEL $DOTNET_VERSION swr.ap-southeast-1.myhuaweicloud.com/nubisvela true
     done
 
 get-version:

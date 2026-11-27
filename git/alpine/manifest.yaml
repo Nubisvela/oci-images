@@ -3,7 +3,7 @@ name: git
 namespace: nubisvela
 registry:
   docker: docker.io
-  swr: swr.cn-south-1.myhuaweicloud.com
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
   - 2.56-alpine
   - latest-alpine

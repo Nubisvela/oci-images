@@ -81,5 +81,5 @@ publish-matrix:
     just publish debian
 
 publish-cn-matrix:
-    just publish alpine swr.cn-south-1.myhuaweicloud.com/nubisvela true
-    just publish debian swr.cn-south-1.myhuaweicloud.com/nubisvela true
+    just publish alpine swr.ap-southeast-1.myhuaweicloud.com/nubisvela true
+    just publish debian swr.ap-southeast-1.myhuaweicloud.com/nubisvela true

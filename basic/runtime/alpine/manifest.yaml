@@ -3,7 +3,7 @@ name: basic-runtime
 namespace: nubisvela
 registry:
   docker: docker.io
-  swr: swr.cn-south-1.myhuaweicloud.com
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
   - alpine3.24
   - alpine

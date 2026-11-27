@@ -10,7 +10,7 @@ export LDFLAGS="-L/usr/${TRIPLET}/lib -L/usr/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/usr/${TRIPLET}/include -I/usr/${TRIPLET}/usr/include"
 
 apt-get update
-apt-get install -y --no-install-recommends make clang lld file curl ca-certificates
+apt-get install -y --no-install-recommends make gcc clang lld file curl ca-certificates
 xx-apt-get update
 xx-apt-get install -y gcc libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
 

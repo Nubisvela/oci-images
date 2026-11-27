@@ -1,5 +1,5 @@
 base: docker.io/nubisvela/pnpm:12-cicd
-from_mirror: swr.cn-south-1.myhuaweicloud.com/nubisvela/pnpm:12-cicd
+from_mirror: swr.ap-southeast-1.myhuaweicloud.com/nubisvela/pnpm:12-cicd
 name: astro
 namespace: docker.io/nubisvela
 tags:

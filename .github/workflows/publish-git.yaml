@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [alpine]
+        os: [alpine, debian]
     env:
       PROJECT_DIR: git
     steps:
