@@ -26,7 +26,6 @@ cd /usr/src/git
     --build=$(gcc -dumpmachine) \
     --host=$(xx-info) \
     --prefix=/usr/local \
-    ac_cv_iconv_omits_bom=yes \
     ac_cv_prog_cc_cross=yes > /tmp/configure.out 2>&1 || {
         echo "===== configure stdout ====="; cat /tmp/configure.out
         echo "===== config.log ====="; tail -n 80 config.log
