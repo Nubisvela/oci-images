@@ -1,10 +1,9 @@
 #!/bin/sh
 set -euo pipefail
 
-DEPS="libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev"
 apt-get update
-apt-get install -y --no-install-recommends build-essential curl $DEPS
-xx-apt install -y $DEPS
+apt-get install -y --no-install-recommends build-essential curl
+xx-apt install -y libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
 
 curl -fsSL -o /tmp/git.tar.gz \
     "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"

@@ -10,8 +10,7 @@ xx-apk add --no-cache \
     openssl-dev \
     expat-dev \
     zlib-dev \
-    pcre2-dev \
-    ncurses
+    pcre2-dev
 
 curl -fsSL -o /tmp/git.tar.gz \
     "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"
