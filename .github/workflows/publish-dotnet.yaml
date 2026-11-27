@@ -41,7 +41,7 @@ jobs:
           else
               TAGS=("$SHORT_VER" "${{ matrix.channel }}")
           fi
-          echo "TAG=$TAGS[0]" >> $GITHUB_ENV
+          echo "TAG=${TAGS[0]}" >> $GITHUB_ENV
           TAGS_JSON=$(jq -c -n '$ARGS.positional' --args "${TAGS[@]}")
           echo "TAGS=$TAGS_JSON" >> $GITHUB_ENV
 
@@ -159,7 +159,7 @@ jobs:
           else
               TAGS=("$SHORT_VER" "${{ matrix.channel }}")
           fi
-          echo "TAG=$TAGS[0]" >> $GITHUB_ENV
+          echo "TAG=${TAGS[0]}" >> $GITHUB_ENV
           TAGS_JSON=$(jq -c -n '$ARGS.positional' --args "${TAGS[@]}")
           echo "TAGS=$TAGS_JSON" >> $GITHUB_ENV
 
