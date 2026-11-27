@@ -16,14 +16,14 @@ xx-apk add --no-cache gcc linux-headers musl-dev curl-dev openssl-dev expat-dev 
 
 update-ca-certificates
 
-if [ "$TARGET_TRIPLET" = "x86_64-alpine-linux-musl" ]; then
+if [ "$TARGETARCH" = "amd64" ]; then
     CURL_CONFIG_PATH="/usr/bin/curl-config"
 else
-    CURL_CONFIG_PATH="/${TARGET_TRIPLET}/usr/bin/curl-config"
+    CURL_CONFIG_PATH="/${TRIPLET}/usr/bin/curl-config"
 fi
 if [ ! -x "$CURL_CONFIG_PATH" ]; then
     echo "ERROR: curl-config not found or not executable at: $CURL_CONFIG_PATH" >&2
-    echo "TARGET_TRIPLET is: $TARGET_TRIPLET" >&2
+    echo "TARGET_TRIPLET is: $TRIPLET" >&2
     echo "Available curl-config candidates:" >&2
     find / -name "curl-config" 2>/dev/null >&2 || true
     exit 1
