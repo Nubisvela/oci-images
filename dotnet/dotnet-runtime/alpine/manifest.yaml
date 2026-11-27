@@ -1,5 +1,5 @@
 base: docker.io/nubisvela/basic-runtime:alpine3.24
-name: dotnet
+name: dotnet-runtime
 namespace: nubisvela
 registry:
   docker: docker.io

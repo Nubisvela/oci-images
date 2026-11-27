@@ -71,7 +71,6 @@ jobs:
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
-          echo "TAGS=$TAGS" >> $GITHUB_ENV
 
       - name: Build image
         run: |
@@ -195,7 +194,6 @@ jobs:
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
-          echo "TAGS=$TAGS" >> $GITHUB_ENV
 
       - name: Build image
         run: |
