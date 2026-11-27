@@ -13,8 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Check Podman version
-        run: podman --version
+      - name: Upgrade Podman
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends --only-upgrade podman
+          podman --version
 
       - name: Parse manifest
         env:
