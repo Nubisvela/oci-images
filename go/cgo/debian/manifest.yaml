@@ -1,7 +1,0 @@
-base: docker.io/library/debian:trixie-slim
-name: go
-namespace: docker.io/nubisvela
-tags:
-  - govips-2.20
-  - govips-latest
-  - govips

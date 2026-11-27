@@ -36,16 +36,16 @@ jobs:
               | head -1)
           echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
           SHORT_VER=${DOTNET_VERSION%.*}
-          if [ "{{ os }}" = "alpine" ]; then
-              TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
-              if [ "{{ channel }}" = "sts" ]; then
+          if [ "${{ matrix.os }}" = "alpine" ]; then
+              TAGS=("$SHORT_VER-alpine" "$CHANNEL-alpine")
+              if [ "$CHANNEL" = "sts" ]; then
                   TAGS[2]="sts-alpine"
               else
                   TAGS[2]="lts-alpine"
               fi
           else
-              TAGS=("$SHORT_VER" "{{ channel }}")
-              if [ "{{ channel }}" = "sts" ]; then
+              TAGS=("$SHORT_VER" "$CHANNEL")
+              if [ "$CHANNEL" = "sts" ]; then
                   TAGS[2]="sts"
               else
                   TAGS[2]="lts"
@@ -155,16 +155,16 @@ jobs:
               | head -1)
           echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
           SHORT_VER=${DOTNET_VERSION%.*}
-          if [ "{{ os }}" = "alpine" ]; then
-              TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
-              if [ "{{ channel }}" = "sts" ]; then
+          if [ "${{ matrix.os }}" = "alpine" ]; then
+              TAGS=("$SHORT_VER-alpine" "$CHANNEL-alpine")
+              if [ "$CHANNEL" = "sts" ]; then
                   TAGS[2]="sts-alpine"
               else
                   TAGS[2]="lts-alpine"
               fi
           else
-              TAGS=("$SHORT_VER" "{{ channel }}")
-              if [ "{{ channel }}" = "sts" ]; then
+              TAGS=("$SHORT_VER" "$CHANNEL")
+              if [ "$CHANNEL" = "sts" ]; then
                   TAGS[2]="sts"
               else
                   TAGS[2]="lts"
