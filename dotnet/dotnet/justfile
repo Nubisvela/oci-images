@@ -16,8 +16,15 @@ build os='alpine' channel='sts' version='':
     BASE=$(yq '.base' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
-    TAG=$(yq '.tags[0]' "$MANIFEST")
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
+    # Generate tags by version
+    SHORT_VER=${VERSION%.*}
+    if [ "{{ os }}" = "alpine" ]; then
+        TAGS=("${SHORT_VER}-cicd-alpine" "{{ channel }}-cicd-alpine")
+    else
+        TAGS=("$SHORT_VER" "{{ channel }}")
+    fi
+    TAG=TAGS[0]
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
     if $(podman manifest exists "$IMAGE"); then
@@ -35,13 +42,6 @@ build os='alpine' channel='sts' version='':
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
-    # Generate tags by version
-    SHORT_VER=${VERSION%.*}
-    if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
-    else
-        TAGS=("$SHORT_VER" "{{ channel }}")
-    fi
     # Add tags
     for TAG in "${TAGS[@]}"; do
         podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
@@ -61,8 +61,6 @@ push os='alpine' channel='sts' version='':
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")
     REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")
-    TAG=$(yq '.tags[0]' "$MANIFEST")
-    IMAGE="$NAMESPACE/$NAME:$TAG"
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
@@ -70,6 +68,8 @@ push os='alpine' channel='sts' version='':
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
     fi
+    TAG=TAGS[0]
+    IMAGE="$NAMESPACE/$NAME:$TAG"
     # Push images to Docker Hub registry
     podman manifest push \
         --compression-format=zstd --compression-level=10 \
