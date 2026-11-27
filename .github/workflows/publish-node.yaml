@@ -76,24 +76,3 @@ jobs:
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
           done
-
-      - name: Log in to GHRC (GitHub Container Registry)
-        uses: redhat-actions/podman-login@v2
-        with:
-          username: ${{ github.repository_owner }}
-          password: ${{ github.token }}
-          registry: ghcr.io/${{ github.repository_owner }}
-
-      - name: Publish to GHRC (GitHub Container Registry)
-        run: |
-          set -euo pipefail
-          podman manifest push --all \
-            --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG" \
-            "docker://ghcr.io/$NAMESPACE/$NAME:$TAG"
-          for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
-              --compression-format=zstd --compression-level=10 \
-              "$NAMESPACE/$NAME:$TAG" \
-              "docker://ghcr.io/$NAMESPACE/$NAME:$TAG"
-          done
