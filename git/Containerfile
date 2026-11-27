@@ -9,11 +9,12 @@ ARG TARGETPLATFORM
 ARG BUILD_SRC_SH
 ARG GIT_VER
 
+ENV TARGETPLATFORM=$TARGETPLATFORM
+ENV GIT_VER=$GIT_VER
+
 COPY --from=xx / /
 
 RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
-    TARGETPLATFORM="$TARGETPLATFORM" \
-    GIT_VER=$GIT_VER \
     sh /tmp/build.sh
 
 FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
