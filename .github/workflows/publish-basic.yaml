@@ -62,7 +62,7 @@ jobs:
 
       - name: Login to Docker Hub
         run: |
-          podman login $REGISTRY_DOCKER -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login $REGISTRY_DOCKER -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
           podman login --get-login $REGISTRY_DOCKER
 
       - name: Publish to Docker Hub
@@ -79,7 +79,7 @@ jobs:
 
       - name: Login to SWR (SoftWare Repository for Container)
         run: |
-          podman login $REGISTRY_SWR -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
           podman login --get-login $REGISTRY_SWR
 
       - name: Publish to SWR (SoftWare Repository for Container)
