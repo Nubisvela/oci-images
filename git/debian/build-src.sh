@@ -12,7 +12,7 @@ export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 apt-get update
 apt-get install -y --no-install-recommends build-essential clang lld file curl ca-certificates
 xx-apt-get update
-xx-apt-get install -y gcc libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
+xx-apt-get install -y build-essential libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
 
 update-ca-certificates
 
