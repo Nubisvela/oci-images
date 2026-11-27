@@ -8,6 +8,7 @@ ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL org.opencontainers.image.version=""
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Basic runtime for .NET AOT application"
 LABEL org.opencontainers.image.licenses="MIT"

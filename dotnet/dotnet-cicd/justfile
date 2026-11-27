@@ -118,7 +118,7 @@ publish-matrix:
     chmod +x dotnet-install.sh
     CHANNELS=("sts" "lts")
     for CHANNEL in "${CHANNELS[@]}"; do
-        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        if [ "$CHANNEL" = "sts" ]; then CHANNEL="11.0"; fi
         DOTNET_VERSION=$(./dotnet-install.sh \
             --channel "$CHANNEL" \
             --architecture "x64" \
@@ -142,7 +142,7 @@ get-version:
     )
     i=0
     for CHANNEL in "${CHANNELS[@]}"; do
-        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        if [ "$CHANNEL" = "sts" ]; then CHANNEL="11.0"; fi
         DOTNET_VERSION=$(./dotnet-install.sh \
             --channel "$CHANNEL" \
             --architecture "x64" \

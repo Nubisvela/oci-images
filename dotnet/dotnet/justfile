@@ -82,9 +82,6 @@ push os='alpine' channel='sts' version='':
         fi
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
-        if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sdk"
-        fi
     fi
     # Push images to Docker Hub registry
     podman manifest push --all \
@@ -117,7 +114,7 @@ publish-matrix:
     chmod +x dotnet-install.sh
     CHANNELS=("sts" "lts")
     for CHANNEL in "${CHANNELS[@]}"; do
-        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        if [ "$CHANNEL" = "sts" ]; then CHANNEL="11.0"; fi
         DOTNET_VERSION=$(./dotnet-install.sh \
             --channel "$CHANNEL" \
             --architecture "x64" \
@@ -141,7 +138,7 @@ get-version:
     )
     i=0
     for CHANNEL in "${CHANNELS[@]}"; do
-        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        if [ "$CHANNEL" = "sts" ]; then CHANNEL="11.0"; fi
         DOTNET_VERSION=$(./dotnet-install.sh \
             --channel "$CHANNEL" \
             --architecture "x64" \

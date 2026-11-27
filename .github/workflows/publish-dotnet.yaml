@@ -9,6 +9,7 @@ jobs:
     strategy:
       matrix:
         os: [alpine, debian]
+        channel: [sts, lts]
     env:
       PROJECT_DIR: dotnet/dotnet
     steps:
@@ -18,20 +19,55 @@ jobs:
       - name: Check Podman version
         run: podman --version
 
+      - name: Get versions and generate tags
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+          chmod +x /tmp/dotnet-install.sh
+          CHANNEL="${{ matrix.channel }}"
+          if [ "${{ matrix.channel }}" = "sts" ]; then CHANNEL="11.0"; fi
+          DOTNET_VERSION=$(/tmp/dotnet-install.sh \
+              --channel "$CHANNEL" \
+              --architecture "x64" \
+              --os "linux" \
+              --no-path \
+              --dry-run \
+              | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+              | head -1)
+          echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
+          SHORT_VER=${DOTNET_VERSION%.*}
+          if [ "{{ os }}" = "alpine" ]; then
+              TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
+              if [ "{{ channel }}" = "sts" ]; then
+                  TAGS[2]="sts-alpine"
+              else
+                  TAGS[2]="lts-alpine"
+              fi
+          else
+              TAGS=("$SHORT_VER" "{{ channel }}")
+              if [ "{{ channel }}" = "sts" ]; then
+                  TAGS[2]="sts"
+              else
+                  TAGS[2]="lts"
+              fi
+          fi
+          echo "TAGS=$TAGS" >> $GITHUB_ENV
+
       - name: Parse manifest
         run: |
           set -euo pipefail
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
-          NAMESPACE=$(yq '.namespace' "$MANIFEST")
-          NAME=$(yq '.name' "$MANIFEST")
-          TAG=$(yq '.tags[0]' "$MANIFEST")
+          NAMESPACE=$(yq '.namespace' $MANIFEST)
+          NAME=$(yq '.name' $MANIFEST)
+          TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
-          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
+          echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
@@ -46,6 +82,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg REVISION="{{ github.sha }}" \
+            --build-arg VERSION="$DOTNET_VERSION" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -55,19 +92,19 @@ jobs:
 
       - name: Login to Docker Hub
         run: |
-          podman login docker.io -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
-          podman login --get-login docker.io
+          podman login $REGISTRY_DOCKER -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login $REGISTRY_DOCKER
 
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG"
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
-              "$NAMESPACE/$NAME:$TAG"
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           done
 
       - name: Login to SWR (SoftWare Repository for Container)
@@ -92,6 +129,7 @@ jobs:
     strategy:
       matrix:
         os: [alpine, debian]
+        channel: [sts, lts]
     env:
       PROJECT_DIR: dotnet/dotnet-cicd
     steps:
@@ -101,24 +139,59 @@ jobs:
       - name: Check Podman version
         run: podman --version
 
+      - name: Get versions and generate tags
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+          chmod +x /tmp/dotnet-install.sh
+          CHANNEL="${{ matrix.channel }}"
+          if [ "${{ matrix.channel }}" = "sts" ]; then CHANNEL="11.0"; fi
+          DOTNET_VERSION=$(/tmp/dotnet-install.sh \
+              --channel "$CHANNEL" \
+              --architecture "x64" \
+              --os "linux" \
+              --no-path \
+              --dry-run \
+              | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+              | head -1)
+          echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
+          SHORT_VER=${DOTNET_VERSION%.*}
+          if [ "{{ os }}" = "alpine" ]; then
+              TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
+              if [ "{{ channel }}" = "sts" ]; then
+                  TAGS[2]="sts-alpine"
+              else
+                  TAGS[2]="lts-alpine"
+              fi
+          else
+              TAGS=("$SHORT_VER" "{{ channel }}")
+              if [ "{{ channel }}" = "sts" ]; then
+                  TAGS[2]="sts"
+              else
+                  TAGS[2]="lts"
+              fi
+          fi
+          echo "TAGS=$TAGS" >> $GITHUB_ENV
+
       - name: Parse manifest
         run: |
           set -euo pipefail
           JQ_VER=$(yq '.jq.version' ${{ github.workspace }}/deps.yaml)
           YQ_VER=$(yq '.yq.version' ${{ github.workspace }}/deps.yaml)
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
-          NAMESPACE=$(yq '.namespace' "$MANIFEST")
-          NAME=$(yq '.name' "$MANIFEST")
-          TAG=$(yq '.tags[0]' "$MANIFEST")
+          NAMESPACE=$(yq '.namespace' $MANIFEST)
+          NAME=$(yq '.name' $MANIFEST)
+          TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
-          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
+          echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
@@ -135,6 +208,7 @@ jobs:
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg REVISION="{{ github.sha }}" \
+            --build-arg VERSION="$DOTNET_VERSION" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -144,19 +218,19 @@ jobs:
 
       - name: Login to Docker Hub
         run: |
-          podman login docker.io -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
-          podman login --get-login docker.io
+          podman login $REGISTRY_DOCKER -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login $REGISTRY_DOCKER
 
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG"
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
-              "$NAMESPACE/$NAME:$TAG"
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           done
 
       - name: Login to SWR (SoftWare Repository for Container)
@@ -194,16 +268,18 @@ jobs:
         run: |
           set -euo pipefail
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
-          NAMESPACE=$(yq '.namespace' "$MANIFEST")
-          NAME=$(yq '.name' "$MANIFEST")
-          TAG=$(yq '.tags[0]' "$MANIFEST")
+          NAMESPACE=$(yq '.namespace' $MANIFEST)
+          NAME=$(yq '.name' $MANIFEST)
+          TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
-          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+          mapfile -t TAGS < <(yq -r '.tags[]' $MANIFEST)
 
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
+          echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
@@ -227,19 +303,19 @@ jobs:
 
       - name: Login to Docker Hub
         run: |
-          podman login docker.io -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
-          podman login --get-login docker.io
+          podman login $REGISTRY_DOCKER -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login $REGISTRY_DOCKER
 
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG"
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
-              "$NAMESPACE/$NAME:$TAG"
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           done
 
       - name: Login to SWR (SoftWare Repository for Container)
