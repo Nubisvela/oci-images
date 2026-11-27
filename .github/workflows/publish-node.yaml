@@ -10,7 +10,7 @@ jobs:
       matrix:
         os: [alpine, debian]
     env:
-      DIR: ./node/node-cicd
+      IMAGE_DIR: ${{ github.workspace }}/node/node-cicd
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          MANIFEST=$DIR/${{ matrix.os }}/manifest.yaml
+          MANIFEST=$IMAGE_DIR/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -36,14 +36,14 @@ jobs:
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=$DIR/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=$IMAGE_DIR/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
       - name: Build image
         run: |
           set -euo pipefail
-          cd $DIR
+          cd $IMAGE_DIR
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BASE_IMAGE="$BASE_IMAGE" \
