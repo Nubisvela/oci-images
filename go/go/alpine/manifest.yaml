@@ -1,5 +1,0 @@
-base_image: docker.io/library/alpine:3.24
-name: go
-namespace: docker.io/nubisvela
-tags:
-  - runtime-alpine

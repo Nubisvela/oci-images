@@ -1,6 +1,0 @@
-base_image: docker.io/library/alpine:3.24
-name: dotnet
-namespace: docker.io/nubisvela
-tags:
-  - latest-alpine
-  - alpine
