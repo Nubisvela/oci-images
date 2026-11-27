@@ -10,10 +10,10 @@ ARG BUILD_SRC_SH
 
 COPY --from=xx / /
 
-RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/install.sh \
+RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
     TARGETARCH="$TARGETARCH" \
     GIT_VER=$GIT_VER \
-    sh /tmp/install.sh
+    sh /tmp/build.sh
 
 FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
 

@@ -3,7 +3,7 @@ set -euo pipefail
 
 DEPS="libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev"
 apt-get update
-apt-get install -y --no-install-recommends build-essential $DEPS
+apt-get install -y --no-install-recommends build-essential curl $DEPS
 xx-apt install -y $DEPS
 
 curl -fsSL -o /tmp/git.tar.gz \

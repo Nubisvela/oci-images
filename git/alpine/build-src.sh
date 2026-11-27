@@ -2,7 +2,7 @@
 set -euo pipefail
 
 apk update
-apk add --no-cache clang lld build-base
+apk add --no-cache clang lld build-base curl
 xx-apk add --no-cache \
     curl-dev \
     openssl-dev \
