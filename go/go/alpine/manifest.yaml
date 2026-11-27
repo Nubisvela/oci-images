@@ -2,6 +2,4 @@ base_image: docker.io/library/alpine:3.24
 name: go
 namespace: docker.io/nubisvela
 tags:
-  - 1.27-cicd
-  - latest-cicd
-  - cicd
+  - runtime-alpine

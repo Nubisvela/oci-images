@@ -34,6 +34,8 @@ apt-get autoremove -y
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
+git --version
+
 case "$TARGETARCH" in
   amd64)
       TARBALL="git-lfs-linux-amd64-v${GIT_LFS_VER}.tar.gz"
