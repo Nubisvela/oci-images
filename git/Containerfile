@@ -1,8 +1,9 @@
+ARG BUILDPLATFORM
+ARG BASE="docker.io/library/debian:trixie-slim"
+
 FROM --platform=$BUILDPLATFORM tonistiigi/xx AS xx
 
-ARG BUILDPLATFORM
-ARG FROM="docker.io/library/debian:trixie-slim"
-FROM --platform=$BUILDPLATFORM ${FROM} AS build
+FROM --platform=$BUILDPLATFORM ${BASE} AS build
 
 ARG TARGETPLATFORM
 ARG BUILD_SRC_SH
@@ -14,9 +15,7 @@ RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/install.sh \
     GIT_VER=$GIT_VER \
     sh /tmp/install.sh
 
-ARG BUILDPLATFORM
-ARG FROM="docker.io/library/debian:trixie-slim"
-FROM --platform=${BUILDPLATFORM} ${FROM} AS basic
+FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH

@@ -22,19 +22,19 @@ jobs:
         run: |
           set -euo pipefail
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
-          NAMESPACE=$(yq '.namespace' "$MANIFEST")
-          NAME=$(yq '.name' "$MANIFEST")
-          TAG=$(yq '.tags[0]' "$MANIFEST")
+          NAMESPACE=$(yq '.namespace' $MANIFEST)
+          NAME=$(yq '.name' $MANIFEST)
+          TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
-          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+          mapfile -t TAGS < <(yq -r '.tags[]' $MANIFEST)
 
           echo "VERSION=$(date -u +"%Y%m%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
-          echo "REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")" >> $GITHUB_ENV
-          echo "REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV

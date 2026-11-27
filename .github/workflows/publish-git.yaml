@@ -26,20 +26,20 @@ jobs:
         run: |
           set -euo pipefail
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
-          NAMESPACE=$(yq '.namespace' "$MANIFEST")
-          NAME=$(yq '.name' "$MANIFEST")
-          TAG=$(yq '.tags[0]' "$MANIFEST")
+          NAMESPACE=$(yq '.namespace' $MANIFEST)
+          NAME=$(yq '.name' $MANIFEST)
+          TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
-          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+          mapfile -t TAGS < <(yq -r '.tags[]' $MANIFEST)
 
           echo "GIT_VER=$(yq '.git.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
           echo "GIT_LFS_VER=$(yq '.git-lfs.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
+          echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
-          echo "REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")" >> $GITHUB_ENV
-          echo "REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "BUILD_SRC_SH=./{{ os }}/build-src.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
@@ -52,7 +52,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg FROM="$FROM" \
+            --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg GIT_VER="$GIT_VER" \

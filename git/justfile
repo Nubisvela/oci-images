@@ -10,7 +10,7 @@ build os='alpine':
     GIT_LFS_VER=$(yq '.git-lfs.version' ../deps.yaml)
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
-    FROM=$(yq '.from' "$MANIFEST")
+    BASE=$(yq '.base' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -26,7 +26,7 @@ build os='alpine':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
-        --build-arg FROM="$FROM" \
+        --build-arg BASE="$BASE" \
         --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg REVISION="$REVISION" \

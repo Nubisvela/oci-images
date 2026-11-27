@@ -1,4 +1,4 @@
-from: docker.io/library/debian:trixie-slim
+base: docker.io/library/debian:trixie-slim
 name: git
 namespace: nubisvela
 registry:
