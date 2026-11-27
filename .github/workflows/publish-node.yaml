@@ -71,7 +71,7 @@ jobs:
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" \
-            "docker://docker.io/$IMAGE"
+            "docker://docker.io/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
@@ -92,7 +92,7 @@ jobs:
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" \
-            "docker://ghcr.io/$IMAGE"
+            "docker://ghcr.io/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
