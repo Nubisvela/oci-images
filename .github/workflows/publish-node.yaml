@@ -80,7 +80,7 @@ jobs:
       - name: Log in to GHRC (GitHub Container Registry)
         uses: redhat-actions/podman-login@v2
         with:
-          username: ${{ github.actor }}
+          username: ${{ github.repository_owner }}
           password: ${{ github.token }}
           registry: ghcr.io/${{ github.repository_owner }}
 
