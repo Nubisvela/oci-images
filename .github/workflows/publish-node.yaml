@@ -43,6 +43,9 @@ jobs:
       - name: Build image
         run: |
           set -euo pipefail
+          echo "pwd: $(pwd)"
+          echo "github.workspace: ${{ github.workspace }}"
+          echo "IMAGE_DIR: $IMAGE_DIR"
           cd $IMAGE_DIR
           podman manifest create "$IMAGE"
           podman build \
