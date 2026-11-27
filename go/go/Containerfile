@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE_IMAGE="docker.io/library/golang:1.27-trixie"
+ARG BASE_IMAGE="docker.io/library/debian:trixie-slim"
 
 FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
 

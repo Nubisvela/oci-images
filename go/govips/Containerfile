@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE_IMAGE="docker.io/library/golang:1.27-trixie"
+ARG BASE_IMAGE="docker.io/library/debian:trixie-sim"
 
 FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
 
@@ -13,12 +13,11 @@ LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Golang + davidbyttow/govips runtime image"
-LABEL org.opencontainers.image.licenses="BSD-3-Clause"
+LABEL org.opencontainers.image.licenses="BSD-3-Clause AND MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
-
-ARG INSTALL_DEPS_SH
-ARG USE_CN_MIRROR=""
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     USE_CN_MIRROR="$USE_CN_MIRROR" \
     sh /tmp/install.sh
+
+WORKDIR /workspace
