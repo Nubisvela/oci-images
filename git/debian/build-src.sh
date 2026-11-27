@@ -18,15 +18,17 @@ export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
 export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
 export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
-eval "$(xx-info env)"
-echo "LIBRARY_PATH: $LIBRARY_PATH"
-echo "CPPFLAGS: $CPPFLAGS"
-echo "LDFLAGS: $LDFLAGS"
-echo "PKG_CONFIG_PATH: $PKG_CONFIG_PATH"
+# eval "$(xx-info env)"
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
     --prefix=/usr/local
+if [ $? -ne 0 ]; then
+    echo "============ CONFIG.LOG ERROR ============"
+    tail -n 100 config.log
+    echo "=========================================="
+    exit $?
+fi
 { echo 'NO_GETTEXT=YesPlease';
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';
