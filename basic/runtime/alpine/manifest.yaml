@@ -1,6 +1,9 @@
-base_image: docker.io/library/alpine:3.24
+from: docker.io/library/alpine:3.24
 name: basic-runtime
-namespace: docker.io/nubisvela
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.cn-south-1.myhuaweicloud.com
 tags:
   - alpine3.24
   - alpine

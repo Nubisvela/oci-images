@@ -1,10 +1,9 @@
 ARG BUILDPLATFORM
-ARG BASE_IMAGE="docker.io/library/debian:trixie-slim"
+ARG FROM="docker.io/library/debian:trixie-slim"
 
-FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+FROM --platform=${BUILDPLATFORM} ${FROM}
 
 ARG INSTALL_DEPS_SH
-ARG USE_CN_MIRROR=""
 ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
@@ -17,7 +16,6 @@ LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
-    USE_CN_MIRROR="$USE_CN_MIRROR" \
     sh /tmp/install.sh
 
 WORKDIR /workspace

@@ -1,22 +1,17 @@
-
 #!/usr/bin/env just --justfile
 
 default:
     just --list
 
-build os='alpine' namespace='' use_cn_mirror='':
+build os='alpine':
     #!/usr/bin/env bash
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
-    BASE_IMAGE=$(yq '.base_image' "$MANIFEST")
+    FROM=$(yq '.from' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
-    # Optional custom namespace
-    if [ ! -z "{{ namespace }}" ]; then
-        NAMESPACE="{{ namespace }}"
-    fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
     if $(podman manifest exists "$IMAGE"); then
@@ -28,8 +23,7 @@ build os='alpine' namespace='' use_cn_mirror='':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
-        --build-arg BASE_IMAGE="$BASE_IMAGE" \
-        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
+        --build-arg FROM="$FROM" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg VERSION="$VERSION" \
         --build-arg CREATED_AT="$CREATED_AT" \
@@ -42,40 +36,41 @@ build os='alpine' namespace='' use_cn_mirror='':
         podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
     done
 
-push os='alpine' namespace='':
+push os='alpine':
     #!/usr/bin/env bash
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")
+    REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
-    # Optional custom namespace
-    if [ ! -z "{{ namespace }}" ]; then
-        NAMESPACE="{{ namespace }}"
-    fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
-    # Push images.
+    mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+    # Push images to Docker Hub registry
     podman manifest push --all \
         --compression-format=zstd --compression-level=10 \
-        "$IMAGE"
-    # Read tags from manifest file
-    mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
-    # Push all tags
+        "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
     for TAG in "${TAGS[@]}"; do
         podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG"
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+    done
+    # Push images to SWR registry
+    podman manifest push --all \
+        --compression-format=zstd --compression-level=10 \
+        "$IMAGE" "$REGISTRY_SWR/$IMAGE"
+    for TAG in "${TAGS[@]}"; do
+        podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
     done
 
-publish os='alpine' namespace='' use_cn_mirror='':
+publish os='alpine':
     #!/usr/bin/env bash
-    just build "{{ os }}" "{{ namespace }}" "{{ use_cn_mirror }}" || exit 1
-    just push "{{ os }}" "{{ namespace }}"
+    just build "{{ os }}" || exit 1
+    just push "{{ os }}"
 
 publish-matrix:
     just publish alpine
     just publish debian
-
-publish-cn-matrix:
-    just publish alpine swr.cn-south-1.myhuaweicloud.com/nubisvela true
-    just publish debian swr.cn-south-1.myhuaweicloud.com/nubisvela true
