@@ -17,8 +17,8 @@ jobs:
 
       - name: Upgrade Podman
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends --only-upgrade podman
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends --only-upgrade podman
           podman --version
 
       - name: Parse manifest
