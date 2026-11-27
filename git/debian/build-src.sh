@@ -15,7 +15,8 @@ cd /usr/src/git
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
-    --prefix=/usr/local
+    --prefix=/usr/local \
+    > /tmp/configure.log 2>&1
 { echo 'NO_GETTEXT=YesPlease';
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';
@@ -28,5 +29,5 @@ cd /usr/src/git
     echo 'NO_PYTHON=YesPlease';
     echo 'NO_PERL=YesPlease';
     echo 'NO_CURSES=YesPlease'; } > config.mak
-make -j"$(nproc)" all
-make install DESTDIR=/out
+make -j"$(nproc)" QUIET_MAKE=YesPlease all
+make QUIET_MAKE=YesPlease install DESTDIR=/out
