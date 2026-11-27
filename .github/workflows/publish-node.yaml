@@ -20,10 +20,10 @@ jobs:
         run: |
           set -euo pipefail
           echo "MANIFEST=./${{ matrix.node-version }}/manifest.yaml" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST") >> $GITHUB_ENV
-          echo "NAME=$(yq '.name' "$MANIFEST") >> $GITHUB_ENV
-          echo "NAMESPACE=$(yq '.namespace' "$MANIFEST") >> $GITHUB_ENV
-          echo "TAG=$(yq '.tags[0]' "$MANIFEST") >> $GITHUB_ENV
+          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAME=$(yq '.name' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAMESPACE=$(yq '.namespace' "$MANIFEST")" >> $GITHUB_ENV
+          echo "TAG=$(yq '.tags[0]' "$MANIFEST")" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.node-version }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$NAMESPACE/$NAME:$TAG" >> $GITHUB_ENV
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
