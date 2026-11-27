@@ -14,6 +14,10 @@ tar -xzf /tmp/git.tar.gz -C /usr/src/git --strip-components=1
 cd /usr/src/git
 
 eval "$(xx-info env)"
+echo "LIBRARY_PATH: $LIBRARY_PATH"
+echo "CPPFLAGS: $CPPFLAGS"
+echo "LDFLAGS: $LDFLAGS"
+echo "PKG_CONFIG_PATH" $PKG_CONFIG_PATH"
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
