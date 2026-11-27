@@ -10,9 +10,9 @@ export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 
 apk update
-apk add --no-cache build-base clang lld file curl ca-certificates
+apk add --no-cache make gcc clang lld file curl ca-certificates
 xx-apk update
-xx-apk add --no-cache build-base linux-headers musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
+xx-apk add --no-cache gcc linux-headers musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
 
 update-ca-certificates
 
