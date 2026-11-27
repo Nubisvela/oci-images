@@ -11,9 +11,9 @@ export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 echo "xx-cc triple: $(xx-cc -dumpmachine)"
 
 apk update
-apk add --no-cache clang lld build-base curl ca-certificates
+apk add --no-cache clang lld curl ca-certificates
 xx-apk update
-xx-apk add --no-cache gcc linux-headers musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
+xx-apk add --no-cache gcc musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
 
 update-ca-certificates
 
