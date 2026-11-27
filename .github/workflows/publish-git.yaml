@@ -41,7 +41,7 @@ jobs:
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "BUILD_SRC_SH=./{{ os }}/build-src.sh" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
