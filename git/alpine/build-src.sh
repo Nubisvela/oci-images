@@ -4,6 +4,8 @@ set -euo pipefail
 apk update
 apk add --no-cache clang lld build-base curl
 xx-apk add --no-cache \
+    linux-headers \
+    musl-dev \
     curl-dev \
     openssl-dev \
     expat-dev \
