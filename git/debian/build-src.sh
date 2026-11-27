@@ -4,10 +4,10 @@ set -eu
 eval "$(xx-info env)"
 TRIPLET="$(xx-info triple)"
 export CC="xx-cc"
-export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
-export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
-export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
-export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
+export PKG_CONFIG_PATH="/usr/${TRIPLET}/lib/pkgconfig:/usr/${TRIPLET}/usr/lib/pkgconfig"
+export LIBRARY_PATH="/usr/${TRIPLET}/lib:/usr/${TRIPLET}/usr/lib"
+export LDFLAGS="-L/usr/${TRIPLET}/lib -L/usr/${TRIPLET}/usr/lib"
+export CPPFLAGS="-I/usr/${TRIPLET}/include -I/usr/${TRIPLET}/usr/include"
 
 apt-get update
 apt-get install -y --no-install-recommends make gcc clang lld file curl ca-certificates
