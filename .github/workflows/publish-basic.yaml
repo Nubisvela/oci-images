@@ -25,19 +25,17 @@ jobs:
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
-          REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")
-          REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
           echo "VERSION=$VERSION" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
-          echo "REGISTRY_DOCKER=$REGISTRY_DOCKER" >> $GITHUB_ENV
-          echo "REGISTRY_SWR=$REGISTRY_SWR" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
@@ -49,7 +47,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg FROM="$FROM" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg VERSION="$VERSION" \
             --build-arg REVISION="{{ github.sha }}" \
