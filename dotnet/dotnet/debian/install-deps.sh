@@ -10,9 +10,13 @@ apt-get install -y --no-install-recommends  \
     libicu76 libicu-dev \
     libssl3t64 \
     libstdc++6 \
-    tzdata
+    tzdata \
+    curl \
+    ca-certificates
 apt-get clean
 rm -rf /var/lib/apt/lists/*
+
+update-ca-certificates
 
 CHANNEL=${VERSION%.*}
 case "$TARGETARCH" in

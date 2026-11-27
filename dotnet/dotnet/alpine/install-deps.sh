@@ -9,8 +9,13 @@ apk add --no-cache \
     libstdc++ \
     icu-libs icu-data-full icu-dev \
     tzdata \
-    krb5
+    krb5 \
+    bash \
+    curl \
+    ca-certificates
 rm -rf /var/cache/apk/*
+
+update-ca-certificates
 
 CHANNEL=${VERSION%.*}
 case "$TARGETARCH" in

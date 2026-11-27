@@ -78,10 +78,17 @@ push os='alpine' channel='sts' version='':
     if [ "{{ os }}" = "alpine" ]; then
         TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="alpine"
+            TAGS[2]="sts-alpine"
+        else
+            TAGS[2]="lts-alpine"
         fi
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
+        if [ "{{ channel }}" = "sts" ]; then
+            TAGS[2]="sts"
+        else
+            TAGS[2]="lts"
+        fi
     fi
     # Push images to Docker Hub registry
     podman manifest push --all \
