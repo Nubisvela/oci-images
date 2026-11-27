@@ -9,6 +9,8 @@ jobs:
     strategy:
       matrix:
         os: [alpine, debian]
+    env:
+      DIR: ./node/node-cicd
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -20,8 +22,6 @@ jobs:
           podman --version
 
       - name: Parse manifest
-        env:
-          DIR: ./node/node-cicd
         run: |
           set -euo pipefail
           MANIFEST=$DIR/${{ matrix.os }}/manifest.yaml
@@ -43,6 +43,7 @@ jobs:
       - name: Build image
         run: |
           set -euo pipefail
+          cd $DIR
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BASE_IMAGE="$BASE_IMAGE" \
