@@ -27,7 +27,7 @@ build os='alpine' channel='sts' version='':
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
     fi
-    TAG=TAGS[0]
+    TAG=${TAGS[0]}
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
     if $(podman manifest exists "$IMAGE"); then
@@ -73,7 +73,7 @@ push os='alpine' channel='sts' version='':
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
     fi
-    TAG=TAGS[0]
+    TAG=${TAGS[0]}
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Push images to Docker Hub registry
     podman manifest push \
