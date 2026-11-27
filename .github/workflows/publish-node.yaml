@@ -68,6 +68,8 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
+          podman login docker.io -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login docker.io
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" \
