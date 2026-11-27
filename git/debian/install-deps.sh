@@ -1,9 +1,10 @@
 #!/bin/sh
 set -euo pipefail
 
-apk update
-apk add --no-cache ca-certificates curl \
-    libcurl libssl3 libexpat zlib pcre2
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates curl \
+    libcurl4 libssl3 libexpat1 zlib1g pcre2
+rm -rf /var/lib/apt/lists/*
 
 update-ca-certificates
 

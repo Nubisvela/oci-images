@@ -1,7 +1,7 @@
 #!/bin/sh
 set -euo pipefail
 
-DEPS="libssl-dev libcurl4-openssl-dev libexpat1-dev zlib1g-dev libpcre2-dev"
+DEPS="libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev"
 apt-get update
 apt-get install -y --no-install-recommends build-essential $DEPS
 xx-apt install -y $DEPS
