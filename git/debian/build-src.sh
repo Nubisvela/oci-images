@@ -40,7 +40,6 @@ cd /usr/src/git
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';
     echo 'NO_SYS_POLL_H=1';
-    echo 'ICONV_OMITS_BOM=Yes';
     echo 'INSTALL_SYMLINKS=1';
     echo 'USE_LIBPCRE2=YesPlease';
     echo 'USE_ZLIB=YesPlease';
