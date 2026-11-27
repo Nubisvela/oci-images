@@ -15,7 +15,7 @@ ARG CREATED_AT
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
-LABEL org.opencontainers.image.description=".NET SDK image for CI/CD"
+LABEL org.opencontainers.image.description=".NET SDK for CI/CD"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 

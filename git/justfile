@@ -14,6 +14,7 @@ build os='alpine':
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
+    BUILD_SRC_SH="./{{ os }}/build-src.sh"
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
@@ -26,6 +27,7 @@ build os='alpine':
     podman manifest create "$IMAGE"
     podman build \
         --build-arg FROM="$FROM" \
+        --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg REVISION="$REVISION" \
         --build-arg GIT_VER="$GIT_VER" \

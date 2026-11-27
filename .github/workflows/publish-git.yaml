@@ -41,6 +41,7 @@ jobs:
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./{{ os }}/build-src.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
@@ -52,6 +53,7 @@ jobs:
           podman manifest create "$IMAGE"
           podman build \
             --build-arg FROM="$FROM" \
+            --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg GIT_VER="$GIT_VER" \
             --build-arg GIT_LFS_VER="$GIT_LFS_VER" \

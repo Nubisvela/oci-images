@@ -1,7 +1,21 @@
 ARG BUILDPLATFORM
 ARG FROM="docker.io/library/debian:trixie-slim"
 
-FROM --platform=${BUILDPLATFORM} ${FROM}
+FROM --platform=$BUILDPLATFORM tonistiigi/xx AS xx
+
+FROM --platform=$BUILDPLATFORM ${FROM} AS build
+
+ARG TARGETPLATFORM
+ARG BUILD_SRC_SH
+
+COPY --from=xx / /
+
+RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/install.sh \
+    TARGETARCH="$TARGETARCH" \
+    GIT_VER=$GIT_VER \
+    sh /tmp/install.sh
+
+FROM --platform=${BUILDPLATFORM} ${FROM} AS basic
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
@@ -19,8 +33,9 @@ LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
-    GIT_VER=$GIT_VER \
     GIT_LFS_VER=$GIT_LFS_VER \
     sh /tmp/install.sh
+
+COPY --from=builder /out/usr/local /usr/local
 
 WORKDIR /workspace
