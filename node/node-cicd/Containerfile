@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
-ARG BASE_IMAGE="docker.io/library/node:26-trixie-slim"
+ARG FROM="docker.io/library/node:26-trixie-slim"
 
-FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+FROM --platform=${BUILDPLATFORM} ${FROM}
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH

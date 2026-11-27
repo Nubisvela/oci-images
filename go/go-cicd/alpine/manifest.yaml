@@ -1,4 +1,4 @@
-base_image: docker.io/library/golang:1.27-alpine3.24
+from: docker.io/library/golang:1.27-alpine3.24
 name: go
 namespace: docker.io/nubisvela
 tags:

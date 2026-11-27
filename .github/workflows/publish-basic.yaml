@@ -21,7 +21,6 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          VERSION=$(date -u +"%Y%m%d")
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
@@ -29,7 +28,7 @@ jobs:
           IMAGE=$NAMESPACE/$NAME:$TAG
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "VERSION=$(date -u +"%Y%m%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV

@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
-ARG BASE_IMAGE="docker.io/library/debian:trixie-slim"
+ARG FROM="docker.io/library/debian:trixie-slim"
 
-FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+FROM --platform=${BUILDPLATFORM} ${FROM}
 
 ARG INSTALL_DEPS_SH
 ARG USE_CN_MIRROR=""

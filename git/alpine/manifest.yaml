@@ -1,4 +1,4 @@
-base_image: docker.io/library/alpine:3.24
+from: docker.io/library/alpine:3.24
 name: git
 namespace: docker.io/nubisvela
 tags:

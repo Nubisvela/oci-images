@@ -29,7 +29,7 @@ jobs:
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
@@ -43,7 +43,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg FROM="$FROM" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
@@ -99,7 +99,7 @@ jobs:
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
@@ -113,7 +113,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg FROM="$FROM" \
             --build-arg JQ_VER="$JQ_VER" \
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
@@ -167,7 +167,7 @@ jobs:
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
@@ -180,7 +180,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg FROM="$FROM" \
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -235,7 +235,7 @@ jobs:
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
@@ -249,7 +249,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg FROM="$FROM" \
             --build-arg JQ_VER="$JQ_VER" \
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \

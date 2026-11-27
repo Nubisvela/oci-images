@@ -1,4 +1,4 @@
-base_image: docker.io/nubisvela/basic-runtime:alpine3.24
+from: docker.io/nubisvela/basic-runtime:alpine3.24
 name: dotnet
 namespace: docker.io/nubisvela
 tags:

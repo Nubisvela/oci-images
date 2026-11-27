@@ -1,11 +1,10 @@
 ARG BUILDPLATFORM
-ARG BASE_IMAGE="docker.io/library/debian:trixie-slim"
+ARG FROM="docker.io/library/debian:trixie-slim"
 
-FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+FROM --platform=${BUILDPLATFORM} ${FROM}
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
-ARG USE_CN_MIRROR=""
 ARG GIT_VER
 ARG GIT_LFS_VER
 ARG REVISION=""
@@ -20,7 +19,6 @@ LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
-    USE_CN_MIRROR="$USE_CN_MIRROR" \
     GIT_VER=$GIT_VER \
     GIT_LFS_VER=$GIT_LFS_VER \
     sh /tmp/install.sh

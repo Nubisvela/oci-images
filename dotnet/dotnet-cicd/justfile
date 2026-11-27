@@ -16,7 +16,7 @@ build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     YQ_VER=$(yq '.yq.version' ../../deps.yaml)
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
-    BASE_IMAGE=$(yq '.base_image' "$MANIFEST")
+    FROM=$(yq '.from' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -35,7 +35,7 @@ build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
-        --build-arg BASE_IMAGE="$BASE_IMAGE" \
+        --build-arg FROM="$FROM" \
         --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg REVISION="$REVISION" \

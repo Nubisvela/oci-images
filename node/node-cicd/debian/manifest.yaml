@@ -1,4 +1,4 @@
-base_image: docker.io/library/node:26-trixie-slim
+from: docker.io/library/node:26-trixie-slim
 name: node
 namespace: docker.io/nubisvela
 tags:

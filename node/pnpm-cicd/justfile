@@ -8,7 +8,7 @@ build os='alpine' namespace='' use_cn_mirror='':
     #!/usr/bin/env bash
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
-    BASE_IMAGE=$(yq '.base_image' "$MANIFEST")
+    FROM=$(yq '.from' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -19,7 +19,7 @@ build os='alpine' namespace='' use_cn_mirror='':
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Optional use image mirror
     if [ ! -z "{{ use_cn_mirror }}" ]; then
-        BASE_IMAGE=$(yq '.base_image_mirror' "$MANIFEST")
+        FROM=$(yq '.from_mirror' "$MANIFEST")
     fi
     # Remove existing podman manifest
     if $(podman manifest exists "$IMAGE"); then
@@ -28,7 +28,7 @@ build os='alpine' namespace='' use_cn_mirror='':
     # Build images
     podman manifest create "$IMAGE"
     podman build \
-        --build-arg BASE_IMAGE="$BASE_IMAGE" \
+        --build-arg FROM="$FROM" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
     # Read tags from manifest file

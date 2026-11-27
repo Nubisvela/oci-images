@@ -25,8 +25,6 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          GIT_VER=$(yq '.git.version' ${{ github.workspace }}/deps.yaml)
-          GIT_LFS_VER=$(yq '.git-lfs.version' ${{ github.workspace }}/deps.yaml)
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
@@ -34,12 +32,14 @@ jobs:
           IMAGE=$NAMESPACE/$NAME:$TAG
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
 
-          echo "GIT_VER=$GIT_VER" >> $GITHUB_ENV
-          echo "GIT_LFS_VER=$GIT_LFS_VER" >> $GITHUB_ENV
+          echo "GIT_VER=$(yq '.git.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
+          echo "GIT_LFS_VER=$(yq '.git-lfs.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "FROM=$(yq '.from' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
@@ -51,7 +51,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg FROM="$FROM" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg GIT_VER="$GIT_VER" \
             --build-arg GIT_LFS_VER="$GIT_LFS_VER" \
@@ -65,17 +65,34 @@ jobs:
 
       - name: Login to Docker Hub
         run: |
-          podman login docker.io -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
-          podman login --get-login docker.io
+          podman login $REGISTRY_DOCKER -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login $REGISTRY_DOCKER
 
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG"
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
-              "$NAMESPACE/$NAME:$TAG"
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to SWR (SoftWare Repository for Container)
+        run: |
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
+          podman login --get-login $REGISTRY_SWR
+
+      - name: Publish to SWR (SoftWare Repository for Container)
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done

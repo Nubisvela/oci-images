@@ -1,4 +1,4 @@
-base_image: docker.io/library/debian:trixie-slim
+from: docker.io/library/debian:trixie-slim
 name: git
 namespace: docker.io/nubisvela
 tags:
