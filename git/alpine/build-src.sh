@@ -17,8 +17,7 @@ eval "$(xx-info env)"
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
-    --prefix=/usr/local \
-    > /tmp/configure.log 2>&1
+    --prefix=/usr/local
 { echo 'NO_GETTEXT=YesPlease';
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';
