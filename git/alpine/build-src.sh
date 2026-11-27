@@ -15,11 +15,11 @@ mkdir -p /usr/src/git
 tar -xzf /tmp/git.tar.gz -C /usr/src/git --strip-components=1
 cd /usr/src/git
 
-# TRIPLET="$(xx-info triple)"
-# export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
-# export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
-# export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
-# export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
+TRIPLET="$(xx-info triple)"
+export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
+export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
+export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
+export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
