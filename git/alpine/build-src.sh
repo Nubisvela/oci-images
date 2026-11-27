@@ -1,7 +1,9 @@
 #!/bin/sh
-set -euo pipefail
+set -eu
 
 eval "$(xx-info env)"
+echo "CC=$CC"
+echo "CFLAGS=$CFLAGS"
 
 apk update
 apk add --no-cache clang lld build-base curl ca-certificates
@@ -23,7 +25,8 @@ export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
-    --prefix=/usr/local
+    --prefix=/usr/local \
+    ac_cv_prog_cc_cross=yes
 if [ $? -ne 0 ]; then
     echo "============ CONFIG.LOG ERROR ============"
     tail -n 100 config.log
