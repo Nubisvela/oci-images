@@ -8,14 +8,16 @@ export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
 export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
 export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
-echo "xx-cc triple: $(xx-cc -dumpmachine)"
 
 apt-get update
-apt-get install -y --no-install-recommends clang lld curl ca-certificates
+apt-get install -y --no-install-recommends clang lld file curl ca-certificates
 xx-apt-get update
 xx-apt-get install -y gcc libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
 
 update-ca-certificates
+
+which clang
+xx-cc -dumpmachine
 
 curl -fsSL -o /tmp/git.tar.gz \
     "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"
@@ -24,7 +26,7 @@ tar -xzf /tmp/git.tar.gz -C /usr/src/git --strip-components=1
 
 cd /usr/src/git
 ./configure \
-    --build=$(xx-info) \
+    --build=$(gcc -dumpmachine) \
     --host=$(xx-info) \
     --prefix=/usr/local \
     ac_cv_prog_cc_cross=yes > /tmp/configure.out 2>&1 || {
