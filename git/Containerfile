@@ -31,11 +31,11 @@ LABEL org.opencontainers.image.description="Git + git-lfs"
 LABEL org.opencontainers.image.licenses="GPL-2.0-only AND MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
+COPY --from=build /out/usr/local /usr/local
+
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
     GIT_LFS_VER=$GIT_LFS_VER \
     sh /tmp/install.sh
-
-COPY --from=builder /out/usr/local /usr/local
 
 WORKDIR /workspace

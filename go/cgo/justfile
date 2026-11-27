@@ -7,7 +7,7 @@ build os='alpine' namespace='' use_cn_mirror='':
     #!/usr/bin/env bash
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
-    FROM=$(yq '.from' "$MANIFEST")
+    BASE=$(yq '.base' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -31,7 +31,7 @@ build os='alpine' namespace='' use_cn_mirror='':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
-        --build-arg FROM="$FROM" \
+        --build-arg BASE="$BASE" \
         --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
         --build-arg GOPROXY="$GOPROXY" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \

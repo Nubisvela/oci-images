@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
-ARG FROM="docker.io/nubisvela/git:2.56"
+ARG BASE="docker.io/nubisvela/git:2.56"
 
-FROM --platform=${BUILDPLATFORM} ${FROM}
+FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH

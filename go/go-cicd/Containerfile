@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
-ARG FROM="docker.io/library/golang:1.27-trixie"
+ARG BASE="docker.io/library/golang:1.27-trixie"
 
-FROM --platform=${BUILDPLATFORM} ${FROM}
+FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH

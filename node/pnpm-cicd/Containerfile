@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
-ARG FROM="docker.io/nubisvela/node:26-cicd"
+ARG BASE="docker.io/nubisvela/node:26-cicd"
 
-FROM --platform=${BUILDPLATFORM} ${FROM}
+FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG REVISION=""
 ARG CREATED_AT

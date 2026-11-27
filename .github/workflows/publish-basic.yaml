@@ -30,7 +30,7 @@ jobs:
 
           echo "VERSION=$(date -u +"%Y%m%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
-          echo "FROM=$(yq '.from' $MANIFEST)" >> $GITHUB_ENV
+          echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
@@ -46,7 +46,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-            --build-arg FROM="$FROM" \
+            --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg VERSION="$VERSION" \
             --build-arg REVISION="{{ github.sha }}" \

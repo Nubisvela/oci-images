@@ -1,4 +1,4 @@
-from: docker.io/library/basic-runtime:trixie-slim
+base: docker.io/library/basic-runtime:trixie-slim
 name: dotnet
 namespace: docker.io/nubisvela
 tags:

@@ -3,7 +3,7 @@ set -euo pipefail
 
 apk update
 apk add --no-cache ca-certificates curl \
-    libcurl libssl3 libexpat zlib pcre2 ncurses
+    libcurl libssl3 libexpat zlib pcre2
 
 update-ca-certificates
 
