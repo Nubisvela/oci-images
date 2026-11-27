@@ -11,7 +11,7 @@ export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 echo "xx-cc triple: $(xx-cc -dumpmachine)"
 
 apt-get update
-apt-get install -y --no-install-recommends build-essential curl ca-certificates
+apt-get install -y --no-install-recommends clang lld build-essential curl ca-certificates
 xx-apt-get update
 xx-apt-get install -y gcc libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
 
