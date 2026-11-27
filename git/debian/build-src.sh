@@ -10,14 +10,11 @@ export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 
 apt-get update
-apt-get install -y --no-install-recommends make clang lld file curl ca-certificates
+apt-get install -y --no-install-recommends build-essential clang lld file curl ca-certificates
 xx-apt-get update
-xx-apt-get install -y gcc libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
+xx-apt-get install -y libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
 
 update-ca-certificates
-
-which clang
-xx-cc -dumpmachine
 
 curl -fsSL -o /tmp/git.tar.gz \
     "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"
