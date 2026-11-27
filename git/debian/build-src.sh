@@ -14,15 +14,15 @@ tar -xzf /tmp/git.tar.gz -C /usr/src/git --strip-components=1
 cd /usr/src/git
 
 TRIPLET="$(xx-info triple)"
-export PKG_CONFIG_PATH="/usr/${TRIPLET}/lib/pkgconfig:/usr/${TRIPLET}/usr/lib/pkgconfig"
-export LIBRARY_PATH="/usr/${TRIPLET}/lib:/usr/${TRIPLET}/usr/lib"
-export LDFLAGS="-L/usr/${TRIPLET}/lib -L/usr/${TRIPLET}/usr/lib"
-export CPPFLAGS="-I/usr/${TRIPLET}/include -I/usr/${TRIPLET}/usr/include"
+export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
+export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
+export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
+export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 eval "$(xx-info env)"
 echo "LIBRARY_PATH: $LIBRARY_PATH"
 echo "CPPFLAGS: $CPPFLAGS"
 echo "LDFLAGS: $LDFLAGS"
-echo "PKG_CONFIG_PATH" $PKG_CONFIG_PATH"
+echo "PKG_CONFIG_PATH: $PKG_CONFIG_PATH"
 ./configure \
     --build=$(xx-info) \
     --host=$(xx-info) \
