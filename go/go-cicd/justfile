@@ -30,14 +30,18 @@ build os='alpine' namespace='' use_cn_mirror='':
         podman manifest rm "$IMAGE"
     fi
     # Build images
+    REVISION=$(git rev-parse --short=10 HEAD)
+    CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
         --build-arg BASE_IMAGE="$BASE_IMAGE" \
         --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
         --build-arg GOPROXY="$GOPROXY" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg VERSION="1.27" \
         --build-arg JQ_VER="$JQ_VER" \
         --build-arg YQ_VER="$YQ_VER" \
+        --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
     # Read tags from manifest file

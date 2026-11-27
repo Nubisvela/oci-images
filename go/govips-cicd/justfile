@@ -3,114 +3,88 @@
 default:
     just --list
 
-build:
-    cd alpine3.24 && podman build -t nubisvela/go:1.27-alpine-govips .
-    podman tag nubisvela/go:1.27-alpine-govips nubisvela/go:alpine-govips
-    podman tag nubisvela/go:1.27-alpine-govips nubisvela/go:latest-alpine-govips
-
-    cd trixie && podman build -t nubisvela/go:1.27-govips .
-    podman tag nubisvela/go:1.27-govips nubisvela/go:govips
-    podman tag nubisvela/go:1.27-govips nubisvela/go:latest-govips
-
-    cd alpine3.24-cicd && podman build -t nubisvela/go:1.27-alpine-govips-cicd .
-    podman tag nubisvela/go:1.27-alpine-govips-cicd nubisvela/go:alpine-govips-cicd
-    podman tag nubisvela/go:1.27-alpine-govips-cicd nubisvela/go:latest-alpine-govips-cicd
-
-    cd trixie-cicd && podman build -t nubisvela/go:1.27-govips-cicd .
-    podman tag nubisvela/go:1.27-govips-cicd nubisvela/go:govips-cicd
-    podman tag nubisvela/go:1.27-govips-cicd nubisvela/go:latest-govips-cicd
-
-push:
+build os='alpine' namespace='' use_cn_mirror='':
     #!/usr/bin/env bash
-    TAGS=(
-        "1.27-alpine-govips"
-        "latest-alpine-govips"
-        "alpine-govips"
-        "1.27-govips"
-        "latest-govips"
-        "govips"
-        "1.27-alpine-govips-cicd"
-        "latest-alpine-govips-cicd"
-        "alpine-govips-cicd"
-        "1.27-govips-cicd"
-        "latest-govips-cicd"
-        "govips-cicd"
-    )
-    for TAG in "${TAGS[@]}"; do
-        IMG="nubisvela/go:$TAG"
-        podman push --compression-format=zstd --compression-level=10 "$IMG"
-    done
-
-publish:
-    just build
-    just push
-
-build-cn:
-    #!/usr/bin/env bash
-    PWD=$(pwd)
-    if [ -d ".tmp" ]; then
-        rm -rf .tmp
+    # Get dependency versions
+    JQ_VER=$(yq '.jq.version' ../../deps.yaml)
+    YQ_VER=$(yq '.yq.version' ../../deps.yaml)
+    # Read manifest information
+    MANIFEST="./{{ os }}/manifest.yaml"
+    BASE_IMAGE=$(yq '.base_image' "$MANIFEST")
+    NAME=$(yq '.name' "$MANIFEST")
+    NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    TAG=$(yq '.tags[0]' "$MANIFEST")
+    INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
+    # Optional custom namespace
+    if [ ! -z "{{ namespace }}" ]; then
+        NAMESPACE="{{ namespace }}"
     fi
-    mkdir .tmp
-
-    cp -r alpine3.24 trixie .tmp/
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/alpine3.24/Dockerfile
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/trixie/Dockerfile
-    gsed -i \
-        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
-        .tmp/alpine3.24/Dockerfile
-    gsed -i \
-        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
-        .tmp/trixie/Dockerfile
-
-    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips $PWD/.tmp/alpine3.24/
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-govips
-
-    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips $PWD/.tmp/trixie/
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-govips
-
-    cp -r alpine3.24-cicd trixie-cicd .tmp/
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/alpine3.24-cicd/Dockerfile
-    gsed -i 's#RUN#ENV GOPROXY=https://goproxy.cn,https://goproxy.io,direct\n\nRUN#g' .tmp/trixie-cicd/Dockerfile
-    gsed -i \
-        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
-        .tmp/alpine3.24-cicd/Dockerfile
-    gsed -i \
-        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
-        .tmp/trixie-cicd/Dockerfile
-
-    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd $PWD/.tmp/alpine3.24-cicd/
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:alpine-govips-cicd
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-alpine-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-alpine-govips-cicd
-
-    podman build -t swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd $PWD/.tmp/trixie-cicd/
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:govips-cicd
-    podman tag swr.cn-south-1.myhuaweicloud.com/nubisvela/go:1.27-govips-cicd swr.cn-south-1.myhuaweicloud.com/nubisvela/go:latest-govips-cicd
-
-push-cn:
-    #!/usr/bin/env bash
-    TAGS=(
-        "1.27-alpine-govips"
-        "latest-alpine-govips"
-        "alpine-govips"
-        "1.27-govips"
-        "latest-govips"
-        "govips"
-        "1.27-alpine-govips-cicd"
-        "latest-alpine-govips-cicd"
-        "alpine-govips-cicd"
-        "1.27-govips-cicd"
-        "latest-govips-cicd"
-        "govips-cicd"
-    )
+    IMAGE="$NAMESPACE/$NAME:$TAG"
+    # Optional go proxy
+    GOPROXY="https://goproxy.io,direct"
+    if [ ! -z "{{ use_cn_mirror }}" ]; then
+        GOPROXY="https://goproxy.cn,https://goproxy.io,direct"
+    fi
+    # Remove existing podman manifest
+    if $(podman manifest exists "$IMAGE"); then
+        podman manifest rm "$IMAGE"
+    fi
+    # Build images
+    REVISION=$(git rev-parse --short=10 HEAD)
+    CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+    podman manifest create "$IMAGE"
+    podman build \
+        --build-arg BASE_IMAGE="$BASE_IMAGE" \
+        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
+        --build-arg GOPROXY="$GOPROXY" \
+        --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg VERSION="2.20" \
+        --build-arg JQ_VER="$JQ_VER" \
+        --build-arg YQ_VER="$YQ_VER" \
+        --build-arg CREATED_AT="$CREATED_AT" \
+        --platform linux/amd64,linux/arm64 \
+        --manifest "$IMAGE" .
+    # Read tags from manifest file
+    mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+    # Add tags
     for TAG in "${TAGS[@]}"; do
-        IMG="swr.cn-south-1.myhuaweicloud.com/nubisvela/go:$TAG"
-        podman push --compression-format=zstd --compression-level=10 "$IMG"
+        podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
     done
-    podman push --compression-format=zstd --compression-level=10 swr.cn-south-1.myhuaweicloud.com/nubisvela/go
 
-publish-cn:
-    just build-cn
-    just push-cn
+push os='alpine' namespace='':
+    #!/usr/bin/env bash
+    # Read manifest information
+    MANIFEST="./{{ os }}/manifest.yaml"
+    NAME=$(yq '.name' "$MANIFEST")
+    NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    TAG=$(yq '.tags[0]' "$MANIFEST")
+    # Optional custom namespace
+    if [ ! -z "{{ namespace }}" ]; then
+        NAMESPACE="{{ namespace }}"
+    fi
+    IMAGE="$NAMESPACE/$NAME:$TAG"
+    # Push images.
+    podman manifest push --all \
+        --compression-format=zstd --compression-level=10 \
+        "$IMAGE"
+    # Read tags from manifest file
+    mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+    # Push all tags
+    for TAG in "${TAGS[@]}"; do
+        podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG"
+    done
+
+publish os='alpine' namespace='' use_cn_mirror='':
+    #!/usr/bin/env bash
+    just build "{{ os }}" "{{ namespace }}" "{{ use_cn_mirror }}" || exit 1
+    just push "{{ os }}" "{{ namespace }}"
+
+publish-matrix:
+    just publish alpine
+    just publish debian
+
+publish-cn-matrix:
+    just publish alpine swr.cn-south-1.myhuaweicloud.com/nubisvela true
+    just publish debian swr.cn-south-1.myhuaweicloud.com/nubisvela true

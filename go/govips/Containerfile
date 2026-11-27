@@ -6,10 +6,15 @@ FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
 ARG INSTALL_DEPS_SH
 ARG USE_CN_MIRROR=""
 ARG VERSION
+ARG REVISION=""
+ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.description="Golang 1.27 Alpine 3.24 runtime for github.com/davidbyttow/govips"
+LABEL org.opencontainers.image.revision="${REVISION}"
+LABEL org.opencontainers.image.description="Golang + davidbyttow/govips runtime image"
+LABEL org.opencontainers.image.licenses="BSD-3-Clause"
+LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 ARG INSTALL_DEPS_SH
 ARG USE_CN_MIRROR=""

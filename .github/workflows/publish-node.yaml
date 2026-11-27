@@ -1,4 +1,4 @@
-name: Publish Node CI/CD images
+name: Publish Node images
 
 on:
   workflow_dispatch:
@@ -9,6 +9,8 @@ jobs:
     strategy:
       matrix:
         os: [alpine, debian]
+    env:
+      PROJECT_DIR: node/node-cicd
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -21,7 +23,7 @@ jobs:
           set -euo pipefail
           JQ_VER=$(yq '.jq.version' ${{ github.workspace }}/deps.yaml)
           YQ_VER=$(yq '.yq.version' ${{ github.workspace }}/deps.yaml)
-          MANIFEST=${{ github.workspace }}/node/node-cicd/${{ matrix.os }}/manifest.yaml
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -42,7 +44,7 @@ jobs:
       - name: Build image
         run: |
           set -euo pipefail
-          cd ${{ github.workspace }}/node/node-cicd
+          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BASE_IMAGE="$BASE_IMAGE" \
@@ -80,6 +82,8 @@ jobs:
     strategy:
       matrix:
         os: [alpine, debian]
+    env:
+      PROJECT_DIR: node/pnpm-cicd
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -90,7 +94,7 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          MANIFEST=${{ github.workspace }}/node/pnpm-cicd/${{ matrix.os }}/manifest.yaml
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -108,7 +112,7 @@ jobs:
       - name: Build image
         run: |
           set -euo pipefail
-          cd ${{ github.workspace }}/node/pnpm-cicd
+          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BASE_IMAGE="$BASE_IMAGE" \
@@ -143,6 +147,8 @@ jobs:
     strategy:
       matrix:
         os: [alpine, debian]
+    env:
+      PROJECT_DIR: node/astro-cicd
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -153,7 +159,7 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          MANIFEST=${{ github.workspace }}/node/astro-cicd/${{ matrix.os }}/manifest.yaml
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -172,7 +178,7 @@ jobs:
       - name: Build image
         run: |
           set -euo pipefail
-          cd ${{ github.workspace }}/node/astro-cicd
+          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BASE_IMAGE="$BASE_IMAGE" \

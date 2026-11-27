@@ -1,0 +1,209 @@
+name: Publish .NET images
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-dotnet:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [alpine, debian]
+    env:
+      PROJECT_DIR: dotnet/dotnet
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check Podman version
+        run: podman --version
+
+      - name: Parse manifest
+        run: |
+          set -euo pipefail
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
+          NAMESPACE=$(yq '.namespace' "$MANIFEST")
+          NAME=$(yq '.name' "$MANIFEST")
+          TAG=$(yq '.tags[0]' "$MANIFEST")
+          IMAGE=$NAMESPACE/$NAME:$TAG
+          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+
+          echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
+          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAME=$NAME" >> $GITHUB_ENV
+          echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+          echo "TAGS=$TAGS" >> $GITHUB_ENV
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          cd ${{ github.workspace }}/${PROJECT_DIR}
+          podman manifest create "$IMAGE"
+          podman build \
+            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
+            --platform linux/amd64,linux/arm64 \
+            --manifest "$IMAGE" .
+          for TAG in "${TAGS[@]}"; do
+            podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to Docker Hub
+        run: |
+          podman login docker.io -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login docker.io
+
+      - name: Publish to Docker Hub
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG"
+          done
+
+  publish-dotnet-cicd:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [alpine, debian]
+    env:
+      PROJECT_DIR: dotnet/dotnet-cicd
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check Podman version
+        run: podman --version
+
+      - name: Parse manifest
+        run: |
+          set -euo pipefail
+          JQ_VER=$(yq '.jq.version' ${{ github.workspace }}/deps.yaml)
+          YQ_VER=$(yq '.yq.version' ${{ github.workspace }}/deps.yaml)
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
+          NAMESPACE=$(yq '.namespace' "$MANIFEST")
+          NAME=$(yq '.name' "$MANIFEST")
+          TAG=$(yq '.tags[0]' "$MANIFEST")
+          IMAGE=$NAMESPACE/$NAME:$TAG
+          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+
+          echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
+          echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
+          echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
+          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAME=$NAME" >> $GITHUB_ENV
+          echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+          echo "TAGS=$TAGS" >> $GITHUB_ENV
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          cd ${{ github.workspace }}/${PROJECT_DIR}
+          podman manifest create "$IMAGE"
+          podman build \
+            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg JQ_VER="$JQ_VER" \
+            --build-arg YQ_VER="$YQ_VER" \
+            --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
+            --platform linux/amd64,linux/arm64 \
+            --manifest "$IMAGE" .
+          for TAG in "${TAGS[@]}"; do
+            podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to Docker Hub
+        run: |
+          podman login docker.io -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login docker.io
+
+      - name: Publish to Docker Hub
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG"
+          done
+
+  publish-dotnet-sdk:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [alpine, debian]
+    env:
+      PROJECT_DIR: dotnet/dotnet-sdk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check Podman version
+        run: podman --version
+
+      - name: Parse manifest
+        run: |
+          set -euo pipefail
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
+          NAMESPACE=$(yq '.namespace' "$MANIFEST")
+          NAME=$(yq '.name' "$MANIFEST")
+          TAG=$(yq '.tags[0]' "$MANIFEST")
+          IMAGE=$NAMESPACE/$NAME:$TAG
+          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+
+          echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
+          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAME=$NAME" >> $GITHUB_ENV
+          echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+          echo "TAGS=$TAGS" >> $GITHUB_ENV
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          cd ${{ github.workspace }}/${PROJECT_DIR}
+          podman manifest create "$IMAGE"
+          podman build \
+            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
+            --platform linux/amd64,linux/arm64 \
+            --manifest "$IMAGE" .
+          for TAG in "${TAGS[@]}"; do
+            podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to Docker Hub
+        run: |
+          podman login docker.io -u ${{ vars.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login docker.io
+
+      - name: Publish to Docker Hub
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG"
+          done

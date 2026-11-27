@@ -32,8 +32,6 @@ apk add --no-cache libcurl libexpat pcre2 zlib
 apk del .build-deps
 rm -rf /var/cache/apk/*
 
-git --version
-
 case "$TARGETARCH" in
   amd64)
       TARBALL="git-lfs-linux-amd64-v${GIT_LFS_VER}.tar.gz"
@@ -51,4 +49,3 @@ tar -xzf /tmp/git-lfs.tar.gz -C /usr/src/git-lfs --strip-components=1
 chmod +x /usr/src/git-lfs/install.sh
 cd /usr/src/git-lfs/; ./install.sh
 rm -rf /usr/src/git-lfs /tmp/git-lfs.tar.gz
-git-lfs --version
