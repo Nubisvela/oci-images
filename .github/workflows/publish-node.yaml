@@ -71,10 +71,12 @@ jobs:
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" \
             "docker://docker.io/$IMAGE"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" \
               "docker://docker.io/$NAMESPACE/$NAME:$TAG"
           done
 
@@ -90,9 +92,11 @@ jobs:
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" \
             "docker://ghcr.io/$IMAGE"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" \
               "docker://ghcr.io/$NAMESPACE/$NAME:$TAG"
           done
