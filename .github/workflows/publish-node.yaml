@@ -65,7 +65,7 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-          registry: docker.io/nubisvela
+          registry: docker.io
 
       - name: Publish to Docker Hub
         run: |
