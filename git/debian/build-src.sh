@@ -2,8 +2,10 @@
 set -euo pipefail
 
 apt-get update
-apt-get install -y --no-install-recommends build-essential curl
+apt-get install -y --no-install-recommends build-essential curl ca-certificates
 xx-apt install -y libcurl4-openssl-dev libssl-dev libexpat1-dev zlib1g-dev libpcre2-dev
+
+update-ca-certificates
 
 curl -fsSL -o /tmp/git.tar.gz \
     "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"
@@ -20,11 +22,12 @@ cd /usr/src/git
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';
     echo 'NO_SYS_POLL_H=1';
-    echo 'ICONV_OMITS_BOM=Yes'
+    echo 'ICONV_OMITS_BOM=Yes';
     echo 'INSTALL_SYMLINKS=1';
-    echo 'USE_LIBPCRE2=YesPlease'
+    echo 'USE_LIBPCRE2=YesPlease';
+    echo 'USE_ZLIB=YesPlease';
     echo 'NO_RUST=YesPlease';
-    echo 'NO_TCLTK=YesPlease'
+    echo 'NO_TCLTK=YesPlease';
     echo 'NO_PYTHON=YesPlease';
     echo 'NO_PERL=YesPlease';
     echo 'NO_CURSES=YesPlease'; } > config.mak
