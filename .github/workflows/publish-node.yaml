@@ -1,10 +1,10 @@
-name: Publish Node images
+name: Publish Node CI/CD images
 
 on:
   workflow_dispatch:
 
 jobs:
-  publish-node:
+  publish-node-cicd:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -17,9 +17,11 @@ jobs:
         run: podman --version
 
       - name: Parse manifest
+        env:
+          DIR: ./node/node-cicd
         run: |
           set -euo pipefail
-          MANIFEST=./${{ matrix.os }}/manifest.yaml
+          MANIFEST=$DIR/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
@@ -31,7 +33,7 @@ jobs:
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=$DIR/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
