@@ -11,7 +11,7 @@ export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
 
 apk update
 apk add --no-cache clang lld build-base curl ca-certificates
-xx-apk add --no-cache linux-headers musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
+xx-apk add --no-cache gcc linux-headers musl-dev curl-dev openssl-dev expat-dev zlib-dev pcre2-dev
 
 update-ca-certificates
 
@@ -25,11 +25,11 @@ cd /usr/src/git
     --build=$(xx-info) \
     --host=$(xx-info) \
     --prefix=/usr/local \
-    ac_cv_prog_cc_cross=yes || {
-    echo "============ CONFIG.LOG ERROR ============";
-    tail -n 100 config.log;
-    echo "==========================================";
-    exit 1; }
+    ac_cv_prog_cc_cross=yes > /tmp/configure.out 2>&1 || {
+        echo "===== configure stdout ====="; cat /tmp/configure.out
+        echo "===== config.log ====="; tail -n 80 config.log
+        exit 1
+    }
 { echo 'NO_GETTEXT=YesPlease';
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';

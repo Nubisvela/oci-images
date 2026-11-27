@@ -25,11 +25,11 @@ cd /usr/src/git
     --build=$(xx-info) \
     --host=$(xx-info) \
     --prefix=/usr/local \
-    ac_cv_prog_cc_cross=yes || {
-    echo "============ CONFIG.LOG ERROR ============";
-    tail -n 100 config.log;
-    echo "==========================================";
-    exit 1; }
+    ac_cv_prog_cc_cross=yes > /tmp/configure.out 2>&1 || {
+        echo "===== configure stdout ====="; cat /tmp/configure.out
+        echo "===== config.log ====="; tail -n 80 config.log
+        exit 1
+    }
 { echo 'NO_GETTEXT=YesPlease';
     echo 'NO_MSGFMT=YesPlease';
     echo 'NO_REGEX=YesPlease';
