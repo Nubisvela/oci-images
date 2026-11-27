@@ -71,11 +71,11 @@ jobs:
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "docker.io/$IMAGE"
+            "docker://docker.io/$IMAGE"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
-              "docker.io/$NAMESPACE/$NAME:$TAG"
+              "docker://docker.io/$NAMESPACE/$NAME:$TAG"
           done
 
       - name: Log in to GHRC (GitHub Container Registry)
@@ -90,9 +90,9 @@ jobs:
           set -euo pipefail
           podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "ghcr.io/$IMAGE"
+            "docker://ghcr.io/$IMAGE"
           for TAG in "${TAGS[@]}"; do
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
-              "ghcr.io/$NAMESPACE/$NAME:$TAG"
+              "docker://ghcr.io/$NAMESPACE/$NAME:$TAG"
           done
