@@ -10,7 +10,7 @@ jobs:
       matrix:
         os: [alpine, debian]
     env:
-      PROJECT_DIR: go/go
+      PROJECT_DIR: basic/runtime
     steps:
       - name: Checkout
         uses: actions/checkout@v7
