@@ -43,14 +43,18 @@ build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("$SHORT_VER-sdk-alpine" "{{ channel }}-sdk-alpine")
+        TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sdk-alpine"
+            TAGS[2]="sts-alpine"
+        else
+            TAGS[2]="lts-alpine"
         fi
     else
-        TAGS=("$SHORT_VER-sdk" "{{ channel }}-sdk")
+        TAGS=("$SHORT_VER" "{{ channel }}")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sdk"
+            TAGS[2]="sts"
+        else
+            TAGS[2]="lts"
         fi
     fi
     # Add tags
@@ -83,12 +87,12 @@ push os='alpine' channel='sts' version='' namespace='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("$SHORT_VER-sdk-alpine" "{{ channel }}-sdk-alpine")
+        TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sdk-alpine"
+            TAGS[2]="alpine"
         fi
     else
-        TAGS=("$SHORT_VER-sdk" "{{ channel }}-sdk")
+        TAGS=("$SHORT_VER" "{{ channel }}")
         if [ "{{ channel }}" = "sts" ]; then
             TAGS[2]="sdk"
         fi

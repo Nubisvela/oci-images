@@ -2,18 +2,15 @@
 
 ## 简介
 
-本目录下的镜像为 Go 运行环境。
-
-基线为 Go 1.27 版本。
+本镜像用于运行应用程序。
 
 ## 镜像列表
 
 ### Alpine 3.24
 
-- `nubisvela/go:1.27-alpine`
-- `nubisvela/go:latest-alpine`
+- `nubisvela/basic-runtime:alpine3.24`
+- `nubisvela/basic-runtime:alpine`
 
-### Debian trixie
+### Debian trixie slim
 
-- `nubisvela/go:1.27`
-- `nubisvela/go:latest`
+- `nubisvela/basic-runtime:trixie-slim`
