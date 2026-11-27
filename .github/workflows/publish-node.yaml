@@ -86,7 +86,7 @@ jobs:
         with:
           username: ${{ github.actor }}
           password: ${{ github.token }}
-          registry: ghcr.io/nubisvela
+          registry: ghcr.io/${{ github.repository_owner }}
 
       - name: Publish to GHRC (GitHub Container Registry)
         run: |
