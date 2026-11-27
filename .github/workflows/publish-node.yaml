@@ -19,14 +19,20 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          echo "MANIFEST=./${{ matrix.node-version }}/manifest.yaml" >> $GITHUB_ENV
-          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
-          echo "NAME=$(yq '.name' "$MANIFEST")" >> $GITHUB_ENV
-          echo "NAMESPACE=$(yq '.namespace' "$MANIFEST")" >> $GITHUB_ENV
-          echo "TAG=$(yq '.tags[0]' "$MANIFEST")" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=./${{ matrix.node-version }}/install-deps.sh" >> $GITHUB_ENV
-          echo "IMAGE=$NAMESPACE/$NAME:$TAG" >> $GITHUB_ENV
+          MANIFEST=./${{ matrix.node-version }}/manifest.yaml
+          NAMESPACE=$(yq '.namespace' "$MANIFEST")
+          NAME=$(yq '.name' "$MANIFEST")
+          TAG=$(yq '.tags[0]' "$MANIFEST")
+          IMAGE=$NAMESPACE/$NAME:$TAG
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+
+          echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
+          echo "BASE_IMAGE=$(yq '.base_image' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAME=$NAME" >> $GITHUB_ENV
+          echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./${{ matrix.node-version }}/install-deps.sh" >> $GITHUB_ENV
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
       - name: Build image
