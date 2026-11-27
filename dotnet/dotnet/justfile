@@ -38,18 +38,18 @@ build os='alpine' channel='sts' version='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
+        TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sts-alpine"
+            TAGS+=("sts-alpine")
         else
-            TAGS[2]="lts-alpine"
+            TAGS+=("lts-alpine")
         fi
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sts"
+            TAGS+=("sts")
         else
-            TAGS[2]="lts"
+            TAGS+=("lts")
         fi
     fi
     # Add tags
@@ -76,18 +76,18 @@ push os='alpine' channel='sts' version='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("$SHORT_VER-alpine" "{{ channel }}-alpine")
+        TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sts-alpine"
+            TAGS+=("sts-alpine")
         else
-            TAGS[2]="lts-alpine"
+            TAGS+=("lts-alpine")
         fi
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="sts"
+            TAGS+=("sts")
         else
-            TAGS[2]="lts"
+            TAGS+=("lts")
         fi
     fi
     # Push images to Docker Hub registry

@@ -43,14 +43,18 @@ build os='alpine' channel='sts' version='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("$SHORT_VER-cicd-alpine" "{{ channel }}-cicd-alpine")
+        TAGS=("${SHORT_VER}-cicd-alpine" "{{ channel }}-cicd-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="cicd-alpine"
+            TAGS+=("sts-cicd-alpine")
+        else
+            TAGS+=("lts-cicd-alpine")
         fi
     else
-        TAGS=("$SHORT_VER-cicd" "{{ channel }}-cicd")
+        TAGS=("$SHORT_VER" "{{ channel }}")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="cicd"
+            TAGS+=("sts-cicd")
+        else
+            TAGS+=("lts-cicd")
         fi
     fi
     # Add tags
@@ -77,14 +81,18 @@ push os='alpine' channel='sts' version='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("$SHORT_VER-cicd-alpine" "{{ channel }}-cicd-alpine")
+        TAGS=("${SHORT_VER}-cicd-alpine" "{{ channel }}-cicd-alpine")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="cicd-alpine"
+            TAGS+=("sts-cicd-alpine")
+        else
+            TAGS+=("lts-cicd-alpine")
         fi
     else
-        TAGS=("$SHORT_VER-cicd" "{{ channel }}-cicd")
+        TAGS=("$SHORT_VER" "{{ channel }}")
         if [ "{{ channel }}" = "sts" ]; then
-            TAGS[2]="cicd"
+            TAGS+=("sts-cicd")
+        else
+            TAGS+=("lts-cicd")
         fi
     fi
     # Push images to Docker Hub registry

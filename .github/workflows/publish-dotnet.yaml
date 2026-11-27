@@ -37,18 +37,18 @@ jobs:
           echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
           SHORT_VER=${DOTNET_VERSION%.*}
           if [ "${{ matrix.os }}" = "alpine" ]; then
-              TAGS=("$SHORT_VER-alpine" "$CHANNEL-alpine")
-              if [ "$CHANNEL" = "sts" ]; then
-                  TAGS[2]="sts-alpine"
+              TAGS=("${SHORT_VER}-alpine" "${{ matrix.channel }}-alpine")
+              if [ "${{ matrix.channel }}" = "sts" ]; then
+                  TAGS+=("sts-alpine")
               else
-                  TAGS[2]="lts-alpine"
+                  TAGS+=("lts-alpine")
               fi
           else
-              TAGS=("$SHORT_VER" "$CHANNEL")
-              if [ "$CHANNEL" = "sts" ]; then
-                  TAGS[2]="sts"
+              TAGS=("$SHORT_VER" "${{ matrix.channel }}")
+              if [ "${{ matrix.channel }}" = "sts" ]; then
+                  TAGS+=("sts")
               else
-                  TAGS[2]="lts"
+                  TAGS+=("lts")
               fi
           fi
           echo "TAGS=$TAGS" >> $GITHUB_ENV
@@ -156,18 +156,18 @@ jobs:
           echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
           SHORT_VER=${DOTNET_VERSION%.*}
           if [ "${{ matrix.os }}" = "alpine" ]; then
-              TAGS=("$SHORT_VER-alpine" "$CHANNEL-alpine")
-              if [ "$CHANNEL" = "sts" ]; then
-                  TAGS[2]="sts-alpine"
+              TAGS=("${SHORT_VER}-alpine" "${{ matrix.channel }}-alpine")
+              if [ "${{ matrix.channel }}" = "sts" ]; then
+                  TAGS+=("sts-alpine")
               else
-                  TAGS[2]="lts-alpine"
+                  TAGS+=("lts-alpine")
               fi
           else
-              TAGS=("$SHORT_VER" "$CHANNEL")
-              if [ "$CHANNEL" = "sts" ]; then
-                  TAGS[2]="sts"
+              TAGS=("$SHORT_VER" "${{ matrix.channel }}")
+              if [ "${{ matrix.channel }}" = "sts" ]; then
+                  TAGS+=("sts")
               else
-                  TAGS[2]="lts"
+                  TAGS+=("lts")
               fi
           fi
           echo "TAGS=$TAGS" >> $GITHUB_ENV
