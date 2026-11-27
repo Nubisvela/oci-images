@@ -8,6 +8,15 @@ ARG INSTALL_DEPS_SH
 ARG USE_CN_MIRROR=""
 ARG JQ_VER
 ARG YQ_VER
+ARG REVISION=""
+ARG CREATED_AT
+
+LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL org.opencontainers.image.version="26"
+LABEL org.opencontainers.image.revision="${REVISION}"
+LABEL org.opencontainers.image.description="Node.js"
+LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
