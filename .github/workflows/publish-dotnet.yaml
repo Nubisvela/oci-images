@@ -32,7 +32,7 @@ jobs:
               --os "linux" \
               --no-path \
               --dry-run \
-              | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+              | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' \
               | head -1)
           echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
           SHORT_VER=${DOTNET_VERSION%.*}
@@ -152,7 +152,7 @@ jobs:
               --os "linux" \
               --no-path \
               --dry-run \
-              | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+              | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' \
               | head -1)
           echo "DOTNET_VERSION=$DOTNET_VERSION" >> $GITHUB_ENV
           SHORT_VER=${DOTNET_VERSION%.*}
