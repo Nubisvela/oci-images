@@ -1,4 +1,4 @@
-# Go Runtime 镜像
+# Go 运行镜像
 
 ## 简介
 
@@ -10,13 +10,10 @@
 
 ### Alpine 3.24
 
-- `nubisvela/go:alpine`
-- `nubisvela/go:alpine3.24`
 - `nubisvela/go:1.27-alpine`
-- `nubisvela/go:1.27-alpine3.24`
+- `nubisvela/go:latest-alpine`
 
 ### Debian trixie
 
-- `nubisvela/go:trixie`
 - `nubisvela/go:1.27`
-- `nubisvela/go:1.27-trixie`
+- `nubisvela/go:latest`

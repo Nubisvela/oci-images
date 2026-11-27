@@ -1,6 +1,9 @@
 git:
   version: 2.56.1
   url: https://git.kernel.org/pub/scm/git/git
+git-lfs:
+  version: 3.8.1
+  url: https://github.com/git-lfs/git-lfs
 jq:
   version: 1.8.2
   url: https://github.com/jqlang/jq

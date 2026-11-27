@@ -1,0 +1,21 @@
+ARG BUILDPLATFORM
+ARG BASE_IMAGE="docker.io/library/golang:1.27-trixie"
+
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+
+ARG INSTALL_DEPS_SH
+ARG USE_CN_MIRROR=""
+ARG VERSION
+ARG CREATED_AT
+
+LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.description="Golang 1.27 Alpine 3.24 image with github.com/davidbyttow/govips building dependencies"
+LABEL org.opencontainers.image.created="${CREATED_AT}"
+
+ARG INSTALL_DEPS_SH
+ARG USE_CN_MIRROR=""
+
+RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    USE_CN_MIRROR="$USE_CN_MIRROR" \
+    sh /tmp/install.sh

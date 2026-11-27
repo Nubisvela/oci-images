@@ -11,7 +11,6 @@ build os='alpine' namespace='' use_cn_mirror='':
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
-    CONTAINER_FILE=./Containerfile
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
     # Optional custom namespace
     if [ ! -z "{{ namespace }}" ]; then

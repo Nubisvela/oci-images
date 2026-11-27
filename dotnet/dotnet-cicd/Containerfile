@@ -1,0 +1,32 @@
+ARG BUILDPLATFORM
+ARG BASE_IMAGE="docker.io/nubisvela/git:2.56"
+
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE}
+
+ARG TARGETARCH
+ARG INSTALL_DEPS_SH
+ARG USE_CN_MIRROR=""
+ARG VERSION
+ARG REVISION=""
+ARG JQ_VER
+ARG YQ_VER
+ARG CREATED_AT
+
+LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.revision="${REVISION}"
+LABEL org.opencontainers.image.description=".NET SDK image for CI/CD"
+LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.created="${CREATED_AT}"
+
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
+ENV PATH="$PATH:/root/.dotnet"
+
+RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    TARGETARCH="$TARGETARCH" \
+    USE_CN_MIRROR="$USE_CN_MIRROR" \
+    JQ_VER=$JQ_VER \
+    YQ_VER=$YQ_VER \
+    sh /tmp/install.sh
+
+WORKDIR /workspace

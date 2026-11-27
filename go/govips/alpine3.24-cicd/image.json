@@ -1,5 +1,0 @@
-{
-  "image": "go",
-  "namespace": "nubisvela",
-  "tags": ["1.27-alpine-govips-cicd", "latest-alpine-govips-cicd", "alpine-govips-cicd"]
-}

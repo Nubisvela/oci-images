@@ -1,0 +1,7 @@
+base_image: docker.io/library/golang:1.27-trixie
+name: go
+namespace: docker.io/nubisvela
+tags:
+  - govips-2.20-alpine
+  - govips-latest-alpine
+  - govips-alpine

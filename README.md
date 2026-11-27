@@ -1,4 +1,4 @@
-# OCI Containers
+# OCI Images
 
 ## 简介
 

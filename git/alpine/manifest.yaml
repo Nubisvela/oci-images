@@ -1,0 +1,7 @@
+base_image: docker.io/library/alpine:3.24
+name: git
+namespace: docker.io/nubisvela
+tags:
+  - 2.56-alpine
+  - latest-alpine
+  - alpine

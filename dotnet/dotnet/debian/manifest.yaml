@@ -1,0 +1,5 @@
+base_image: docker.io/library/debian:trixie-slim
+name: dotnet
+namespace: docker.io/nubisvela
+tags:
+  - latest

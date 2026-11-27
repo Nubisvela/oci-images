@@ -1,6 +1,6 @@
 base_image: docker.io/library/node:26-trixie-slim
 name: node
-namespace: nubisvela
+namespace: docker.io/nubisvela
 tags:
   - 26-cicd
   - lts-cicd

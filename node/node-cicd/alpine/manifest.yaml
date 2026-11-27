@@ -1,6 +1,6 @@
 base_image: docker.io/library/node:26-alpine3.24
 name: node
-namespace: nubisvela
+namespace: docker.io/nubisvela
 tags:
   - 26-cicd-alpine
   - lts-cicd-alpine

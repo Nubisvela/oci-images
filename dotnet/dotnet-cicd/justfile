@@ -3,205 +3,172 @@
 default:
     just --list
 
-download:
+# Build images. os: alpine or debian; channel: sts or lts; version example: 11.0.100
+build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     #!/usr/bin/env bash
-    wget -q --show-progress -O dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+    VERSION="{{ version }}"
+    if [ -z "$VERSION" ]; then
+        echo "error: version argument is missing"
+        exit 1
+    fi
+    # Get dependency versions
+    JQ_VER=$(yq '.jq.version' ../../deps.yaml)
+    YQ_VER=$(yq '.yq.version' ../../deps.yaml)
+    # Read manifest information
+    MANIFEST="./{{ os }}/manifest.yaml"
+    BASE_IMAGE=$(yq '.base_image' "$MANIFEST")
+    NAME=$(yq '.name' "$MANIFEST")
+    NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    TAG=$(yq '.tags[0]' "$MANIFEST")
+    INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
+    # Optional custom namespace
+    if [ ! -z "{{ namespace }}" ]; then
+        NAMESPACE="{{ namespace }}"
+    fi
+    IMAGE="$NAMESPACE/$NAME:$TAG"
+    # Remove existing podman manifest
+    if $(podman manifest exists "$IMAGE"); then
+        podman manifest rm "$IMAGE"
+    fi
+    # Build images
+    REVISION=$(git rev-parse --short=10 HEAD)
+    CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+    podman manifest create "$IMAGE"
+    podman build \
+        --build-arg BASE_IMAGE="$BASE_IMAGE" \
+        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
+        --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg REVISION="$REVISION" \
+        --build-arg VERSION="{{ version }}" \
+        --build-arg JQ_VER="$JQ_VER" \
+        --build-arg YQ_VER="$YQ_VER" \
+        --build-arg CREATED_AT="$CREATED_AT" \
+        --platform linux/amd64,linux/arm64 \
+        --manifest "$IMAGE" .
+    # Generate tags by version
+    SHORT_VER=${VERSION%.*}
+    if [ "{{ os }}" = "alpine" ]; then
+        TAGS=("$SHORT_VER-cicd-alpine" "{{ channel }}-cicd-alpine")
+        if [ "{{ channel }}" = "sts" ]; then
+            TAGS[2]="cicd-alpine"
+        fi
+    else
+        TAGS=("$SHORT_VER-cicd" "{{ channel }}-cicd")
+        if [ "{{ channel }}" = "sts" ]; then
+            TAGS[2]="cicd"
+        fi
+    fi
+    # Add tags
+    for TAG in "${TAGS[@]}"; do
+        podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
+    done
+
+# Push images. os: alpine or debian; channel: sts or lts; version example: 11.0.100
+push os='alpine' channel='sts' version='' namespace='':
+    #!/usr/bin/env bash
+    VERSION="{{ version }}"
+    if [ -z "$VERSION" ]; then
+        echo "error: version argument is missing"
+        exit 1
+    fi
+    # Read manifest information
+    MANIFEST="./{{ os }}/manifest.yaml"
+    NAME=$(yq '.name' "$MANIFEST")
+    NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    TAG=$(yq '.tags[0]' "$MANIFEST")
+    # Optional custom namespace
+    if [ ! -z "{{ namespace }}" ]; then
+        NAMESPACE="{{ namespace }}"
+    fi
+    IMAGE="$NAMESPACE/$NAME:$TAG"
+    # Push images.
+    podman manifest push --all \
+        --compression-format=zstd --compression-level=10 \
+        "$IMAGE"
+    # Generate tags by version
+    SHORT_VER=${VERSION%.*}
+    if [ "{{ os }}" = "alpine" ]; then
+        TAGS=("$SHORT_VER-cicd-alpine" "{{ channel }}-cicd-alpine")
+        if [ "{{ channel }}" = "sts" ]; then
+            TAGS[2]="cicd-alpine"
+        fi
+    else
+        TAGS=("$SHORT_VER-cicd" "{{ channel }}-cicd")
+        if [ "{{ channel }}" = "sts" ]; then
+            TAGS[2]="cicd"
+        fi
+    fi
+    # Push all tags
+    for TAG in "${TAGS[@]}"; do
+        podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG"
+    done
+
+# Build and push images. os: alpine or debian; channel: sts or lts; version example: 11.0.100
+publish os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
+    #!/usr/bin/env bash
+    just build "{{ os }}" "{{ channel }}" "{{ version }}" "{{ namespace }}" "{{ use_cn_mirror }}" || exit 1
+    just push "{{ os }}" "{{ channel }}" "{{ version }}" "{{ namespace }}"
+
+publish-matrix:
+    #!/usr/bin/env bash
+    curl -fsSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
     chmod +x dotnet-install.sh
-    # alpine
-    ./dotnet-install.sh \
-        --channel "10.0" \
-        --install-dir ".tmp/10.0-linux-musl-x64" \
-        --architecture "x64" \
-        --os "linux-musl" \
-        --no-path
-    ./dotnet-install.sh \
-        --channel "11.0" \
-        --install-dir ".tmp/11.0-linux-musl-x64" \
-        --architecture "x64" \
-        --os "linux-musl" \
-        --no-path
-    # debian
-    ./dotnet-install.sh \
-        --channel "10.0" \
-        --install-dir ".tmp/10.0-linux-x64" \
-        --architecture "x64" \
-        --os "linux" \
-        --no-path
-    ./dotnet-install.sh \
-        --channel "11.0" \
-        --install-dir ".tmp/11.0-linux-x64" \
-        --architecture "x64" \
-        --os "linux" \
-        --no-path
-
-build:
-    #!/usr/bin/env bash
-    # 10.0
-    DOTNET_VERSION=$(./dotnet-install.sh \
-        --channel "10.0" \
-        --install-dir ".tmp/10.0-linux-x64" \
-        --architecture "x64" \
-        --os "linux" \
-        --no-path \
-        --dry-run \
-        | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
-        | head -1)
-    ## alpine
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:10.0-alpine-cicd \
-        -f 10.0/alpine3.24/Dockerfile \
-        .tmp/10.0-linux-musl-x64
-    ## debian
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:10.0-cicd \
-        -f 10.0/trixie-slim/Dockerfile \
-        .tmp/10.0-linux-x64
-    # 11.0
-    DOTNET_VERSION=$(./dotnet-install.sh \
-        --channel "11.0" \
-        --install-dir ".tmp/11.0-linux-x64" \
-        --architecture "x64" \
-        --os "linux" \
-        --no-path \
-        --dry-run \
-        | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
-        | head -1)
-    ## alpine
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:11.0-alpine-cicd \
-        -f 11.0/alpine3.24/Dockerfile \
-        .tmp/11.0-linux-musl-x64
-    ## debian
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t nubisvela/dotnet-sdk:11.0-cicd \
-        -f 11.0/trixie-slim/Dockerfile \
-        .tmp/11.0-linux-x64
-
-push:
-    #!/usr/bin/env bash
-    TAGS=("10.0-alpine-cicd" "10.0-cicd" "11.0-alpine-cicd" "11.0-cicd")
-    for TAG in "${TAGS[@]}"; do
-        IMG="nubisvela/dotnet-sdk:$TAG"
-        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    CHANNELS=("sts" "lts")
+    for CHANNEL in "${CHANNELS[@]}"; do
+        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        DOTNET_VERSION=$(./dotnet-install.sh \
+            --channel "$CHANNEL" \
+            --architecture "x64" \
+            --os "linux" \
+            --no-path \
+            --dry-run \
+            | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+            | head -1)
+        just publish alpine $CHANNEL $DOTNET_VERSION
+        just publish debian $CHANNEL $DOTNET_VERSION
     done
 
-publish:
-    just download
-    just build
-    just push
-
-build-cn:
+publish-cn-matrix:
     #!/usr/bin/env bash
-    DOTNET_TMP=".tmp"
-    # 10.0
-    DOCKER_TMP="10.0/.tmp"
-    if [ -d "$DOCKER_TMP" ]; then
-        rm -rf $DOCKER_TMP
-    fi
-    mkdir $DOCKER_TMP
-    cp -r 10.0/alpine3.24 10.0/trixie-slim $DOCKER_TMP/
-    DOTNET_VERSION=$(./dotnet-install.sh \
-        --channel "10.0" \
-        --install-dir ".tmp/10.0-linux-x64" \
-        --architecture "x64" \
-        --os "linux" \
-        --no-path \
-        --dry-run \
-        | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
-        | head -1)
-    ## alpine
-    gsed -i \
-        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    gsed -i \
-        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-alpine-cicd \
-        -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
-        "$DOTNET_TMP/10.0-linux-musl-x64"
-    ## debian
-    gsed -i \
-        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    gsed -i \
-        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:10.0-cicd \
-        -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
-        "$DOTNET_TMP/10.0-linux-x64"
-    # 11.0
-    DOCKER_TMP="11.0/.tmp"
-    if [ -d "$DOCKER_TMP" ]; then
-        rm -rf $DOCKER_TMP
-    fi
-    mkdir $DOCKER_TMP
-    cp -r 11.0/alpine3.24 11.0/trixie-slim $DOCKER_TMP/
-    DOTNET_VERSION=$(./dotnet-install.sh \
-        --channel "11.0" \
-        --install-dir ".tmp/11.0-linux-x64" \
-        --architecture "x64" \
-        --os "linux" \
-        --no-path \
-        --dry-run \
-        | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
-        | head -1)
-    ## alpine
-    gsed -i \
-        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    gsed -i \
-        's#apk update#sed -i "s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g" /etc/apk/repositories \&\& \\\n    apk update#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    gsed -i \
-        's#icu-data-full#icu-data-full \&\& \\\n    dotnet nuget add source https://repo.huaweicloud.com/repository/nuget/v3/index.json -n huaweicloud#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    gsed -i \
-        's#-n huaweicloud#-n huaweicloud \&\& \\\n    dotnet nuget disable source nuget.org#g' \
-        "$DOCKER_TMP/alpine3.24/Dockerfile"
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-alpine-cicd \
-        -f "$DOCKER_TMP/alpine3.24/Dockerfile" \
-        "$DOTNET_TMP/11.0-linux-musl-x64"
-    ## debian
-    gsed -i \
-        's#nubisvela#swr.cn-south-1.myhuaweicloud.com/nubisvela#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    gsed -i \
-        's#apt-get update#sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources \&\& \\\n    apt-get update#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    gsed -i \
-        's#apt-get clean#dotnet nuget add source https://repo.huaweicloud.com/repository/nuget/v3/index.json -n huaweicloud \&\& \\\n    apt-get clean#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    gsed -i \
-        's#apt-get clean#dotnet nuget disable source nuget.org \&\& \\\n    apt-get clean#g' \
-        "$DOCKER_TMP/trixie-slim/Dockerfile"
-    podman build \
-        --build-arg DOTNET_VERSION=$DOTNET_VERSION \
-        -t swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:11.0-cicd \
-        -f "$DOCKER_TMP/trixie-slim/Dockerfile" \
-        "$DOTNET_TMP/11.0-linux-x64"
-
-push-cn:
-    #!/usr/bin/env bash
-    TAGS=("10.0-alpine-cicd" "10.0-cicd" "11.0-alpine-cicd" "11.0-cicd")
-    for TAG in "${TAGS[@]}"; do
-        IMG="swr.cn-south-1.myhuaweicloud.com/nubisvela/dotnet-sdk:$TAG"
-        podman push --compression-format=zstd --compression-level=10 "$IMG"
+    curl -fsSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+    chmod +x dotnet-install.sh
+    CHANNELS=("sts" "lts")
+    for CHANNEL in "${CHANNELS[@]}"; do
+        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        DOTNET_VERSION=$(./dotnet-install.sh \
+            --channel "$CHANNEL" \
+            --architecture "x64" \
+            --os "linux" \
+            --no-path \
+            --dry-run \
+            | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+            | head -1)
+        just publish alpine $CHANNEL $DOTNET_VERSION swr.cn-south-1.myhuaweicloud.com/nubisvela true
+        just publish debian $CHANNEL $DOTNET_VERSION swr.cn-south-1.myhuaweicloud.com/nubisvela true
     done
 
-publish-cn:
-    just download
-    just build-cn
-    just push-cn
-
-clean:
-    rm -rf dotnet-install.sh .tmp/ 10.0/.tmp/ 11.0/.tmp/
+get-version:
+    #!/usr/bin/env bash
+    curl -fsSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+    chmod +x dotnet-install.sh
+    CHANNELS=("sts" "lts")
+    CHANNEL_DETAILS=(
+        "STS (Standard Term Support, formerly 'current')"
+        "LTS (Long Term Support)"
+    )
+    i=0
+    for CHANNEL in "${CHANNELS[@]}"; do
+        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
+        DOTNET_VERSION=$(./dotnet-install.sh \
+            --channel "$CHANNEL" \
+            --architecture "x64" \
+            --os "linux" \
+            --no-path \
+            --dry-run \
+            | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
+            | head -1)
+        echo "${CHANNEL_DETAILS[$i]} version is: $DOTNET_VERSION"
+        i=$((i + 1))
+    done
