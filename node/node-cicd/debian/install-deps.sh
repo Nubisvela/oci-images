@@ -30,9 +30,7 @@ esac
 curl -fsSL -o /usr/local/bin/jq \
   "https://github.com/jqlang/jq/releases/download/jq-${JQ_VER}/${JQ_BIN}"
 chmod 0755 /usr/local/bin/jq
-jq --version
 
 curl -fsSL -o /usr/local/bin/yq \
   "https://github.com/mikefarah/yq/releases/download/v${YQ_VER}/${YQ_BIN}"
 chmod 0755 /usr/local/bin/yq
-yq --version
