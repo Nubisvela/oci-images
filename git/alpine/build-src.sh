@@ -8,6 +8,7 @@ export PKG_CONFIG_PATH="/${TRIPLET}/lib/pkgconfig:/${TRIPLET}/usr/lib/pkgconfig"
 export LIBRARY_PATH="/${TRIPLET}/lib:/${TRIPLET}/usr/lib"
 export LDFLAGS="-L/${TRIPLET}/lib -L/${TRIPLET}/usr/lib"
 export CPPFLAGS="-I/${TRIPLET}/include -I/${TRIPLET}/usr/include"
+echo "xx-cc triple: $(xx-cc -dumpmachine)"
 
 apk update
 apk add --no-cache clang lld build-base curl ca-certificates
