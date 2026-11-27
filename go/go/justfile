@@ -59,14 +59,14 @@ push os='alpine' namespace='':
     fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Push images.
-    podman manifest push --all \
+    podman manifest push \
         --compression-format=zstd --compression-level=10 \
         "$IMAGE"
     # Read tags from manifest file
     mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
     # Push all tags
     for TAG in "${TAGS[@]}"; do
-        podman manifest push --all \
+        podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG"
     done

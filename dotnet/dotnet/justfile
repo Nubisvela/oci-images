@@ -39,18 +39,8 @@ build os='alpine' channel='sts' version='':
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
         TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
-        if [ "{{ channel }}" = "sts" ]; then
-            TAGS+=("sts-alpine")
-        else
-            TAGS+=("lts-alpine")
-        fi
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
-        if [ "{{ channel }}" = "sts" ]; then
-            TAGS+=("sts")
-        else
-            TAGS+=("lts")
-        fi
     fi
     # Add tags
     for TAG in "${TAGS[@]}"; do
@@ -77,34 +67,24 @@ push os='alpine' channel='sts' version='':
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
         TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
-        if [ "{{ channel }}" = "sts" ]; then
-            TAGS+=("sts-alpine")
-        else
-            TAGS+=("lts-alpine")
-        fi
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
-        if [ "{{ channel }}" = "sts" ]; then
-            TAGS+=("sts")
-        else
-            TAGS+=("lts")
-        fi
     fi
     # Push images to Docker Hub registry
-    podman manifest push --all \
+    podman manifest push \
         --compression-format=zstd --compression-level=10 \
         "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
     for TAG in "${TAGS[@]}"; do
-        podman manifest push --all \
+        podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
     done
     # Push images to SWR registry
-    podman manifest push --all \
+    podman manifest push \
         --compression-format=zstd --compression-level=10 \
         "$IMAGE" "$REGISTRY_SWR/$IMAGE"
     for TAG in "${TAGS[@]}"; do
-        podman manifest push --all \
+        podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
     done

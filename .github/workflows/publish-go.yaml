@@ -61,11 +61,11 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
           done
@@ -78,11 +78,11 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
@@ -150,11 +150,11 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
           done
@@ -167,11 +167,11 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
@@ -231,11 +231,11 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
           done
@@ -248,11 +248,11 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
@@ -320,11 +320,11 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
           done
@@ -337,11 +337,11 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done

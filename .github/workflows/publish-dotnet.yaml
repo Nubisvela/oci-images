@@ -38,18 +38,8 @@ jobs:
           SHORT_VER=${DOTNET_VERSION%.*}
           if [ "${{ matrix.os }}" = "alpine" ]; then
               TAGS=("${SHORT_VER}-alpine" "${{ matrix.channel }}-alpine")
-              if [ "${{ matrix.channel }}" = "sts" ]; then
-                  TAGS+=("sts-alpine")
-              else
-                  TAGS+=("lts-alpine")
-              fi
           else
               TAGS=("$SHORT_VER" "${{ matrix.channel }}")
-              if [ "${{ matrix.channel }}" = "sts" ]; then
-                  TAGS+=("sts")
-              else
-                  TAGS+=("lts")
-              fi
           fi
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
@@ -86,6 +76,7 @@ jobs:
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
           for TAG in "${TAGS[@]}"; do
+            echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
           done
 
@@ -97,11 +88,11 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           done
@@ -114,11 +105,11 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
@@ -157,18 +148,8 @@ jobs:
           SHORT_VER=${DOTNET_VERSION%.*}
           if [ "${{ matrix.os }}" = "alpine" ]; then
               TAGS=("${SHORT_VER}-alpine" "${{ matrix.channel }}-alpine")
-              if [ "${{ matrix.channel }}" = "sts" ]; then
-                  TAGS+=("sts-alpine")
-              else
-                  TAGS+=("lts-alpine")
-              fi
           else
               TAGS=("$SHORT_VER" "${{ matrix.channel }}")
-              if [ "${{ matrix.channel }}" = "sts" ]; then
-                  TAGS+=("sts")
-              else
-                  TAGS+=("lts")
-              fi
           fi
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
@@ -211,6 +192,7 @@ jobs:
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
           for TAG in "${TAGS[@]}"; do
+            echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
           done
 
@@ -222,11 +204,13 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           done
@@ -239,11 +223,13 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
@@ -296,6 +282,7 @@ jobs:
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
           for TAG in "${TAGS[@]}"; do
+            echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
           done
 
@@ -307,11 +294,13 @@ jobs:
       - name: Publish to Docker Hub
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
           done
@@ -324,11 +313,13 @@ jobs:
       - name: Publish to SWR (SoftWare Repository for Container)
         run: |
           set -euo pipefail
-          podman manifest push --all \
+          echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           for TAG in "${TAGS[@]}"; do
-            podman manifest push --all \
+            echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+            podman manifest push \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done

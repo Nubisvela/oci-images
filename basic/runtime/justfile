@@ -48,20 +48,20 @@ push os='alpine':
     IMAGE="$NAMESPACE/$NAME:$TAG"
     mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
     # Push images to Docker Hub registry
-    podman manifest push --all \
+    podman manifest push \
         --compression-format=zstd --compression-level=10 \
         "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
     for TAG in "${TAGS[@]}"; do
-        podman manifest push --all \
+        podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
     done
     # Push images to SWR registry
-    podman manifest push --all \
+    podman manifest push \
         --compression-format=zstd --compression-level=10 \
         "$IMAGE" "$REGISTRY_SWR/$IMAGE"
     for TAG in "${TAGS[@]}"; do
-        podman manifest push --all \
+        podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
     done
