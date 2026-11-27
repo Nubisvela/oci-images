@@ -1,0 +1,6 @@
+base_image: docker.io/library/alpine:3.24
+name: basic-runtime
+namespace: docker.io/nubisvela
+tags:
+  - alpine3.24
+  - alpine

@@ -1,0 +1,5 @@
+base_image: docker.io/library/basic-runtime:trixie-slim
+name: dotnet
+namespace: docker.io/nubisvela
+tags:
+  - trixie-slim

@@ -1,0 +1,5 @@
+base_image: docker.io/library/debian:trixie-slim
+name: basic-runtime
+namespace: docker.io/nubisvela
+tags:
+  - trixie-slim
