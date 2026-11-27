@@ -76,8 +76,7 @@ jobs:
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
-          TAGS_JSON=$TAGS_JSON
-          eval "TAGS=($(jq -r '@sh' <<< "$TAGS_JSON"))"
+          mapfile -t TAGS < <(jq -r '.[]' <<< "$TAGS_JSON")
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
@@ -95,8 +94,7 @@ jobs:
           podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
-          TAGS_JSON=$TAGS_JSON
-          eval "TAGS=($(jq -r '@sh' <<< "$TAGS_JSON"))"
+          mapfile -t TAGS < <(jq -r '.[]' <<< "$TAGS_JSON")
           for TAG in "${TAGS[@]}"; do
             echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
             podman manifest push \
@@ -116,8 +114,7 @@ jobs:
           podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$IMAGE" "$REGISTRY_SWR/$IMAGE"
-          TAGS_JSON=$TAGS_JSON
-          eval "TAGS=($(jq -r '@sh' <<< "$TAGS_JSON"))"
+          mapfile -t TAGS < <(jq -r '.[]' <<< "$TAGS_JSON")
           for TAG in "${TAGS[@]}"; do
             echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
             podman manifest push \
@@ -203,8 +200,7 @@ jobs:
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
-          TAGS_JSON=$TAGS_JSON
-          eval "TAGS=($(jq -r '@sh' <<< "$TAGS_JSON"))"
+          mapfile -t TAGS < <(jq -r '.[]' <<< "$TAGS_JSON")
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
@@ -222,8 +218,7 @@ jobs:
           podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
-          TAGS_JSON=$TAGS_JSON
-          eval "TAGS=($(jq -r '@sh' <<< "$TAGS_JSON"))"
+          mapfile -t TAGS < <(jq -r '.[]' <<< "$TAGS_JSON")
           for TAG in "${TAGS[@]}"; do
             echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
             podman manifest push \
@@ -243,8 +238,7 @@ jobs:
           podman manifest push \
             --compression-format=zstd --compression-level=10 \
             "$IMAGE" "$REGISTRY_SWR/$IMAGE"
-          TAGS_JSON=$TAGS_JSON
-          eval "TAGS=($(jq -r '@sh' <<< "$TAGS_JSON"))"
+          mapfile -t TAGS < <(jq -r '.[]' <<< "$TAGS_JSON")
           for TAG in "${TAGS[@]}"; do
             echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
             podman manifest push \
