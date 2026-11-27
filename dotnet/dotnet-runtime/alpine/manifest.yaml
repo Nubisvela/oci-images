@@ -1,6 +1,9 @@
 base: docker.io/nubisvela/basic-runtime:alpine3.24
 name: dotnet
-namespace: docker.io/nubisvela
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
   - alpine3.24
   - alpine

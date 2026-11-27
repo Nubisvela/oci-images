@@ -5,7 +5,6 @@ FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
-ARG USE_CN_MIRROR=""
 ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
@@ -22,7 +21,6 @@ ENV PATH="$PATH:/root/.dotnet"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
-    USE_CN_MIRROR="$USE_CN_MIRROR" \
     sh /tmp/install.sh
 
 WORKDIR /workspace

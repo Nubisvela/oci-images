@@ -4,7 +4,6 @@ ARG BASE="docker.io/library/debian:trixie-slim"
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
-ARG USE_CN_MIRROR=""
 ARG REVISION=""
 ARG CREATED_AT
 
@@ -15,7 +14,6 @@ LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
-    USE_CN_MIRROR="$USE_CN_MIRROR" \
     sh /tmp/install.sh
 
 WORKDIR /workspace

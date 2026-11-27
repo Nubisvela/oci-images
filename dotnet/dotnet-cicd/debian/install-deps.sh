@@ -1,10 +1,6 @@
 #!/bin/sh
 set -euo pipefail
 
-if [ ! -z "$USE_CN_MIRROR" ]; then
-    sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources
-fi
-
 # see: https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian?tabs=dotnet10#dependencies
 apt-get update
 apt-get install -y --no-install-recommends  \
@@ -44,8 +40,6 @@ chmod +x dotnet-install.sh
     --os "$OS" \
     --no-path
 chmod +x /root/.dotnet/dotnet
-dotnet --version
-dotnet dev-certs https --trust
 
 curl -fsSL -o /usr/local/bin/jq \
   "https://github.com/jqlang/jq/releases/download/jq-${JQ_VER}/${JQ_BIN}"

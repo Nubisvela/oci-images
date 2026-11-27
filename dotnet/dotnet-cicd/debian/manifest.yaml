@@ -1,3 +1,6 @@
-base: docker.io/library/git:2.56
-name: dotnet
-namespace: docker.io/nubisvela
+base: docker.io/nubisvela/git:2.56
+name: dotnet-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com

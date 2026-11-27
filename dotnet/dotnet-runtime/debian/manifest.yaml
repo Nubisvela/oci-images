@@ -1,5 +1,8 @@
 base: docker.io/library/basic-runtime:trixie-slim
 name: dotnet
-namespace: docker.io/nubisvela
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
   - trixie-slim

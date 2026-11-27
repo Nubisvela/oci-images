@@ -1,10 +1,6 @@
 #!/bin/sh
 set -euo pipefail
 
-if [ ! -z "$USE_CN_MIRROR" ]; then
-    sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/debian.sources
-fi
-
 # see: https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian?tabs=dotnet10#dependencies
 apt-get update
 apt-get install -y --no-install-recommends  \
@@ -17,7 +13,6 @@ apt-get install -y --no-install-recommends  \
     tzdata
 apt-get clean
 rm -rf /var/lib/apt/lists/*
-
 
 CHANNEL=${VERSION%.*}
 case "$TARGETARCH" in
@@ -32,14 +27,12 @@ case "$TARGETARCH" in
   *)     echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
 
-curl -fsSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
-chmod +x dotnet-install.sh
-./dotnet-install.sh \
+curl -fsSL -o /usr/local/bin/dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+chmod +x /usr/local/bin/dotnet-install.sh
+/usr/local/bin/dotnet-install.sh \
     --channel "$CHANNEL" \
     --install-dir /root/.dotnet/ \
     --architecture "$ARCH" \
     --os "$OS" \
     --no-path
 chmod +x /root/.dotnet/dotnet
-dotnet --version
-dotnet dev-certs https --trust

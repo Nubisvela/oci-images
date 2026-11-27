@@ -7,7 +7,6 @@ jobs:
   publish-git:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
       matrix:
         os: [alpine, debian]
     env:

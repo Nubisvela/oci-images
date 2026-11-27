@@ -4,7 +4,7 @@ default:
     just --list
 
 # Build images. os: alpine or debian; channel: sts or lts; version example: 11.0.100
-build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
+build os='alpine' channel='sts' version='':
     #!/usr/bin/env bash
     VERSION="{{ version }}"
     if [ -z "$VERSION" ]; then
@@ -21,10 +21,6 @@ build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
-    # Optional custom namespace
-    if [ ! -z "{{ namespace }}" ]; then
-        NAMESPACE="{{ namespace }}"
-    fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
     if $(podman manifest exists "$IMAGE"); then
@@ -36,7 +32,6 @@ build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     podman manifest create "$IMAGE"
     podman build \
         --build-arg BASE="$BASE" \
-        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg REVISION="$REVISION" \
         --build-arg VERSION="{{ version }}" \
@@ -64,7 +59,7 @@ build os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
     done
 
 # Push images. os: alpine or debian; channel: sts or lts; version example: 11.0.100
-push os='alpine' channel='sts' version='' namespace='':
+push os='alpine' channel='sts' version='':
     #!/usr/bin/env bash
     VERSION="{{ version }}"
     if [ -z "$VERSION" ]; then
@@ -75,16 +70,10 @@ push os='alpine' channel='sts' version='' namespace='':
     MANIFEST="./{{ os }}/manifest.yaml"
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
+    REGISTRY_DOCKER=$(yq '.registry.docker' "$MANIFEST")
+    REGISTRY_SWR=$(yq '.registry.swr' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
-    # Optional custom namespace
-    if [ ! -z "{{ namespace }}" ]; then
-        NAMESPACE="{{ namespace }}"
-    fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
-    # Push images.
-    podman manifest push --all \
-        --compression-format=zstd --compression-level=10 \
-        "$IMAGE"
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
@@ -98,18 +87,30 @@ push os='alpine' channel='sts' version='' namespace='':
             TAGS[2]="cicd"
         fi
     fi
-    # Push all tags
+    # Push images to Docker Hub registry
+    podman manifest push --all \
+        --compression-format=zstd --compression-level=10 \
+        "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
     for TAG in "${TAGS[@]}"; do
         podman manifest push --all \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG"
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+    done
+    # Push images to SWR registry
+    podman manifest push --all \
+        --compression-format=zstd --compression-level=10 \
+        "$IMAGE" "$REGISTRY_SWR/$IMAGE"
+    for TAG in "${TAGS[@]}"; do
+        podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
     done
 
 # Build and push images. os: alpine or debian; channel: sts or lts; version example: 11.0.100
-publish os='alpine' channel='sts' version='' namespace='' use_cn_mirror='':
+publish os='alpine' channel='sts' version='':
     #!/usr/bin/env bash
-    just build "{{ os }}" "{{ channel }}" "{{ version }}" "{{ namespace }}" "{{ use_cn_mirror }}" || exit 1
-    just push "{{ os }}" "{{ channel }}" "{{ version }}" "{{ namespace }}"
+    just build "{{ os }}" "{{ channel }}" "{{ version }}" || exit 1
+    just push "{{ os }}" "{{ channel }}" "{{ version }}"
 
 publish-matrix:
     #!/usr/bin/env bash
@@ -128,25 +129,6 @@ publish-matrix:
             | head -1)
         just publish alpine $CHANNEL $DOTNET_VERSION
         just publish debian $CHANNEL $DOTNET_VERSION
-    done
-
-publish-cn-matrix:
-    #!/usr/bin/env bash
-    curl -fsSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
-    chmod +x dotnet-install.sh
-    CHANNELS=("sts" "lts")
-    for CHANNEL in "${CHANNELS[@]}"; do
-        if [ "$CHANNEL" = "sts" ];then CHANNEL="11.0"; fi
-        DOTNET_VERSION=$(./dotnet-install.sh \
-            --channel "$CHANNEL" \
-            --architecture "x64" \
-            --os "linux" \
-            --no-path \
-            --dry-run \
-            | rg -o '[0-9]+\.[0-9]+\.[0-9]+' \
-            | head -1)
-        just publish alpine $CHANNEL $DOTNET_VERSION swr.ap-southeast-1.myhuaweicloud.com/nubisvela true
-        just publish debian $CHANNEL $DOTNET_VERSION swr.ap-southeast-1.myhuaweicloud.com/nubisvela true
     done
 
 get-version:

@@ -70,6 +70,23 @@ jobs:
               "$NAMESPACE/$NAME:$TAG"
           done
 
+      - name: Login to SWR (SoftWare Repository for Container)
+        run: |
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
+          podman login --get-login $REGISTRY_SWR
+
+      - name: Publish to SWR (SoftWare Repository for Container)
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          done
+
   publish-go-cicd:
     runs-on: ubuntu-latest
     strategy:
@@ -142,6 +159,23 @@ jobs:
               "$NAMESPACE/$NAME:$TAG"
           done
 
+      - name: Login to SWR (SoftWare Repository for Container)
+        run: |
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
+          podman login --get-login $REGISTRY_SWR
+
+      - name: Publish to SWR (SoftWare Repository for Container)
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          done
+
   publish-govips:
     runs-on: ubuntu-latest
     strategy:
@@ -204,6 +238,23 @@ jobs:
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to SWR (SoftWare Repository for Container)
+        run: |
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
+          podman login --get-login $REGISTRY_SWR
+
+      - name: Publish to SWR (SoftWare Repository for Container)
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
 
   publish-govips-cicd:
@@ -276,4 +327,21 @@ jobs:
             podman manifest push --all \
               --compression-format=zstd --compression-level=10 \
               "$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to SWR (SoftWare Repository for Container)
+        run: |
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
+          podman login --get-login $REGISTRY_SWR
+
+      - name: Publish to SWR (SoftWare Repository for Container)
+        run: |
+          set -euo pipefail
+          podman manifest push --all \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          for TAG in "${TAGS[@]}"; do
+            podman manifest push --all \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
