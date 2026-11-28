@@ -1,12 +1,9 @@
 #!/bin/sh
 set -euo pipefail
 
-apk add --no-cache \
-    libatomic \
-    libstdc++
-apk add --no-cache --virtual .build-deps \
-    gnupg \
-    curl
+apk update
+apk add --no-cache libatomic libstdc++
+apk add --no-cache --virtual .build-deps gnupg curl
 ARCH=
 OPENSSL_ARCH='linux*'
 alpineArch="$(apk --print-arch)"

@@ -14,7 +14,7 @@ if [ "$TARGETARCH" = 'arm64' ]; then
 fi
 
 apk update
-apk add --no-cache ca-certificates tzdata curl bash "$CGO_DEPS"
+apk add --no-cache ca-certificates tzdata curl bash $CGO_DEPS
 rm -rf /var/cache/apk/*
 
 mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH"

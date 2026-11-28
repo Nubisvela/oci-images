@@ -14,7 +14,7 @@ if [ "$TARGETARCH" = 'arm64' ]; then
 fi
 
 apt-get update
-apt-get install -y --no-install-recommends ca-certificates tzdata curl "$CGO_DEPS"
+apt-get install -y --no-install-recommends ca-certificates tzdata curl $CGO_DEPS
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
