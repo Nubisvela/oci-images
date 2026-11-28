@@ -1,8 +1,9 @@
-base: docker.io/nubisvela/pnpm:12-cicd
-from_mirror: swr.ap-southeast-1.myhuaweicloud.com/nubisvela/pnpm:12-cicd
+base: docker.io/nubisvela/pnpm-cicd:12
 name: astro
-namespace: docker.io/nubisvela
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.comd
 tags:
   - 7-cicd
   - latest-cicd
-  - cicd

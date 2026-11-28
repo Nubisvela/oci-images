@@ -14,12 +14,10 @@
 
 ### Alpine 3.24
 
-- `nubisvela/astro:5-cicd-alpine`
-- `nubisvela/astro:latest-cicd-alpine`
-- `nubisvela/astro:cicd-alpine`
+- `nubisvela/astro-cicd:5-alpine`
+- `nubisvela/astro-cicd:latest-alpine`
 
 ### Debian trixie slim
 
-- `nubisvela/astro:5-cicd`
-- `nubisvela/astro:latest-cicd`
-- `nubisvela/astro:cicd`
+- `nubisvela/astro-cicd:5`
+- `nubisvela/astro-cicd:latest`

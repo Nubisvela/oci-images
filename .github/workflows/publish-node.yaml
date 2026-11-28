@@ -4,6 +4,103 @@ on:
   workflow_dispatch:
 
 jobs:
+  publish-node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [alpine, debian]
+    env:
+      PROJECT_DIR: node/node
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check Podman version
+        run: podman --version
+
+      - name: Parse manifest
+        run: |
+          set -euo pipefail
+          MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
+          NAMESPACE=$(yq '.namespace' "$MANIFEST")
+          NAME=$(yq '.name' "$MANIFEST")
+          TAG=$(yq '.tags[0]' "$MANIFEST")
+          IMAGE=$NAMESPACE/$NAME:$TAG
+
+          echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
+          echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
+          echo "NAME=$NAME" >> $GITHUB_ENV
+          echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
+          echo "DOWNLOAD_BIN_SH=./${{ matrix.os }}download-bin.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          echo "Build manifest: $IMAGE"
+          cd ${{ github.workspace }}/${PROJECT_DIR}
+          podman manifest create "$IMAGE"
+          podman build \
+            --build-arg BASE="$BASE" \
+            --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
+            --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg JQ_VER="$JQ_VER" \
+            --build-arg YQ_VER="$YQ_VER" \
+            --build-arg RG_VER="$RG_VER" \
+            --build-arg FD_VER="$FD_VER" \
+            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
+            --platform linux/amd64,linux/arm64 \
+            --manifest "$IMAGE" .
+          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+          for TAG in "${TAGS[@]}"; do
+            echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
+            podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to Docker Hub
+        run: |
+          podman login docker.io -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
+          podman login --get-login docker.io
+
+      - name: Publish to Docker Hub
+        run: |
+          set -euo pipefail
+          echo "Publish: $IMAGE => $REGISTRY_DOCKER/$IMAGE"
+          podman manifest push \
+            --compression-format=zstd --compression-level=10 \
+            "$IMAGE" "$REGISTRY_DOCKER/$IMAGE"
+          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+          for TAG in "${TAGS[@]}"; do
+            echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+            podman manifest push \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_DOCKER/$NAMESPACE/$NAME:$TAG"
+          done
+
+      - name: Login to SWR (SoftWare Repository for Container)
+        run: |
+          podman login $REGISTRY_SWR -u ${{ secrets.SWR_USERNAME }} -p ${{ secrets.SWR_TOKEN }}
+          podman login --get-login $REGISTRY_SWR
+
+      - name: Publish to SWR (SoftWare Repository for Container)
+        run: |
+          set -euo pipefail
+          echo "Publish: $IMAGE => $REGISTRY_SWR/$IMAGE"
+          podman manifest push \
+            --compression-format=zstd --compression-level=10 \
+            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
+          for TAG in "${TAGS[@]}"; do
+            echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+            podman manifest push \
+              --compression-format=zstd --compression-level=10 \
+              "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+          done
+
   publish-node-cicd:
     runs-on: ubuntu-latest
     strategy:
@@ -33,6 +130,8 @@ jobs:
 
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
+          echo "RG_VER=$RG_VER" >> $GITHUB_ENV
+          echo "FD_VER=$FD_VER" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -47,7 +146,6 @@ jobs:
         run: |
           set -euo pipefail
           echo "Build manifest: $IMAGE"
-          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BASE="$BASE" \
@@ -55,6 +153,8 @@ jobs:
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg JQ_VER="$JQ_VER" \
             --build-arg YQ_VER="$YQ_VER" \
+            --build-arg RG_VER="$RG_VER" \
+            --build-arg FD_VER="$FD_VER" \
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -198,7 +298,7 @@ jobs:
 
   publish-astro-cicd:
     runs-on: ubuntu-latest
-    needs: [publish-node-cicd, publish-pnpm-cicd]
+    needs: [publish-pnpm-cicd]
     strategy:
       matrix:
         os: [alpine, debian]

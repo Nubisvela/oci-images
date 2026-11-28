@@ -1,8 +1,9 @@
-base: docker.io/nubisvela/node:26-cicd
-from_mirror: swr.ap-southeast-1.myhuaweicloud.com/nubisvela/node:26-cicd
-name: pnpm
-namespace: docker.io/nubisvela
+base: docker.io/nubisvela/node-cicd:26
+name: pnpm-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.comd
 tags:
-  - 12-cicd
-  - latest-cicd
-  - cicd
+  - 12
+  - latest

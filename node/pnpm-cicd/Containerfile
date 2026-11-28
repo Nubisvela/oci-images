@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/nubisvela/node:26-cicd"
+ARG BASE="docker.io/nubisvela/node-cicd:26"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 

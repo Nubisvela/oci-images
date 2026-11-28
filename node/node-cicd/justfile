@@ -69,7 +69,7 @@ push os='alpine':
 
 publish os='alpine':
     #!/usr/bin/env bash
-    just build "{{ os }}"|| exit 1
+    just build "{{ os }}" || exit 1
     just push "{{ os }}"
 
 publish-matrix:

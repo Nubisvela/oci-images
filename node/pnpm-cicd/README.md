@@ -10,12 +10,10 @@
 
 ### Alpine 3.24
 
-- `nubisvela/pnpm:12-cicd-alpine`
-- `nubisvela/pnpm:latest-cicd-alpine`
-- `nubisvela/pnpm:cicd-alpine`
+- `nubisvela/pnpm-cicd:12-alpine`
+- `nubisvela/pnpm-cicd:latest-alpine`
 
 ### Debian trixie slim
 
-- `nubisvela/pnpm:12-cicd`
-- `nubisvela/pnpm:latest-cicd`
-- `nubisvela/pnpm:cicd`
+- `nubisvela/pnpm-cicd:12`
+- `nubisvela/pnpm-cicd:latest`
