@@ -1,0 +1,9 @@
+base: docker.io/library/debian:trixie-slim
+name: node
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
+tags:
+  - 26
+  - lts

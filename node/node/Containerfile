@@ -1,0 +1,28 @@
+ARG BUILDPLATFORM
+ARG BASE="docker.io/library/debian:trixie-slim"
+
+FROM --platform=${BUILDPLATFORM} ${BASE}
+
+ARG TARGETARCH
+ARG INSTALL_DEPS_SH
+ARG REVISION=""
+ARG CREATED_AT
+
+LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL org.opencontainers.image.version="26.13.1"
+LABEL org.opencontainers.image.revision="${REVISION}"
+LABEL org.opencontainers.image.description="Node.js"
+LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.created="${CREATED_AT}"
+
+ENV NODE_VERSION=26.13.1
+
+RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    TARGETARCH="$TARGETARCH" \
+    sh /tmp/install.sh
+
+COPY docker-entrypoint.sh /usr/local/bin/
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+
+CMD [ "node" ]

@@ -12,7 +12,7 @@ build os='alpine':
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
-    BUILD_SRC_SH="./{{ os }}/build-src.sh"
+    BUILD_SRC_SH="../go/{{ os }}/build-src.sh"
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest

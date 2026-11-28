@@ -1,0 +1,9 @@
+base: docker.io/library/alpine:3.24
+name: node
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.comd
+tags:
+  - 26-alpine
+  - lts-alpine
