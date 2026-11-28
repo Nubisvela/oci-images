@@ -156,7 +156,7 @@ jobs:
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" \
             -f ${{ github.workspace }}/${PROJECT_DIR}/Containerfile \
-            ${{ github.workspace }}/node-cicd
+            ${{ github.workspace }}/node
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
