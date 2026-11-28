@@ -1,4 +1,4 @@
-name: Publish Basic images
+name: Publish Base images
 
 on:
   schedule:
@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  publish-basic-runtime:
+  publish-base-runtime:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         os: [alpine, debian]
     env:
-      PROJECT_DIR: basic/runtime
+      PROJECT_DIR: base/runtime
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -99,13 +99,13 @@ jobs:
               "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
           done
 
-  publish-basic-cicd:
+  publish-base-cicd:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         os: [alpine, debian]
     env:
-      PROJECT_DIR: basic/cicd
+      PROJECT_DIR: base/cicd
     steps:
       - name: Checkout
         uses: actions/checkout@v7

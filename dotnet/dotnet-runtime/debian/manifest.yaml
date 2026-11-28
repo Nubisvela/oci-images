@@ -1,4 +1,4 @@
-base: docker.io/nubisvela/basic-runtime:trixie-slim
+base: docker.io/nubisvela/base-runtime:trixie-slim
 name: dotnet-runtime
 namespace: nubisvela
 registry:

@@ -18,7 +18,7 @@ ENV NODE_VERSION=26.13.1
 RUN --mount=type=bind,source=$DOWNLOAD_BIN_SH,target=/tmp/download.sh \
     sh /tmp/download.sh
 
-FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
+FROM --platform=${BUILDPLATFORM} ${BASE} AS base
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH

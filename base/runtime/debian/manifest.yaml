@@ -1,5 +1,5 @@
 base: docker.io/library/debian:trixie-slim
-name: basic-cicd
+name: base-runtime
 namespace: nubisvela
 registry:
   docker: docker.io

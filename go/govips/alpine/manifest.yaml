@@ -1,4 +1,4 @@
-base: docker.io/nubisvela/basic-runtime:alpine3.24
+base: docker.io/nubisvela/base-runtime:alpine3.24
 name: govips
 namespace: nubisvela
 registry:

@@ -23,7 +23,7 @@ COPY --from=xx / /
 RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
     sh /tmp/build.sh
 
-FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
+FROM --platform=${BUILDPLATFORM} ${BASE} AS base
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH

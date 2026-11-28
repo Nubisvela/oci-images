@@ -3,7 +3,12 @@ ARG BASE="docker.io/library/debian:trixie-slim"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
+ARG TARGETARCH
 ARG INSTALL_DEPS_SH
+ARG JQ_VER
+ARG YQ_VER
+ARG RG_VER
+ARG FD_VER
 ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
@@ -11,11 +16,16 @@ ARG CREATED_AT
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
-LABEL org.opencontainers.image.description="Basic runtime"
+LABEL org.opencontainers.image.description="Base CI/CD"
 LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    TARGETARCH="$TARGETARCH" \
+    JQ_VER=$JQ_VER \
+    YQ_VER=$YQ_VER \
+    RG_VER=$RG_VER \
+    FD_VER=$FD_VER \
     sh /tmp/install.sh
 
 WORKDIR /workspace

@@ -1,4 +1,4 @@
-build_base: docker.io/nubisvela/basic-cicd:trixie-slim
+build_base: docker.io/nubisvela/base-cicd:trixie-slim
 base: docker.io/nubisvela/go:1.27
 name: go-cicd
 namespace: nubisvela

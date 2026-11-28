@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/nubisvela/basic-runtime:trixie-slim"
+ARG BASE="docker.io/nubisvela/base-runtime:trixie-slim"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 

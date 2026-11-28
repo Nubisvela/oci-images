@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BUILD_BASE="docker.io/nubisvela/basic-cicd:trixie-slim"
+ARG BUILD_BASE="docker.io/nubisvela/base-cicd:trixie-slim"
 ARG BASE="docker.io/nubisvela/git:latest"
 
 FROM --platform=${BUILDPLATFORM} ${BUILD_BASE} AS build
@@ -11,7 +11,7 @@ ENV PATH=/usr/local/go/bin:$PATH
 RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
     sh /tmp/build.sh
 
-FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
+FROM --platform=${BUILDPLATFORM} ${BASE} AS base
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
