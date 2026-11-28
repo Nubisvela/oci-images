@@ -1,10 +1,8 @@
 #!/bin/sh
 set -euo pipefail
 
-# Note: `libavif16` and `libheif1` are required for AVIF format support.
 apk update
-apk add --no-cache \
-    vips \
-    libavif \
-    libheif
+apk add --no-cache ca-certificates tzdata curl bash
 rm -rf /var/cache/apk/*
+
+mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH"

@@ -1,7 +1,10 @@
+build_base: docker.io/nubisvela/basic-cicd:alpine3.24
 base: docker.io/library/debian:trixie-slim
 name: go
-namespace: docker.io/nubisvela
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
-  - govips-2.20
-  - govips-latest
-  - govips
+  - 1.27
+  - latest

@@ -24,8 +24,8 @@ case "$arch" in
 	*) echo >&2 "error: unsupported architecture '$arch' (likely packaging update needed)"; exit 1 ;;
 esac
 
-wget -O go.tgz.asc "$url.asc"
-wget -O go.tgz "$url"
+curl -fsSL -o go.tgz.asc "$url.asc"
+curl -fsSL -o go.tgz "$url"
 echo "$sha256 *go.tgz" | sha256sum -c -
 
 # https://github.com/golang/go/issues/14739#issuecomment-324767697
@@ -59,7 +59,7 @@ if [ "$arch" = 'armv7' ]; then
 		echo 'GOARM=7'
 	} >> /usr/local/go/go.env
 	after="$(go env GOARM)"; [ "$after" = '7' ]
-# (re-)clamp timestamp for reproducibility (allows "COPY --link" to be more clever/useful)
+	# (re-)clamp timestamp for reproducibility (allows "COPY --link" to be more clever/useful)
 	touch -t "$touchy" /usr/local/go/go.env /usr/local/go
 fi
 
@@ -76,4 +76,4 @@ go version
 # make sure our reproducibile timestamp is probably still correct (best-effort inline reproducibility test)
 epoch="$(stat -c '%Y' /target/usr/local/go)"
 [ "$SOURCE_DATE_EPOCH" = "$epoch" ]
-find /target -newer /target/usr/local/go -exec sh -c 'ls -ld "$@" && exit "$#"' -- '{}' +
+fd . /target -H -I --newer "@$(stat -c %Y /target/usr/local/go)" -X sh -c 'ls -ld "$@" && exit "$#"' _

@@ -12,8 +12,8 @@ case "$TARGETARCH" in
   amd64)
       JQ_BIN=jq-linux-amd64
       YQ_BIN=yq_linux_amd64
-      RG_TARBALL=ripgrep-${RG_VER}-x86_64-unknown-linux-musl.tar.gz
-      FD_TARBALL=fd-${FD_VER}-x86_64-unknown-linux-musl.tar.gz
+      RG_TARBALL=ripgrep-${RG_VER}-x86_64-unknown-linux-gnu.tar.gz
+      FD_TARBALL=fd-${FD_VER}-x86_64-unknown-linux-gnu.tar.gz
       ;;
   arm64)
       JQ_BIN=jq-linux-arm64

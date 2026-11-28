@@ -1,3 +1,4 @@
+build_base: docker.io/nubisvela/basic-cicd:alpine3.24
 base: docker.io/library/alpine:3.24
 name: go
 namespace: nubisvela
