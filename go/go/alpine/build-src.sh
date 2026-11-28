@@ -4,6 +4,8 @@ set -euo pipefail
 apk add --no-cache --virtual .fetch-deps \
 	ca-certificates	gnupg tar wget
 
+update-ca-certificates
+
 now="$(date '+%s')"
 arch="$(apk --print-arch)"
 url=

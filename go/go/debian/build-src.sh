@@ -2,7 +2,9 @@
 set -euo pipefail
 
 apt-get update
-apt-get install -y --no-install-recommends wget
+apt-get install -y --no-install-recommends ca-certificates gnupg wget
+
+update-ca-certificates
 
 now="$(date '+%s')"
 arch="$(dpkg --print-architecture)"; arch="${arch##*-}"
