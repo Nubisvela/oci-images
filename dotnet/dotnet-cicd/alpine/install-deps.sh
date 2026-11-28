@@ -25,7 +25,7 @@ case "$TARGETARCH" in
       JQ_BIN=jq-linux-amd64
       YQ_BIN=yq_linux_amd64
       RG_TARBALL=ripgrep-${RG_VER}-x86_64-unknown-linux-musl.tar.gz
-      FD_TARBALL=fd-${FD_VER}-x86_64-unknown-linux-musl.tar.gz
+      FD_TARBALL=fd-v${FD_VER}-x86_64-unknown-linux-musl.tar.gz
       ;;
   arm64)
       OS=linux-musl
@@ -33,7 +33,7 @@ case "$TARGETARCH" in
       JQ_BIN=jq-linux-arm64
       YQ_BIN=yq_linux_arm64
       RG_TARBALL=ripgrep-${RG_VER}-aarch64-unknown-linux-musl.tar.gz
-      FD_TARBALL=fd-${FD_VER}-aarch64-unknown-linux-musl.tar.gz
+      FD_TARBALL=fd-v${FD_VER}-aarch64-unknown-linux-musl.tar.gz
       ;;
   *)  echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
@@ -66,7 +66,7 @@ rm -rf /tmp/ripgrep /tmp/ripgrep.tar.gz
 
 mkdir -p /tmp/fd
 curl -fsSL -o /tmp/fd.tar.gz \
-  "https://github.com/sharkdp/fd/releases/download/${FD_VER}/${FD_TARBALL}"
+  "https://github.com/sharkdp/fd/releases/download/v${FD_VER}/${FD_TARBALL}"
 tar -xzf /tmp/fd.tar.gz -C /tmp/fd --strip-components=1
 mv /tmp/fd/rg /usr/local/bin
 chmod 0755 /usr/local/bin/rg

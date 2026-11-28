@@ -17,6 +17,7 @@ ARG INSTALL_DEPS_SH
 ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
+ARG GOPROXY
 
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
@@ -31,6 +32,7 @@ ENV GOLANG_VERSION 1.27.4
 ENV GOTOOLCHAIN=local
 ENV GOPATH=/go
 ENV PATH=$GOPATH/bin:/usr/local/go/bin:$PATH
+ENV GOPROXY=${GOPROXY:-}
 
 # (see notes above about "COPY --link")
 COPY --from=build --link /target/ /

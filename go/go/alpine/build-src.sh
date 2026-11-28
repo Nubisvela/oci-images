@@ -1,11 +1,10 @@
 #!/bin/sh
 set -euo pipefail
 
-now="$(date '+%s')"
-
 apk add --no-cache --virtual .fetch-deps \
 	ca-certificates	gnupg tar
 
+now="$(date '+%s')"
 arch="$(apk --print-arch)"
 url=
 case "$arch" in
