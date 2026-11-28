@@ -33,7 +33,7 @@ jobs:
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
-          echo "DOWNLOAD_BIN_SH=./${{ matrix.os }}download-bin.sh" >> $GITHUB_ENV
+          echo "DOWNLOAD_BIN_SH=./${{ matrix.os }}/download-bin.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
 
@@ -134,7 +134,7 @@ jobs:
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
-          echo "DOWNLOAD_BIN_SH=./node/${{ matrix.os }}download-bin.sh" >> $GITHUB_ENV
+          echo "DOWNLOAD_BIN_SH=./node/${{ matrix.os }}/download-bin.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./node-cicd/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
 
