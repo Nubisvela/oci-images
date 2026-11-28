@@ -74,7 +74,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
+            --build-arg REVISION="${GITHUB_SHA:0:7}" \
             --build-arg VERSION="$DOTNET_VERSION" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -205,7 +205,7 @@ jobs:
             --build-arg RG_VER="$RG_VER" \
             --build-arg FD_VER="$FD_VER" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
+            --build-arg REVISION="${GITHUB_SHA:0:7}" \
             --build-arg VERSION="$DOTNET_VERSION" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -298,7 +298,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
+            --build-arg REVISION="${GITHUB_SHA:0:7}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
