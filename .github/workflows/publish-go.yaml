@@ -52,7 +52,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${GITHUB_SHA:0:7}" \
+            --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -147,7 +147,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${GITHUB_SHA:0:7}" \
+            --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" \
@@ -257,7 +257,7 @@ jobs:
             --build-arg FD_VER="$FD_VER" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${GITHUB_SHA:0:7}" \
+            --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" \
@@ -367,7 +367,7 @@ jobs:
             --build-arg FD_VER="$FD_VER" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${GITHUB_SHA:0:7}" \
+            --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" \
@@ -461,7 +461,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${GITHUB_SHA:0:7}" \
+            --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -554,7 +554,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${GITHUB_SHA:0:7}" \
+            --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .

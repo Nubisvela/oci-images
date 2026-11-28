@@ -10,7 +10,7 @@ ARG CREATED_AT
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="7"
 LABEL org.opencontainers.image.revision="${REVISION}"
-LABEL org.opencontainers.image.description="Astro"
+LABEL org.opencontainers.image.description="Astro CI/CD"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
