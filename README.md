@@ -33,6 +33,18 @@ CI/CD 镜像安装的依赖：
 
 构建时通过读取 `[deps.yaml](./deps.yaml)` 获取版本号。
 
+
+
+## 镜像列表
+
+- [CI/CD worker](./cicd-worker)
+- [.NET CI/CD worker](./dotnet/cicd-worker)
+- [Go CI/CD worker](./go/cicd-worker)
+- [Go + govips builder/runtime](./go/govips)
+- [Node.js CI/CD worker](./node/cicd-worker)
+- [Node.js + pnpm CI/CD worker](./node/pnpm-cicd-worker)
+- [Node.js + Astro CI/CD worker](./node/astro-cicd-worker)
+
 ## 构建与推送
 
 进入到**镜像目录**下，执行以下命令构建和推送镜像：
@@ -59,12 +71,6 @@ just publish-all
 just publish-all-cn
 ```
 
-## 镜像列表
+## 开源协议
 
-- [CI/CD worker](./cicd-worker)
-- [.NET CI/CD worker](./dotnet/cicd-worker)
-- [Go CI/CD worker](./go/cicd-worker)
-- [Go + govips builder/runtime](./go/govips)
-- [Node.js CI/CD worker](./node/cicd-worker)
-- [Node.js + pnpm CI/CD worker](./node/pnpm-cicd-worker)
-- [Node.js + Astro CI/CD worker](./node/astro-cicd-worker)
+BSD-3-Clause
