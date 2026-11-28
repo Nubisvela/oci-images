@@ -46,11 +46,11 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-        --inherit-labels=false \
+            --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -147,7 +147,7 @@ jobs:
           echo "Build manifest: $IMAGE"
           podman manifest create "$IMAGE"
           podman build \
-        --inherit-labels=false \
+            --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
@@ -155,7 +155,7 @@ jobs:
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg RG_VER="$RG_VER" \
             --build-arg FD_VER="$FD_VER" \
-            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" \
@@ -246,9 +246,9 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-        --inherit-labels=false \
+            --inherit-labels=false \
             --build-arg BASE="$BASE" \
-            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -337,10 +337,10 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
-        --inherit-labels=false \
+            --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="{{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
