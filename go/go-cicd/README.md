@@ -12,12 +12,10 @@
 
 ### Alpine 3.24
 
-- `nubisvela/go:1.27-cicd-alpine`
-- `nubisvela/go:latest-cicd-alpine`
-- `nubisvela/go:cicd-alpine`
+- `nubisvela/go-cicd:1.27-alpine`
+- `nubisvela/go-cicd:latest-alpine`
 
-### Debian trixie
+### Debian trixie slim
 
-- `nubisvela/go:1.27-cicd`
-- `nubisvela/go:latest-cicd`
-- `nubisvela/go:cicd`
+- `nubisvela/go-cicd:1.27`
+- `nubisvela/go-cicd:latest`

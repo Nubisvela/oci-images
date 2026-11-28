@@ -1,7 +1,9 @@
-base: docker.io/library/golang:1.27-trixie
-name: go
-namespace: docker.io/nubisvela
+base: docker.io/nubisvela/go:1.27
+name: go-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
   - 1.27-cicd
   - latest-cicd
-  - cicd

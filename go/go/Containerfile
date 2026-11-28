@@ -23,7 +23,7 @@ ARG GOPROXY
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
-LABEL org.opencontainers.image.description="Golang"
+LABEL org.opencontainers.image.description="Golang without CGO dependencies"
 LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 

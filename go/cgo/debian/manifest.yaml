@@ -1,0 +1,10 @@
+build_base: docker.io/nubisvela/basic-cicd:trixie-slim
+base: docker.io/library/debian:trixie-slim
+name: cgo
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
+tags:
+  - 1.27
+  - latest
