@@ -8,9 +8,13 @@
 
 ### Alpine 3.24
 
+- `nubisvela/base-runtime:latest-alpine3.24`
+- `nubisvela/base-runtime:latest-alpine`
 - `nubisvela/base-runtime:alpine3.24`
 - `nubisvela/base-runtime:alpine`
 
 ### Debian trixie slim
 
+- `nubisvela/base-runtime:latest-trixie-slim`
 - `nubisvela/base-runtime:trixie-slim`
+- `nubisvela/base-runtime:latest`

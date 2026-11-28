@@ -5,5 +5,7 @@ registry:
   docker: docker.io
   swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
+  - latest-alpine3.24
+  - latest-alpine
   - alpine3.24
   - alpine
