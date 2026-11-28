@@ -6,5 +6,5 @@ registry:
   docker: docker.io
   swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
-  - 1.27-cicd
-  - latest-cicd
+  - 1.27
+  - latest
