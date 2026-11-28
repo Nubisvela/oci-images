@@ -25,7 +25,7 @@ build os='alpine' channel='sts' version='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("${SHORT_VER}-cicd-alpine" "{{ channel }}-cicd-alpine")
+        TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
     fi
@@ -74,7 +74,7 @@ push os='alpine' channel='sts' version='':
     # Generate tags by version
     SHORT_VER=${VERSION%.*}
     if [ "{{ os }}" = "alpine" ]; then
-        TAGS=("${SHORT_VER}-cicd-alpine" "{{ channel }}-cicd-alpine")
+        TAGS=("${SHORT_VER}-alpine" "{{ channel }}-alpine")
     else
         TAGS=("$SHORT_VER" "{{ channel }}")
     fi

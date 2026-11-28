@@ -8,16 +8,14 @@
 
 ### Alpine 3.24
 
-- `nubisvela/dotnet:11.0-cicd-alpine`
-- `nubisvela/dotnet:sts-cicd-alpine`
-- `nubisvela/dotnet:cicd-alpine`
-- `nubisvela/dotnet:10.0-cicd-alpine`
-- `nubisvela/dotnet:lts-cicd-alpine`
+- `nubisvela/dotnet-cicd:11.0-alpine`
+- `nubisvela/dotnet-cicd:sts-alpine`
+- `nubisvela/dotnet-cicd:10.0-alpine`
+- `nubisvela/dotnet-cicd:lts-alpine`
 
-### Debian trixie
+### Debian trixie slim
 
-- `nubisvela/dotnet:11.0-cicd`
-- `nubisvela/dotnet:sts-cicd`
-- `nubisvela/dotnet:cicd`
-- `nubisvela/dotnet:10.0-cicd`
-- `nubisvela/dotnet:lts-cicd`
+- `nubisvela/dotnet-cicd:11.0`
+- `nubisvela/dotnet-cicd:sts`
+- `nubisvela/dotnet-cicd:10.0`
+- `nubisvela/dotnet-cicd:lts`
