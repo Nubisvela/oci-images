@@ -1,4 +1,4 @@
-build_base: docker.io/nubisvela/base-cicd:alpine3.24
+build_base: docker.io/nubisvela/base-cicd:latest-alpine
 base: docker.io/nubisvela/git:latest-alpine
 name: cgo-cicd
 namespace: nubisvela

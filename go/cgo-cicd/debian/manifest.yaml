@@ -1,4 +1,4 @@
-build_base: docker.io/nubisvela/base-cicd:trixie-slim
+build_base: docker.io/nubisvela/base-cicd:latest
 base: docker.io/nubisvela/git:latest
 name: cgo-cicd
 namespace: nubisvela
