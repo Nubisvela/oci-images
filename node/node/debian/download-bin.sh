@@ -15,7 +15,7 @@ case "$TARGETARCH" in
         ;;
     *)  echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
-TARBALL="node-v$NODE_VERSION-linux-$ARCH-musl.tar.gz"
+TARBALL="node-v$NODE_VERSION-linux-$ARCH.tar.gz"
 SHASUMS="SHASUMS256.txt"
 curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/$TARBALL"
 curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/$SHASUMS"
