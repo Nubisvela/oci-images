@@ -50,7 +50,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -155,7 +155,7 @@ jobs:
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg RG_VER="$RG_VER" \
             --build-arg FD_VER="$FD_VER" \
-            --build-arg REVISION="${{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" \
@@ -248,7 +248,7 @@ jobs:
           podman build \
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
-            --build-arg REVISION="${{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -340,7 +340,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg REVISION="${{ github.sha }}" \
+            --build-arg REVISION="${{ github.sha | slice(0,7) }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
