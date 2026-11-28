@@ -43,6 +43,6 @@ mkdir -p /tmp/fd
 curl -fsSL -o /tmp/fd.tar.gz \
   "https://github.com/sharkdp/fd/releases/download/v${FD_VER}/${FD_TARBALL}"
 tar -xzf /tmp/fd.tar.gz -C /tmp/fd --strip-components=1
-mv /tmp/fd/rg /usr/local/bin
-chmod 0755 /usr/local/bin/rg
+mv /tmp/fd/fd /usr/local/bin
+chmod 0755 /usr/local/bin/fd
 rm -rf /tmp/fd /tmp/fd.tar.gz

@@ -2,6 +2,8 @@
 
 ## 简介
 
+基于 [docker-library/golang](https://github.com/docker-library/golang)，无 CGO 依赖。
+
 ## 镜像列表
 
 ### Alpine 3.24

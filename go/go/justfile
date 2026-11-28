@@ -3,25 +3,18 @@
 default:
     just --list
 
-build os='alpine' namespace='' use_cn_mirror='':
+build os='alpine':
     #!/usr/bin/env bash
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
+    BUILD_BASE=$(yq '.build_base' "$MANIFEST")
     BASE=$(yq '.base' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
+    BUILD_SRC_SH="./{{ os }}/build-src.sh"
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
-    # Optional custom namespace
-    if [ ! -z "{{ namespace }}" ]; then
-        NAMESPACE="{{ namespace }}"
-    fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
-    # Optional go proxy
-    GOPROXY="https://goproxy.io,direct"
-    if [ ! -z "{{ use_cn_mirror }}" ]; then
-        GOPROXY="https://goproxy.cn,https://goproxy.io,direct"
-    fi
     # Remove existing podman manifest
     if $(podman manifest exists "$IMAGE"); then
         podman manifest rm "$IMAGE"
@@ -31,11 +24,10 @@ build os='alpine' namespace='' use_cn_mirror='':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
+        --build-arg BUILD_BASE="$BUILD_BASE" \
         --build-arg BASE="$BASE" \
-        --build-arg USE_CN_MIRROR="{{ use_cn_mirror }}" \
-        --build-arg GOPROXY="$GOPROXY" \
+        --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-        --build-arg VERSION="2.20" \
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
@@ -46,17 +38,13 @@ build os='alpine' namespace='' use_cn_mirror='':
         podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
     done
 
-push os='alpine' namespace='':
+push os='alpine':
     #!/usr/bin/env bash
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
-    # Optional custom namespace
-    if [ ! -z "{{ namespace }}" ]; then
-        NAMESPACE="{{ namespace }}"
-    fi
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Push images.
     podman manifest push \
@@ -71,15 +59,11 @@ push os='alpine' namespace='':
             "$NAMESPACE/$NAME:$TAG"
     done
 
-publish os='alpine' namespace='' use_cn_mirror='':
+publish os='alpine':
     #!/usr/bin/env bash
-    just build "{{ os }}" "{{ namespace }}" "{{ use_cn_mirror }}" || exit 1
-    just push "{{ os }}" "{{ namespace }}"
+    just build "{{ os }}" || exit 1
+    just push "{{ os }}"
 
 publish-matrix:
     just publish alpine
     just publish debian
-
-publish-cn-matrix:
-    just publish alpine swr.ap-southeast-1.myhuaweicloud.com/nubisvela true
-    just publish debian swr.ap-southeast-1.myhuaweicloud.com/nubisvela true

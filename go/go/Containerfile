@@ -13,6 +13,7 @@ RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
 
 FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
 
+ARG TARGETARCH
 ARG INSTALL_DEPS_SH
 ARG VERSION
 ARG REVISION=""

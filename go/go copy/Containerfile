@@ -1,0 +1,44 @@
+ARG BUILDPLATFORM
+ARG BUILD_BASE="docker.io/nubisvela/basic-cicd:trixie-slim"
+ARG BASE="docker.io/library/debian:trixie-slim"
+
+FROM --platform=${BUILDPLATFORM} ${BUILD_BASE} AS build
+
+ARG BUILD_SRC_SH
+
+ENV PATH=/usr/local/go/bin:$PATH
+
+RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
+    sh /tmp/build.sh
+
+FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
+
+ARG TARGETARCH
+ARG INSTALL_DEPS_SH
+ARG VERSION
+ARG REVISION=""
+ARG CREATED_AT
+ARG GOPROXY
+
+LABEL org.opencontainers.image.authors="Nubisvela"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.revision="${REVISION}"
+LABEL org.opencontainers.image.description="Golang"
+LABEL org.opencontainers.image.licenses="BSD-3-Clause"
+LABEL org.opencontainers.image.created="${CREATED_AT}"
+
+ENV GOLANG_VERSION 1.27.4
+# don't auto-upgrade the gotoolchain
+# https://github.com/docker-library/golang/issues/472
+ENV GOTOOLCHAIN=local
+ENV GOPATH=/go
+ENV PATH=$GOPATH/bin:/usr/local/go/bin:$PATH
+ENV GOPROXY=${GOPROXY:-}
+
+# (see notes above about "COPY --link")
+COPY --from=build --link /target/ /
+
+RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
+    sh /tmp/install.sh
+
+WORKDIR $GOPATH
