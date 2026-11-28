@@ -28,7 +28,7 @@ case "$TARGETARCH" in
       OS=linux-musl
       ARCH=arm64
       ;;
-  *)     echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
+  *)  echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
 
 curl -fsSL -o /usr/local/bin/dotnet-install.sh https://dot.net/v1/dotnet-install.sh

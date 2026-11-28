@@ -14,6 +14,8 @@ build os='alpine' channel='sts' version='':
     # Get dependency versions
     JQ_VER=$(yq '.jq.version' ../../deps.yaml)
     YQ_VER=$(yq '.yq.version' ../../deps.yaml)
+    RG_VER=$(yq '.rg.version' ../../deps.yaml)
+    FD_VER=$(yq '.fd.version' ../../deps.yaml)
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
     BASE=$(yq '.base' "$MANIFEST")
@@ -44,6 +46,8 @@ build os='alpine' channel='sts' version='':
         --build-arg VERSION="{{ version }}" \
         --build-arg JQ_VER="$JQ_VER" \
         --build-arg YQ_VER="$YQ_VER" \
+        --build-arg RG_VER="$RG_VER" \
+        --build-arg FD_VER="$FD_VER" \
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .

@@ -10,3 +10,9 @@ jq:
 yq:
   version: 4.54.3
   url: https://github.com/mikefarah/yq
+rg:
+  version: 16.0.0
+  url: https://github.com/BurntSushi/ripgrep
+fd:
+  version: 10.5.2
+  url: https://github.com/sharkdp/fd

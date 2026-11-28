@@ -9,6 +9,8 @@ ARG VERSION
 ARG REVISION=""
 ARG JQ_VER
 ARG YQ_VER
+ARG RG_VER
+ARG FD_VER
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
@@ -25,6 +27,8 @@ RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
     JQ_VER=$JQ_VER \
     YQ_VER=$YQ_VER \
+    RG_VER=$RG_VER \
+    FD_VER=$FD_VER \
     sh /tmp/install.sh
 
 WORKDIR /workspace

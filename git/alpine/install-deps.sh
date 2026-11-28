@@ -14,13 +14,13 @@ case "$TARGETARCH" in
   arm64)
       TARBALL="git-lfs-linux-arm64-v${GIT_LFS_VER}.tar.gz"
       ;;
-  *)     echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
+  *)  echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
 
-mkdir -p /usr/src/git-lfs
+mkdir -p /tmp/git-lfs
 curl -fsSL -o /tmp/git-lfs.tar.gz \
   "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VER}/${TARBALL}"
-tar -xzf /tmp/git-lfs.tar.gz -C /usr/src/git-lfs --strip-components=1
-mv /usr/src/git-lfs/git-lfs /usr/local/bin
-chmod +x /usr/local/bin/git-lfs
-rm -rf /usr/src/git-lfs /tmp/git-lfs.tar.gz
+tar -xzf /tmp/git-lfs.tar.gz -C /tmp/git-lfs --strip-components=1
+mv /tmp/git-lfs/git-lfs /usr/local/bin
+chmod 0755 /usr/local/bin/git-lfs
+rm -rf /tmp/git-lfs /tmp/git-lfs.tar.gz

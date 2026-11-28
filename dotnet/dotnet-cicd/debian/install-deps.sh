@@ -10,9 +10,13 @@ apt-get install -y --no-install-recommends  \
     libicu76 libicu-dev \
     libssl3t64 \
     libstdc++6 \
-    tzdata
+    tzdata \
+    curl \
+    ca-certificates
 apt-get clean
 rm -rf /var/lib/apt/lists/*
+
+update-ca-certificates
 
 CHANNEL=${VERSION%.*}
 case "$TARGETARCH" in
@@ -28,7 +32,7 @@ case "$TARGETARCH" in
       JQ_BIN=jq-linux-arm64
       YQ_BIN=yq_linux_arm64
       ;;
-  *)     echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
+  *)  echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
 
 curl -fsSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh

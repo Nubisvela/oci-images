@@ -1,5 +1,5 @@
 #!/bin/sh
-set -eu
+set -euo pipefail
 
 eval "$(xx-info env)"
 TRIPLET="$(xx-info triple)"

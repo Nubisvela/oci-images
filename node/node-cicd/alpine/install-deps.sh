@@ -23,7 +23,7 @@ case "$TARGETARCH" in
       JQ_BIN=jq-linux-arm64
       YQ_BIN=yq_linux_arm64
       ;;
-  *)     echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
+  *)  echo "unsupported TARGETARCH: $TARGETARCH"; exit 1 ;;
 esac
 
 curl -fsSL -o /usr/local/bin/jq \

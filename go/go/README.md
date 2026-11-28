@@ -2,18 +2,14 @@
 
 ## 简介
 
-本目录下的镜像用于运行依赖 [govips](https://github.com/davidbyttow/govips) 的 Go 程序。
-
 ## 镜像列表
 
 ### Alpine 3.24
 
-- `nubisvela/go:govips-2.20-alpine`
-- `nubisvela/go:govips-latest-alpine`
-- `nubisvela/go:govips-alpine`
+- `nubisvela/go:1.27-alpine`
+- `nubisvela/go:latest-alpine`
 
-### Debian trixie
+### Debian trixie slim
 
-- `nubisvela/go:govips-2.20`
-- `nubisvela/go:govips-latest`
-- `nubisvela/go:govips`
+- `nubisvela/go:1.27`
+- `nubisvela/go:latest`
