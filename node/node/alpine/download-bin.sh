@@ -30,4 +30,4 @@ mkdir -p /out/usr/local
 tar -xzf "$TARBALL" -C /out/usr/local --strip-components=1 --no-same-owner
 
 # Clean up
-rm -rf "$GNUPGHOME" "$TARBALL" "$SHASUMS"
+rm -rf "$TARBALL" "$SHASUMS"
