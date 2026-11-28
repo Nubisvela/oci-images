@@ -16,6 +16,7 @@ build os='alpine':
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
+    DOWNLOAD_BIN_SH="../node/{{ os }}/download-bin.sh"
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
@@ -23,14 +24,19 @@ build os='alpine':
         podman manifest rm "$IMAGE"
     fi
     # Build images
+    REVISION=$(git rev-parse --short=10 HEAD)
+    CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
         --build-arg BASE="$BASE" \
+        --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg JQ_VER="$JQ_VER" \
         --build-arg YQ_VER="$YQ_VER" \
         --build-arg RG_VER="$RG_VER" \
         --build-arg FD_VER="$FD_VER" \
+        --build-arg REVISION="$REVISION" \
+        --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
     # Read tags from manifest file

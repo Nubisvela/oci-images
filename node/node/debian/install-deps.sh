@@ -12,3 +12,5 @@ apt-get clean
 rm -rf /var/lib/apt/lists/*
 
 update-ca-certificates
+
+npm install -g npm@latest

@@ -21,12 +21,16 @@ build os='alpine':
         podman manifest rm "$IMAGE"
     fi
     # Build images
+    REVISION=$(git rev-parse --short=10 HEAD)
+    CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
         --build-arg BUILD_BASE="$BUILD_BASE" \
         --build-arg BASE="$BASE" \
         --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg REVISION="$REVISION" \
+        --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
     # Read tags from manifest file

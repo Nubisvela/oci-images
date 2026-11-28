@@ -37,6 +37,7 @@ build os='alpine':
         --build-arg YQ_VER="$YQ_VER" \
         --build-arg RG_VER="$RG_VER" \
         --build-arg FD_VER="$FD_VER" \
+        --build-arg REVISION="$REVISION" \
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .

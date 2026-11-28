@@ -4,7 +4,7 @@ ARG BASE="docker.io/nubisvela/cgo-cicd:1.27"
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
-ARG VERSION
+ARG VERSION="2.20"
 ARG REVISION=""
 ARG CREATED_AT
 

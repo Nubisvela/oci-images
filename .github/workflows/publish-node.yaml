@@ -23,6 +23,8 @@ jobs:
           set -euo pipefail
           JQ_VER=$(yq '.jq.version' ${{ github.workspace }}/deps.yaml)
           YQ_VER=$(yq '.yq.version' ${{ github.workspace }}/deps.yaml)
+          RG_VER=$(yq '.rg.version' ${{ github.workspace }}/deps.yaml)
+          FD_VER=$(yq '.fd.version' ${{ github.workspace }}/deps.yaml)
           MANIFEST=${{ github.workspace }}/${PROJECT_DIR}/${{ matrix.os }}/manifest.yaml
           NAMESPACE=$(yq '.namespace' "$MANIFEST")
           NAME=$(yq '.name' "$MANIFEST")
@@ -35,8 +37,10 @@ jobs:
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
-          echo "DOWNLOAD_BIN_SH=./${{ matrix.os }}/download-bin.sh" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
+          echo "DOWNLOAD_BIN_SH=./node/${{ matrix.os }}download-bin.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./node-cicd/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
 
       - name: Build image
@@ -54,7 +58,9 @@ jobs:
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
-            --manifest "$IMAGE" .
+            --manifest "$IMAGE" \
+            -f ${{ github.workspace }}/${PROJECT_DIR}/Containerfile \
+            ${{ github.workspace }}/node-cicd
           mapfile -t TAGS < <(yq -r '.tags[]' "$MANIFEST")
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
@@ -129,6 +135,8 @@ jobs:
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
 
       - name: Build image
@@ -216,6 +224,8 @@ jobs:
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
+          echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
+          echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
 

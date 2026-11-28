@@ -1,7 +1,24 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/library/node:26-trixie-slim"
+ARG BASE="docker.io/nubisvela/git:latest"
 
-FROM --platform=${BUILDPLATFORM} ${BASE}
+FROM --platform=$BUILDPLATFORM ${BASE} AS download
+
+ARG TARGETPLATFORM
+ARG TARGETOS
+ARG TARGETARCH
+ARG TARGETVARIANT
+ARG DOWNLOAD_BIN_SH
+
+ENV TARGETPLATFORM=$TARGETPLATFORM
+ENV TARGETOS=$TARGETOS
+ENV TARGETARCH=$TARGETARCH
+ENV TARGETVARIANT=$TARGETVARIANT
+ENV NODE_VERSION=26.13.1
+
+RUN --mount=type=bind,source=$DOWNLOAD_BIN_SH,target=/tmp/download.sh \
+    sh /tmp/download.sh
+
+FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
@@ -13,11 +30,15 @@ ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version="26"
+LABEL org.opencontainers.image.version="26.13.1"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Node.js"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
+
+ENV NODE_VERSION=26.13.1
+
+COPY --from=download /out/usr/local /usr/local
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
