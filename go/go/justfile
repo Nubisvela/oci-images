@@ -28,6 +28,7 @@ build os='alpine':
         --build-arg BASE="$BASE" \
         --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg REVISION="$REVISION" \
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .
