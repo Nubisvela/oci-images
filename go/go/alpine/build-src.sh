@@ -2,7 +2,7 @@
 set -euo pipefail
 
 apk add --no-cache --virtual .fetch-deps \
-	ca-certificates	gnupg tar
+	ca-certificates	gnupg tar wget
 
 now="$(date '+%s')"
 arch="$(apk --print-arch)"
@@ -23,8 +23,8 @@ case "$arch" in
 	*) echo >&2 "error: unsupported architecture '$arch' (likely packaging update needed)"; exit 1 ;;
 esac
 
-curl -fsSL -o go.tgz.asc "$url.asc"
-curl -fsSL -o go.tgz "$url"
+wget -O go.tgz.asc "$url.asc"
+wget -O go.tgz "$url"
 echo "$sha256 *go.tgz" | sha256sum -c -
 
 # https://github.com/golang/go/issues/14739#issuecomment-324767697

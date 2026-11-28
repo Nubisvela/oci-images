@@ -1,6 +1,9 @@
 #!/bin/sh
 set -euo pipefail
 
+apt-get update
+apt-get install -y --no-install-recommends wget
+
 now="$(date '+%s')"
 arch="$(dpkg --print-architecture)"; arch="${arch##*-}"
 url=
@@ -20,8 +23,8 @@ case "$arch" in
 	*) echo >&2 "error: unsupported architecture '$arch' (likely packaging update needed)"; exit 1 ;;
 esac
 
-curl -fsSL -o go.tgz.asc "$url.asc"
-curl -fsSL -o go.tgz "$url" --progress=dot:giga
+wget -O go.tgz.asc "$url.asc"
+wget -O go.tgz "$url" --progress=dot:giga
 echo "$sha256 *go.tgz" | sha256sum -c -
 
 # https://github.com/golang/go/issues/14739#issuecomment-324767697
