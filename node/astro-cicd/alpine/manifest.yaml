@@ -1,5 +1,5 @@
 base: docker.io/nubisvela/pnpm-cicd:12-alpine
-name: astro
+name: astro-cicd
 namespace: nubisvela
 registry:
   docker: docker.io

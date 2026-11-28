@@ -16,7 +16,6 @@
 
 ### Alpine 3.24
 
-- `nubisvela/git:alpine`
 - `nubisvela/git:2.56-alpine`
 - `nubisvela/git:latest-alpine`
 

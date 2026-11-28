@@ -1,10 +1,9 @@
-base: docker.io/nubisvela/git:alpine
+base: docker.io/nubisvela/git:latest-alpine
 name: node-cicd
 namespace: nubisvela
 registry:
   docker: docker.io
   swr: swr.ap-southeast-1.myhuaweicloud.comd
 tags:
-  - 26-cicd-alpine
-  - lts-cicd-alpine
-  - cicd-alpine
+  - 26-alpine
+  - lts-alpine
