@@ -2,7 +2,7 @@
 set -euo pipefail
 
 apk update
-apk add --no-cache bash ca-certificates curl \
+apk add --no-cache bash ca-certificates curl tzdata \
     libcurl libexpat pcre2 zlib
 
 update-ca-certificates
