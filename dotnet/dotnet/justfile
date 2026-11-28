@@ -35,6 +35,7 @@ build os='alpine' channel='sts' version='':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
+        --inherit-labels=false \
         --build-arg BASE="$BASE" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg REVISION="$REVISION" \

@@ -48,6 +48,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
+            --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \

@@ -24,6 +24,7 @@ build os='alpine':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
+        --inherit-labels=false \
         --build-arg BUILD_BASE="$BUILD_BASE" \
         --build-arg BASE="$BASE" \
         --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \

@@ -46,6 +46,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
+        --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
@@ -146,6 +147,7 @@ jobs:
           echo "Build manifest: $IMAGE"
           podman manifest create "$IMAGE"
           podman build \
+        --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
@@ -244,6 +246,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
+        --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
@@ -334,6 +337,7 @@ jobs:
           cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
+        --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
             --build-arg REVISION="{{ github.sha }}" \
