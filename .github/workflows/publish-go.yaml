@@ -34,7 +34,7 @@ jobs:
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "BUILD_SRC_SH="./${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
@@ -127,7 +127,7 @@ jobs:
           echo "NAME=$NAME" >> $GITHUB_ENV
           echo "NAMESPACE=$NAMESPACE" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "BUILD_SRC_SH="./${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
           echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV

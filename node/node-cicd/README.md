@@ -10,12 +10,10 @@
 
 ### Alpine 3.24
 
-- `nubisvela/node:cicd-alpine`
-- `nubisvela/node:26-cicd-alpine`
-- `nubisvela/node:lts-cicd-alpine`
+- `nubisvela/node-cicd:26-alpine`
+- `nubisvela/node-cicd:lts-alpine`
 
 ### Debian trixie slim
 
-- `nubisvela/node:cicd`
-- `nubisvela/node:26-cicd`
-- `nubisvela/node:lts-cicd`
+- `nubisvela/node-cicd:26`
+- `nubisvela/node-cicd:lts`
