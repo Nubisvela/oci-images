@@ -12,10 +12,12 @@ build os='alpine':
     FD_VER=$(yq '.fd.version' ../../deps.yaml)
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
+    BUILD_BASE=$(yq '.build_base' "$MANIFEST")
     BASE=$(yq '.base' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
     NAMESPACE=$(yq '.namespace' "$MANIFEST")
     TAG=$(yq '.tags[0]' "$MANIFEST")
+    BUILD_SRC_SH="../go/{{ os }}/build-src.sh"
     INSTALL_DEPS_SH="./{{ os }}/install-deps.sh"
     IMAGE="$NAMESPACE/$NAME:$TAG"
     # Remove existing podman manifest
@@ -27,7 +29,9 @@ build os='alpine':
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
     podman build \
+        --build-arg BUILD_BASE="$BUILD_BASE" \
         --build-arg BASE="$BASE" \
+        --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
         --build-arg JQ_VER="$JQ_VER" \
         --build-arg YQ_VER="$YQ_VER" \

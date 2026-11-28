@@ -8,12 +8,10 @@
 
 ### Alpine 3.24
 
-- `nubisvela/go:govips-2.20-cicd-alpine`
-- `nubisvela/go:govips-latest-cicd-alpine`
-- `nubisvela/go:govips-cicd-alpine`
+- `nubisvela/govips-cicd:2.20-alpine`
+- `nubisvela/govips-cicd:latest-alpine`
 
-### Debian trixie
+### Debian trixie slim
 
-- `nubisvela/go:govips-2.20-cicd`
-- `nubisvela/go:govips-latest-cicd`
-- `nubisvela/go:govips-cicd`
+- `nubisvela/govips-cicd:2.20`
+- `nubisvela/govips-cicd:latest`

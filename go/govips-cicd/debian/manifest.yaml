@@ -1,7 +1,9 @@
-base: docker.io/library/golang:1.27-trixie
-name: go
-namespace: docker.io/nubisvela
+base: docker.io/nubisvela/cgo-cicd:1.27
+name: govips-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
-  - govips-2.20-cicd
-  - govips-latest-cicd
-  - govips-cicd
+  - 2.20
+  - latest

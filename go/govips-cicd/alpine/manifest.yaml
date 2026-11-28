@@ -1,7 +1,9 @@
-base: docker.io/library/golang:1.27-alpine3.24
-name: go
-namespace: docker.io/nubisvela
+base: docker.io/nubisvela/cgo-cicd:1.27-alpine
+name: govips-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
-  - govips-2.20-cicd-alpine
-  - govips-latest-cicd-alpine
-  - govips-cicd-alpine
+  - 2.20-alpine
+  - latest-alpine

@@ -27,7 +27,7 @@ LABEL org.opencontainers.image.description="Golang with CGO dependencies"
 LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
-ENV GOLANG_VERSION 1.27.4
+ENV GOLANG_VERSION=1.27.4
 # don't auto-upgrade the gotoolchain
 # https://github.com/docker-library/golang/issues/472
 ENV GOTOOLCHAIN=local

@@ -1,7 +1,9 @@
-base: docker.io/library/alpine:3.24
-name: go
-namespace: docker.io/nubisvela
+base: docker.io/nubisvela/basic-runtime:alpine3.24
+name: govips
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
-  - govips-2.20-alpine
-  - govips-latest-alpine
-  - govips-alpine
+  - 2.20-alpine
+  - latest-alpine

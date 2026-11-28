@@ -1,23 +1,21 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/library/debian:trixie-sim"
+ARG BASE="docker.io/nubisvela/basic-runtime:trixie-slim"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
-ARG USE_CN_MIRROR=""
-ARG VERSION
+ARG VERSION="2.20"
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
-LABEL org.opencontainers.image.description="Golang + davidbyttow/govips runtime image"
+LABEL org.opencontainers.image.description="Golang + davidbyttow/govips runtime"
 LABEL org.opencontainers.image.licenses="BSD-3-Clause AND MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
-    USE_CN_MIRROR="$USE_CN_MIRROR" \
     sh /tmp/install.sh
 
 WORKDIR /workspace

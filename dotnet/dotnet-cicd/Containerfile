@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/nubisvela/git:2.56"
+ARG BASE="docker.io/nubisvela/git:latest"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 

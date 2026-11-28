@@ -1,0 +1,9 @@
+base: docker.io/nubisvela/git:1.27-alpine
+name: cgo-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
+tags:
+  - 1.27-alpine
+  - latest-alpine

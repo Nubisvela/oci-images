@@ -1,4 +1,4 @@
-base: docker.io/nubisvela/git:2.56-alpine
+base: docker.io/nubisvela/git:latest-alpine
 name: dotnet-cicd
 namespace: nubisvela
 registry:
