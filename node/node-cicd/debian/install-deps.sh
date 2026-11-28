@@ -13,8 +13,6 @@ rm -rf /var/lib/apt/lists/*
 
 update-ca-certificates
 
-npm install -g npm@latest
-
 case "$TARGETARCH" in
   amd64)
       JQ_BIN=jq-linux-amd64

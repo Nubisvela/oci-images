@@ -11,5 +11,3 @@ apk add --no-cache libatomic libstdc++ ca-certificates tzdata curl bash
 rm -rf /var/cache/apk/*
 
 update-ca-certificates
-
-npm install -g npm@latest

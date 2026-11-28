@@ -16,7 +16,6 @@ LABEL org.opencontainers.image.created="${CREATED_AT}"
 ENV PATH="/root/.local/share/pnpm/bin:${PATH}"
 
 RUN curl -fsSL https://get.pnpm.io | env ENV="/etc/profile" SHELL="$(which sh)" sh - && \
-    . /etc/profile && \
-    pnpm --version
+    . /etc/profile
 
 WORKDIR /workspace
