@@ -3,7 +3,7 @@ name: astro-cicd
 namespace: nubisvela
 registry:
   docker: docker.io
-  swr: swr.ap-southeast-1.myhuaweicloud.comd
+  swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
   - 7-cicd
   - latest-cicd

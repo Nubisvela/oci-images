@@ -18,10 +18,6 @@ jobs:
       - name: Check Podman version
         run: podman --version
 
-      - name: Set up QEMU (binfmt) for multi-arch builds
-        run: |
-          podman run --privileged --rm docker.io/tonistiigi/binfmt --install all
-
       - name: Parse manifest
         run: |
           set -euo pipefail

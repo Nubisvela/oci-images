@@ -4,7 +4,7 @@
 
 镜像仓库有两个：
 - **Docker Hub**：镜像命名空间为 `nubisvela`
-- **华为云 SWR**：镜像命名空间为 `swr.ap-southeast-1.myhuaweicloud.com/nubisvela` （中国-华南-广州1）
+- **华为云 SWR**：镜像命名空间为 `swr.ap-southeast-1.myhuaweicloud.com/nubisvela` （中国-香港）
 
 基础镜像约定：
 - Alpine 统一使用 3.24
