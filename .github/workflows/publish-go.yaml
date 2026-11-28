@@ -90,7 +90,7 @@ jobs:
           echo "Publish: $IMAGE => $REGISTRY_SWR/$IMAGE"
           podman manifest push \
             --compression-format=zstd --compression-level=10 \
-            "$NAMESPACE/$NAME:$TAG" "$REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
+            "$IMAGE" "$REGISTRY_SWR/$IMAGE"
           mapfile -t TAGS < <(yq -r '.tags[]' $MANIFEST)
           for TAG in "${TAGS[@]}"; do
             echo "Publish: $NAMESPACE/$NAME:$TAG => $REGISTRY_SWR/$NAMESPACE/$NAME:$TAG"
