@@ -1,4 +1,4 @@
-base: docker.io/nubisvela/git:1.27-alpine
+base: docker.io/nubisvela/git:latest-alpine
 name: cgo-cicd
 namespace: nubisvela
 registry:

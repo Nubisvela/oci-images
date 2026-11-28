@@ -1,15 +1,13 @@
 ARG BUILDPLATFORM
 ARG BASE="docker.io/library/debian:trixie-slim"
 
-FROM --platform=$BUILDPLATFORM tonistiigi/xx:latest AS xx
-
-FROM --platform=$BUILDPLATFORM ${BASE} AS build
+FROM --platform=$BUILDPLATFORM ${BASE} AS download
 
 ARG TARGETPLATFORM
 ARG TARGETOS
 ARG TARGETARCH
 ARG TARGETVARIANT
-ARG BUILD_SRC_SH
+ARG DOWNLOAD_BIN_SH
 
 ENV TARGETPLATFORM=$TARGETPLATFORM
 ENV TARGETOS=$TARGETOS
@@ -17,10 +15,8 @@ ENV TARGETARCH=$TARGETARCH
 ENV TARGETVARIANT=$TARGETVARIANT
 ENV NODE_VERSION=26.13.1
 
-COPY --from=xx / /
-
-RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
-    sh /tmp/build.sh
+RUN --mount=type=bind,source=$DOWNLOAD_BIN_SH,target=/tmp/download.sh \
+    sh /tmp/download.sh
 
 FROM --platform=${BUILDPLATFORM} ${BASE} AS basic
 
@@ -38,7 +34,7 @@ LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 ENV NODE_VERSION=26.13.1
 
-COPY --from=build /out/usr/local /usr/local
+COPY --from=download /out/usr/local /usr/local
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
