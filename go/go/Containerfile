@@ -1,6 +1,22 @@
 ARG BUILDPLATFORM
 ARG BASE="docker.io/library/debian:trixie-sim"
 
+FROM --platform=${BUILDPLATFORM} ${BASE} AS build
+
+ARG BUILD_SRC_SH
+ARG GOLANG_VERSION
+
+ENV PATH /usr/local/go/bin:$PATH
+ENV GOLANG_VERSION 1.27.4
+
+
+RUN --mount=type=bind,source=$BUILD_SRC_SH,target=/tmp/build.sh \
+    sh /tmp/build.sh
+
+
+
+
+
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
@@ -19,5 +35,20 @@ LABEL org.opencontainers.image.created="${CREATED_AT}"
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     USE_CN_MIRROR="$USE_CN_MIRROR" \
     sh /tmp/install.sh
+
+RUN apk add --no-cache ca-certificates
+
+ENV GOLANG_VERSION 1.27.4
+
+# don't auto-upgrade the gotoolchain
+# https://github.com/docker-library/golang/issues/472
+ENV GOTOOLCHAIN=local
+
+ENV GOPATH /go
+ENV PATH $GOPATH/bin:/usr/local/go/bin:$PATH
+# (see notes above about "COPY --link")
+COPY --from=build --link /target/ /
+RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH"
+WORKDIR $GOPATH
 
 WORKDIR /workspace

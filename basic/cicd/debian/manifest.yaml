@@ -1,0 +1,8 @@
+base: docker.io/library/debian:trixie-slim
+name: basic-runtime
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
+tags:
+  - trixie-slim
