@@ -131,8 +131,8 @@ jobs:
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "BUILD_SRC_SH=../go/${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./go/${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./cgo/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
@@ -140,7 +140,6 @@ jobs:
         run: |
           set -euo pipefail
           echo "Build manifest: $IMAGE"
-          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BUILD_BASE="$BUILD_BASE" \
@@ -150,7 +149,9 @@ jobs:
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
-            --manifest "$IMAGE" .
+            --manifest "$IMAGE" \
+            -f ${{ github.workspace }}/${PROJECT_DIR}/Containerfile \
+            ${{ github.workspace }}/go
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
@@ -235,8 +236,8 @@ jobs:
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
-          echo "BUILD_SRC_SH=../go/{{ os }}/build-src.sh" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./go/${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./go-cicd/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
@@ -244,7 +245,6 @@ jobs:
         run: |
           set -euo pipefail
           echo "Build manifest: $IMAGE"
-          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BUILD_BASE="$BUILD_BASE" \
@@ -258,7 +258,9 @@ jobs:
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
-            --manifest "$IMAGE" .
+            --manifest "$IMAGE" \
+            -f ${{ github.workspace }}/${PROJECT_DIR}/Containerfile \
+            ${{ github.workspace }}/go
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"
@@ -343,8 +345,8 @@ jobs:
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "REGISTRY_DOCKER=$(yq '.registry.docker' $MANIFEST)" >> $GITHUB_ENV
           echo "REGISTRY_SWR=$(yq '.registry.swr' $MANIFEST)" >> $GITHUB_ENV
-          echo "BUILD_SRC_SH=../go/{{ os }}/build-src.sh" >> $GITHUB_ENV
-          echo "INSTALL_DEPS_SH=./${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
+          echo "BUILD_SRC_SH=./go/${{ matrix.os }}/build-src.sh" >> $GITHUB_ENV
+          echo "INSTALL_DEPS_SH=./cgo-cicd/${{ matrix.os }}/install-deps.sh" >> $GITHUB_ENV
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
           echo "TAGS=$TAGS" >> $GITHUB_ENV
 
@@ -352,7 +354,6 @@ jobs:
         run: |
           set -euo pipefail
           echo "Build manifest: $IMAGE"
-          cd ${{ github.workspace }}/${PROJECT_DIR}
           podman manifest create "$IMAGE"
           podman build \
             --build-arg BUILD_BASE="$BUILD_BASE" \
@@ -366,7 +367,9 @@ jobs:
             --build-arg REVISION="{{ github.sha }}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
-            --manifest "$IMAGE" .
+            --manifest "$IMAGE" \
+            -f ${{ github.workspace }}/${PROJECT_DIR}/Containerfile \
+            ${{ github.workspace }}/go
           for TAG in "${TAGS[@]}"; do
             echo "Add tag: $IMAGE => $NAMESPACE/$NAME:$TAG"
             podman tag "$IMAGE" "$NAMESPACE/$NAME:$TAG"

@@ -45,5 +45,3 @@ RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
     GIT_LFS_VER=$GIT_LFS_VER \
     sh /tmp/install.sh
-
-WORKDIR /workspace
