@@ -1,8 +1,10 @@
-base: docker.io/library/debian:trixie-slim
+base: docker.io/nubisvela/git:latest
 name: base-cicd
 namespace: nubisvela
 registry:
   docker: docker.io
   swr: swr.ap-southeast-1.myhuaweicloud.com
 tags:
+  - latest-trixie-slim
   - trixie-slim
+  - latest

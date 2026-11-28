@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/library/debian:trixie-slim"
+ARG BASE="docker.io/nubisvela/git:latest"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 

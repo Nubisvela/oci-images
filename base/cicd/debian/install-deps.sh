@@ -1,13 +1,6 @@
 #!/bin/sh
 set -euo pipefail
 
-apt-get update
-apt-get install -y --no-install-recommends ca-certificates tzdata curl
-apt-get clean
-rm -rf /var/lib/apt/lists/*
-
-update-ca-certificates
-
 case "$TARGETARCH" in
   amd64)
       JQ_BIN=jq-linux-amd64

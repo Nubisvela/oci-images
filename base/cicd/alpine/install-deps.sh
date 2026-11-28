@@ -1,12 +1,6 @@
 #!/bin/sh
 set -euo pipefail
 
-apk update
-apk add --no-cache ca-certificates tzdata curl bash
-rm -rf /var/cache/apk/*
-
-update-ca-certificates
-
 case "$TARGETARCH" in
   amd64)
       JQ_BIN=jq-linux-amd64
