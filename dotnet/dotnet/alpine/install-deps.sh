@@ -17,7 +17,7 @@ rm -rf /var/cache/apk/*
 
 update-ca-certificates
 
-CHANNEL=${VERSION%.*}
+CHANNEL=${DOTNET_VERSION%.*}
 case "$TARGETARCH" in
   amd64)
       OS=linux
