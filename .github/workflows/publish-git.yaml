@@ -29,8 +29,9 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
-          echo "GIT_VER=$(yq '.git.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
-          echo "GIT_LFS_VER=$(yq '.git-lfs.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
+          echo "GIT_VERSION=$(yq '.git.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
+          echo "GIT_LFS_VERSION=$(yq '.git-lfs.version' ${{ github.workspace }}/deps.yaml)" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -52,8 +53,9 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
-            --build-arg GIT_VER="$GIT_VER" \
-            --build-arg GIT_LFS_VER="$GIT_LFS_VER" \
+            --build-arg GIT_VERSION="$GIT_VERSION" \
+            --build-arg GIT_LFS_VERSION="$GIT_LFS_VERSION" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \

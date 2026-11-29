@@ -10,13 +10,13 @@ ARG TARGETOS
 ARG TARGETARCH
 ARG TARGETVARIANT
 ARG BUILD_SRC_SH
-ARG GIT_VER
+ARG GIT_VERSION
 
 ENV TARGETPLATFORM=$TARGETPLATFORM
 ENV TARGETOS=$TARGETOS
 ENV TARGETARCH=$TARGETARCH
 ENV TARGETVARIANT=$TARGETVARIANT
-ENV GIT_VER=$GIT_VER
+ENV GIT_VERSION=$GIT_VERSION
 
 COPY --from=xx / /
 
@@ -27,21 +27,23 @@ FROM --platform=${BUILDPLATFORM} ${BASE} AS base
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
-ARG GIT_VER
-ARG GIT_LFS_VER
+ARG GIT_VERSION
+ARG GIT_LFS_VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version="${GIT_VER}"
+LABEL org.opencontainers.image.version="${GIT_VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Git + git-lfs"
 LABEL org.opencontainers.image.licenses="GPL-2.0-only AND MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
+ENV GIT_VERSION=$GIT_VERSION
+ENV GIT_LFS_VERSION=$GIT_LFS_VERSION
+
 COPY --from=build /out/usr/local /usr/local
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     TARGETARCH="$TARGETARCH" \
-    GIT_LFS_VER=$GIT_LFS_VER \
     sh /tmp/install.sh

@@ -55,6 +55,7 @@ jobs:
           NAME=$(yq '.name' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -74,8 +75,9 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
+            --build-arg DOTNET_VERSION="$DOTNET_VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
-            --build-arg VERSION="$DOTNET_VERSION" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -178,6 +180,7 @@ jobs:
           NAME=$(yq '.name' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "RG_VER=$RG_VER" >> $GITHUB_ENV
@@ -205,8 +208,9 @@ jobs:
             --build-arg RG_VER="$RG_VER" \
             --build-arg FD_VER="$FD_VER" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
+            --build-arg DOTNET_VERSION="$DOTNET_VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
-            --build-arg VERSION="$DOTNET_VERSION" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
             --manifest "$IMAGE" .
@@ -279,6 +283,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV

@@ -4,7 +4,7 @@ ARG BASE="docker.io/nubisvela/cgo-cicd:1.27"
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
-ARG VERSION="2.20"
+ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
@@ -16,6 +16,8 @@ LABEL org.opencontainers.image.licenses="BSD-3-Clause AND MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 ARG INSTALL_DEPS_SH
+
+ENV GOVIPS_VERSION="2.20"
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     sh /tmp/install.sh

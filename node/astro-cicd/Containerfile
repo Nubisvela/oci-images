@@ -4,16 +4,21 @@ ARG BASE="docker.io/nubisvela/pnpm-cicd:12"
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
+ARG ASTRO_VERSION
+ARG CF_VERSION
+ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version="7"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Astro CI/CD"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
+ENV ASTRO_VERSION=$ASTRO_VERSION
+ENV CF_VERSION=$CF_VERSION
 ENV TELEMETRY_ENV_VAR=false
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \

@@ -25,6 +25,7 @@ build os='alpine':
         podman manifest rm "$IMAGE"
     fi
     # Build images
+    VERSION=$(date -u +"%Y-%m-%d")
     REVISION=$(git rev-parse --short=10 HEAD)
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
@@ -38,6 +39,7 @@ build os='alpine':
         --build-arg YQ_VER="$YQ_VER" \
         --build-arg RG_VER="$RG_VER" \
         --build-arg FD_VER="$FD_VER" \
+        --build-arg VERSION="$VERSION" \
         --build-arg REVISION="$REVISION" \
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \

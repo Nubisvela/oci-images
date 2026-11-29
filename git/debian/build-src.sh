@@ -17,7 +17,7 @@ xx-apt-get install -y gcc libc6-dev libcurl4-openssl-dev libssl-dev libexpat1-de
 update-ca-certificates
 
 curl -fsSL -o /tmp/git.tar.gz \
-    "https://www.kernel.org/pub/software/scm/git/git-${GIT_VER}.tar.gz"
+    "https://www.kernel.org/pub/software/scm/git/git-${GIT_VERSION}.tar.gz"
 mkdir -p /usr/src/git
 tar -xzf /tmp/git.tar.gz -C /usr/src/git --strip-components=1
 

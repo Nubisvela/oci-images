@@ -6,8 +6,8 @@ default:
 build os='alpine':
     #!/usr/bin/env bash
     # Get dependency versions
-    GIT_VER=$(yq '.git.version' ../deps.yaml)
-    GIT_LFS_VER=$(yq '.git-lfs.version' ../deps.yaml)
+    GIT_VERSION=$(yq '.git.version' ../deps.yaml)
+    GIT_LFS_VERSION=$(yq '.git-lfs.version' ../deps.yaml)
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
     BASE=$(yq '.base' "$MANIFEST")
@@ -22,6 +22,7 @@ build os='alpine':
         podman manifest rm "$IMAGE"
     fi
     # Build images
+    VERSION=$(date -u +"%Y-%m-%d")
     REVISION=$(git rev-parse --short=10 HEAD)
     CREATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     podman manifest create "$IMAGE"
@@ -30,9 +31,10 @@ build os='alpine':
         --build-arg BASE="$BASE" \
         --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg VERSION="$VERSION" \
         --build-arg REVISION="$REVISION" \
-        --build-arg GIT_VER="$GIT_VER" \
-        --build-arg GIT_LFS_VER="$GIT_LFS_VER" \
+        --build-arg GIT_VERSION="$GIT_VERSION" \
+        --build-arg GIT_LFS_VERSION="$GIT_LFS_VERSION" \
         --build-arg CREATED_AT="$CREATED_AT" \
         --platform linux/amd64,linux/arm64 \
         --manifest "$IMAGE" .

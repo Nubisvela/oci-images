@@ -4,11 +4,12 @@ ARG BASE="docker.io/library/debian:trixie-slim"
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
 ARG INSTALL_DEPS_SH
+ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version=""
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Base runtime for .NET AOT application"
 LABEL org.opencontainers.image.licenses="MIT"

@@ -26,11 +26,12 @@ ARG JQ_VER
 ARG YQ_VER
 ARG RG_VER
 ARG FD_VER
+ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version="26.13.1"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Node.js CI/CD"
 LABEL org.opencontainers.image.licenses="MIT"

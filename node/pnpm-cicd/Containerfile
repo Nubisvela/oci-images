@@ -3,16 +3,19 @@ ARG BASE="docker.io/nubisvela/node-cicd:26"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
+ARG PNPM_VERSION
+ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version="12"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Pnpm CI/CD"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
+ENV PNPM_VERSION=$PNPM_VERSION
 ENV PATH="/root/.local/share/pnpm/bin:${PATH}"
 
 RUN curl -fsSL https://get.pnpm.io | env ENV="/etc/profile" SHELL="$(which sh)" sh - && \

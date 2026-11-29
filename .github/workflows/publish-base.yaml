@@ -29,7 +29,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
-          echo "VERSION=$(date -u +"%Y%m%d")" >> $GITHUB_ENV
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -127,11 +127,11 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "RG_VER=$RG_VER" >> $GITHUB_ENV
           echo "FD_VER=$FD_VER" >> $GITHUB_ENV
-          echo "VERSION=$(date -u +"%Y%m%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV

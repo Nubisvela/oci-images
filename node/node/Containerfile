@@ -22,11 +22,12 @@ FROM --platform=${BUILDPLATFORM} ${BASE} AS base
 
 ARG TARGETARCH
 ARG INSTALL_DEPS_SH
+ARG VERSION
 ARG REVISION=""
 ARG CREATED_AT
 
 LABEL org.opencontainers.image.authors="Nubisvela"
-LABEL org.opencontainers.image.version="26.13.1"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
 LABEL org.opencontainers.image.description="Node.js"
 LABEL org.opencontainers.image.licenses="MIT"

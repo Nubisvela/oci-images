@@ -29,6 +29,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BUILD_BASE=$(yq '.build_base' $MANIFEST)" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
@@ -52,6 +53,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -125,6 +127,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BUILD_BASE=$(yq '.build_base' $MANIFEST)" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
@@ -147,6 +150,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -227,6 +231,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "RG_VER=$RG_VER" >> $GITHUB_ENV
@@ -257,6 +262,7 @@ jobs:
             --build-arg FD_VER="$FD_VER" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -337,6 +343,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "RG_VER=$RG_VER" >> $GITHUB_ENV
@@ -367,6 +374,7 @@ jobs:
             --build-arg FD_VER="$FD_VER" \
             --build-arg BUILD_SRC_SH="$BUILD_SRC_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -442,6 +450,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -461,6 +470,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -535,6 +545,7 @@ jobs:
           TAG=$(yq '.tags[0]' $MANIFEST)
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' $MANIFEST)" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -554,6 +565,7 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \

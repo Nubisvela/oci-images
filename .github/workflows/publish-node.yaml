@@ -29,6 +29,7 @@ jobs:
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -50,6 +51,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -127,6 +129,7 @@ jobs:
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "RG_VER=$RG_VER" >> $GITHUB_ENV
@@ -155,6 +158,7 @@ jobs:
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg RG_VER="$RG_VER" \
             --build-arg FD_VER="$FD_VER" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -230,7 +234,11 @@ jobs:
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
+          PNPM_VERSION=$(curl -s https://api.github.com/repos/pnpm/pnpm/releases/latest | jq -r '.tag_name')
+          PNPM_VERSION=${PNPM_VERSION#v}
 
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
+          echo "PNPM_VERSION=$PNPM_VERSION" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -248,6 +256,8 @@ jobs:
           podman build \
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
+            --build-arg PNPM_VERSION="$PNPM_VERSION" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
@@ -320,7 +330,12 @@ jobs:
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
+          ASTRO_VERSION=$(curl -s https://registry.npmjs.org/astro/latest | jq -r '.version')
+          CF_VERSION=$(curl -s https://registry.npmjs.org/cf/latest | jq -r '.version')
 
+          echo "ASTRO_VERSION=$ASTRO_VERSION" >> $GITHUB_ENV
+          echo "CF_VERSION=$CF_VERSION" >> $GITHUB_ENV
+          echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
           echo "NAME=$NAME" >> $GITHUB_ENV
@@ -340,6 +355,9 @@ jobs:
             --inherit-labels=false \
             --build-arg BASE="$BASE" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg ASTRO_VERSION="$ASTRO_VERSION" \
+            --build-arg CF_VERSION="$CF_VERSION" \
+            --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
             --platform linux/amd64,linux/arm64 \
