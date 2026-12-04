@@ -17,6 +17,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
 ENV DAGGER_VERSION=$DAGGER_VERSION
+ENV DAGGER_NO_NAG=1
 
 RUN --mount=type=bind,source=$INSTALL_DEPS_SH,target=/tmp/install.sh \
     DAGGER_VERSION=$DAGGER_VERSION \
