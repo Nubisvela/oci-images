@@ -1,5 +1,5 @@
-base: docker.io/library/debian:trixie-slim
-name: dagger
+base: docker.io/nubisvela/node-cicd:26
+name: dagger-node-cicd
 namespace: nubisvela
 registry:
   docker: docker.io

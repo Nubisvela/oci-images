@@ -1,0 +1,11 @@
+base: docker.io/nubisvela/node-cicd:26-alpine
+name: dagger-node-cicd
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
+tags:
+  - latest-alpine3.24
+  - latest-alpine
+  - alpine3.24
+  - alpine

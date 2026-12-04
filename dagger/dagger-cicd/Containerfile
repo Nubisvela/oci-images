@@ -1,5 +1,5 @@
 ARG BUILDPLATFORM
-ARG BASE="docker.io/library/debian:trixie-slim"
+ARG BASE="docker.io/nubisvela/git:latest"
 
 FROM --platform=${BUILDPLATFORM} ${BASE}
 
@@ -12,7 +12,7 @@ ARG CREATED_AT
 LABEL org.opencontainers.image.authors="Nubisvela"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.revision="${REVISION}"
-LABEL org.opencontainers.image.description="Dagger CLI"
+LABEL org.opencontainers.image.description="Dagger CLI for CI/CD"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.created="${CREATED_AT}"
 
