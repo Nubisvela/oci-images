@@ -1,0 +1,10 @@
+base: docker.io/library/debian:trixie-slim
+name: dagger
+namespace: nubisvela
+registry:
+  docker: docker.io
+  swr: swr.ap-southeast-1.myhuaweicloud.com
+tags:
+  - latest-trixie-slim
+  - trixie-slim
+  - latest
