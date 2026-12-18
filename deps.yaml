@@ -16,3 +16,6 @@ rg:
 fd:
   version: 10.5.2
   url: https://github.com/sharkdp/fd
+node:
+  version: 26.15.1
+  url: https://nodejs.org

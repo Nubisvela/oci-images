@@ -28,7 +28,9 @@ jobs:
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
+          NODE_VER=$(yq '.node.version' ${{ github.workspace }}/deps.yaml)
 
+          echo "NODE_VERSION=$NODE_VERSION" >> $GITHUB_ENV
           echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
           echo "MANIFEST=$MANIFEST" >> $GITHUB_ENV
           echo "BASE=$(yq '.base' "$MANIFEST")" >> $GITHUB_ENV
@@ -51,6 +53,7 @@ jobs:
             --build-arg BASE="$BASE" \
             --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
             --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+            --build-arg NODE_VERSION="$NODE_VERSION" \
             --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \
@@ -119,6 +122,7 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
+          NODE_VER=$(yq '.node.version' ${{ github.workspace }}/deps.yaml)
           JQ_VER=$(yq '.jq.version' ${{ github.workspace }}/deps.yaml)
           YQ_VER=$(yq '.yq.version' ${{ github.workspace }}/deps.yaml)
           RG_VER=$(yq '.rg.version' ${{ github.workspace }}/deps.yaml)
@@ -130,6 +134,7 @@ jobs:
           IMAGE=$NAMESPACE/$NAME:$TAG
 
           echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
+          echo "NODE_VERSION=$NODE_VERSION" >> $GITHUB_ENV
           echo "JQ_VER=$JQ_VER" >> $GITHUB_ENV
           echo "YQ_VER=$YQ_VER" >> $GITHUB_ENV
           echo "RG_VER=$RG_VER" >> $GITHUB_ENV
@@ -158,6 +163,7 @@ jobs:
             --build-arg YQ_VER="$YQ_VER" \
             --build-arg RG_VER="$RG_VER" \
             --build-arg FD_VER="$FD_VER" \
+            --build-arg NODE_VERSION="$NODE_VERSION" \
             --build-arg VERSION="$VERSION" \
             --build-arg REVISION="${GITHUB_SHA:0:10}" \
             --build-arg CREATED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" \

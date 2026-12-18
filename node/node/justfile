@@ -6,6 +6,7 @@ default:
 build os='alpine':
     #!/usr/bin/env bash
     # Get dependency versions
+    NODE_VER=$(yq '.node.version' ../../deps.yaml)
     # Read manifest information
     MANIFEST="./{{ os }}/manifest.yaml"
     BUILD_BASE=$(yq '.build_base' "$MANIFEST")
@@ -31,6 +32,7 @@ build os='alpine':
         --build-arg BASE="$BASE" \
         --build-arg DOWNLOAD_BIN_SH="$DOWNLOAD_BIN_SH" \
         --build-arg INSTALL_DEPS_SH="$INSTALL_DEPS_SH" \
+        --build-arg NODE_VERSION="$NODE_VERSION" \
         --build-arg VERSION="$VERSION" \
         --build-arg REVISION="$REVISION" \
         --build-arg CREATED_AT="$CREATED_AT" \
