@@ -6,7 +6,7 @@ default:
 build os='alpine':
     #!/usr/bin/env bash
     # Get dependency versions
-    NODE_VER=$(yq '.node.version' ../../deps.yaml)
+    NODE_VERSION=$(yq '.node.version' ../../deps.yaml)
     JQ_VER=$(yq '.jq.version' ../../deps.yaml)
     YQ_VER=$(yq '.yq.version' ../../deps.yaml)
     RG_VER=$(yq '.rg.version' ../../deps.yaml)

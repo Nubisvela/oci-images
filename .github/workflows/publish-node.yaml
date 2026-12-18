@@ -28,7 +28,7 @@ jobs:
           NAME=$(yq '.name' "$MANIFEST")
           TAG=$(yq '.tags[0]' "$MANIFEST")
           IMAGE=$NAMESPACE/$NAME:$TAG
-          NODE_VER=$(yq '.node.version' ${{ github.workspace }}/deps.yaml)
+          NODE_VERSION=$(yq '.node.version' ${{ github.workspace }}/deps.yaml)
 
           echo "NODE_VERSION=$NODE_VERSION" >> $GITHUB_ENV
           echo "VERSION=$(date -u +"%Y-%m-%d")" >> $GITHUB_ENV
@@ -122,7 +122,7 @@ jobs:
       - name: Parse manifest
         run: |
           set -euo pipefail
-          NODE_VER=$(yq '.node.version' ${{ github.workspace }}/deps.yaml)
+          NODE_VERSION=$(yq '.node.version' ${{ github.workspace }}/deps.yaml)
           JQ_VER=$(yq '.jq.version' ${{ github.workspace }}/deps.yaml)
           YQ_VER=$(yq '.yq.version' ${{ github.workspace }}/deps.yaml)
           RG_VER=$(yq '.rg.version' ${{ github.workspace }}/deps.yaml)
