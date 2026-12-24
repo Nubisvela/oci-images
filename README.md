@@ -38,10 +38,10 @@ CI/CD 镜像安装的依赖：
 
 | Program                                       | Version |
 | :-------------------------------------------- | :------ |
-| [git](https://git.kernel.org/pub/scm/git/git) | 2.56.1  |
+| [git](https://git.kernel.org/pub/scm/git/git) | 2.98.0  |
 | [git-lfs](https://github.com/git-lfs/git-lfs) | 3.8.1   |
 | [jq](https://github.com/jqlang/jq)            | 1.8.2   |
-| [yq](https://github.com/mikefarah/yq)         | 4.54.3  |
+| [yq](https://github.com/mikefarah/yq)         | 4.55.1  |
 | [rg](https://github.com/BurntSushi/ripgrep)   | 16.0.0  |
 | [fd](https://github.com/sharkdp/fd)           | 10.5.2  |
 
