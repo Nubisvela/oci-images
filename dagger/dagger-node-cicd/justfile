@@ -6,7 +6,7 @@ default:
 build os='alpine':
     #!/usr/bin/env bash
     # Read manifest information
-    DAGGER_VERSION="1.0.0-beta.33"
+    DAGGER_VERSION="1.0.0"
     MANIFEST="./{{ os }}/manifest.yaml"
     BASE=$(yq '.base' "$MANIFEST")
     NAME=$(yq '.name' "$MANIFEST")
